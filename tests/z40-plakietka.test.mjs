@@ -52,8 +52,8 @@ test('Z-40 009: z appStoreId, ale bez pliku plakietki: zwykły link tekstowy bez
   assert.ok(r.warnings?.some(w => /plakietka App Store/.test(w)) ?? true);
 });
 
-test('Z-40 009: bez appStoreId (stan config.json): bez plakietki, bez linku do sklepu i bez linii znaków Apple', async () => {
-  assert.equal(readJson('config.json').appStoreId, '', 'config.json: appStoreId zostaje puste do publikacji');
+test('Z-40 009: bez appStoreId (cfg jawnie puste): bez plakietki, bez linku do sklepu i bez linii znaków Apple', async () => {
+  /* założenie «puste do publikacji» zastąpione przy publikacji — zgoda właściciela 28.11.2026 (KO-154); config.json pilnuje tests/bv-przed-publikacja.test.mjs */
   const r = await build({ out: tmpDist(), cfg: { appStoreId: '', jezyki: ['pl', 'en'] } });
   for (const l of ['pl', 'en']) { assert.doesNotMatch(ramka(r.out, l).wnetrze, /<img|apps\.apple\.com/, l); assert.doesNotMatch(stopka(r.out, l), /class="zastrz"|apps\.apple\.com/, l); }
 });

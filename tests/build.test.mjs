@@ -206,7 +206,7 @@ test('JSON-LD: tylko BreadcrumbList, WebSite i WebPage (Z-34), poprawny JSON; me
   }
 });
 test('Smart App Banner i wezwanie do App Store (D8): bez appStoreId brak obu; z appStoreId meta bez app-argument i link z tokenem kampanii per język', async () => {
-  const { out } = await buildOnce(); assert.doesNotMatch(read(out, 'en/index.html'), /apple-itunes-app|apps\.apple\.com/);
+  /* założenie «puste do publikacji» zastąpione przy publikacji — zgoda właściciela 28.11.2026 (KO-154); config.json pilnuje tests/bv-przed-publikacja.test.mjs */ const { out } = await buildOnce('bez-appstore', { appStoreId: '' }); assert.doesNotMatch(read(out, 'en/index.html'), /apple-itunes-app|apps\.apple\.com/);
   const r = await build({ out: tmpDist(), cfg: { appStoreId: '123456789' } }); const h = read(r.out, 'pl/exercises/back-squat/index.html');
   assert.match(h, /<meta name="apple-itunes-app" content="app-id=123456789">/); assert.doesNotMatch(h, /app-argument/); assert.match(h, /https:\/\/apps\.apple\.com\/app\/id123456789\?ct=techniqueatlas-pl/);
 });

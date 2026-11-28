@@ -2,12 +2,13 @@
 // którego nie ma w tekście zatwierdzonym przez właściciela (pl; BU N1, KO-143/145) w żadnym języku; d) plan startu: Z-35, Z-40, Z-41, Z-50 „zrobione”.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, existsSync } from 'node:fs';
+import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildOnce, requireData, read, ROOT } from './pomoc.mjs';
 import { parsePlan } from '../src/plan-startu.mjs';
 
 requireData();
+const WARUNKI = 'pl/terms/index.html';
 
 test('BV a) każdy plik .woff2 w dist/assets/fonty ma obok pełny tekst SIL OFL 1.1 z notą IBM (IBM Plex Sans Condensed)', async () => {
   const { out } = await buildOnce('bv', { jezyki: ['pl', 'en'] });
@@ -44,4 +45,13 @@ test('BV d) plan startu: Z-35, Z-40, Z-41, Z-50 „zrobione” 2026-11-28 z dowo
   const r = parsePlan(read('docs/55-plan-startu.md')); assert.deepEqual(r.errors, []);
   const dowod = { 'Z-35': /BS.*BT.*3787b15.*46169855092/, 'Z-40': /strona\/z40-poprawki.*3787b15/, 'Z-41': /BU.*3787b15.*0 KRYT\/WYS/, 'Z-50': /28\.11\.2026 ~18:50 UTC.*Tak, publikuj ukrytą \(Rekomendowane\)/ };
   for (const [id, re] of Object.entries(dowod)) { const w = r.rows.find(x => x.id === id); assert.equal(w.stan, 'zrobione', id); assert.equal(w.data, '2026-11-28', id); assert.match(w.dowod, re, id); }
+});
+
+test('BV c) config.json do publikacji ukrytej (KO-154): appStoreId, data obowiązywania, indeksowanie wyłączone; build z config.json ma meta apple-itunes-app, link do App Store i datę w stronach prawnych', async () => {
+  const cfg = JSON.parse(read('config.json'));
+  assert.equal(cfg.appStoreId, '6819977165'); assert.equal(cfg.dataObowiazywania, '2026-11-28'); assert.equal(cfg.indeksowanie, false); assert.equal(cfg.indeksowanieOd, '');
+  const { out } = await buildOnce('bv-config', { jezyki: ['pl', 'en'] }), h = readFileSync(join(out, 'pl/exercises/back-squat/index.html'), 'utf8');
+  assert.match(h, /<meta name="apple-itunes-app" content="app-id=6819977165">/); assert.match(h, /https:\/\/apps\.apple\.com\/app\/id6819977165/);
+  const w = readFileSync(join(out, WARUNKI), 'utf8').replace(/<[^>]+>/g, ' ');
+  assert.match(w, /2026-11-28/); assert.doesNotMatch(w, /\(data publikacji\)|\{\{/);
 });

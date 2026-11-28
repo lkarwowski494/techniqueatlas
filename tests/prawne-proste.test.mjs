@@ -39,7 +39,7 @@ test('BR Prywatność: mówi, że strona nic nie zbiera (ciasteczka, konta, anal
 test('BR Warunki: bezpłatne; ogólne, nie porada medyczna (bez wyłączenia odpowiedzialności); rysunki tylko jako część całej strony; baza ćwiczeń nie hurtem ani po kawałku; roboty z robots.txt; bez reklamacji, terminów, planów treningowych i artykułów ustaw', () => {
   const pl = tresc('warunki.pl.md'), en = tresc('warunki.en.md');
   for (const r of [/bezpłatn/, /nie jest poradą medyczną/, /[Rr]ysunki ćwiczeń/, /całej strony/, /robots\.txt/, /uczenia modeli/, /powtarzalnego pobierania/]) assert.match(pl, r, String(r));
-  for (const r of [/free/, /not medical advice/, /drawings/, /whole page/, /robots\.txt/, /training models/, /repeated/] /* BV 28.11.2026: bez /database right/ i /\bEU\b/ — zdanie usunięte z en (BU N1: nie ma go w pl zatwierdzonym przez właściciela; pilnuje tests/bv-przed-publikacja.test.mjs) */) assert.match(en, r, String(r));
+  for (const r of [/free/, /not medical advice/, /drawings/, /whole page/, /robots\.txt/, /training models/, /repeated/] /* BV 28.11.2026 (zgoda właściciela, KO-154: «wyrównanie jednego zdania w warunkach angielskich do polskich»): bez /database right/ i /\bEU\b/ — zdanie usunięte z en (BU N1: nie ma go w pl zatwierdzonym przez właściciela; pilnuje tests/bv-przed-publikacja.test.mjs) */) assert.match(en, r, String(r));
   assert.doesNotMatch(pl, /reklamac|odpowiedzialn|\bart\.|ustaw|plan[a-z]* trening|14 dni|OpenAI|Google|Anthropic/i);
   assert.doesNotMatch(en, /complaint|liabil|responsib|\bArt\.|\bAct\b|training plan|14 days|OpenAI|Google|Anthropic/i);
 });

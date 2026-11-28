@@ -9,7 +9,7 @@ import { CZEKA, czytaj, plikiHtml, element, elementy, tekst, hrefy, rozwiaz, ist
 requireData();
 const APP = '1234567890'; /* identyfikator testowy — nie prawdziwa aplikacja */
 const { out, ctx } = await buildOnce('z33', { jezyki: ['pl', 'en', 'de'], appStoreId: APP });
-const bez = await buildOnce('z33-bez', { jezyki: ['pl', 'en'] });
+const bez = await buildOnce('z33-bez', { jezyki: ['pl', 'en'], appStoreId: '' }); /* założenie «puste do publikacji» zastąpione przy publikacji — zgoda właściciela 28.11.2026 (KO-154); config.json pilnuje tests/bv-przed-publikacja.test.mjs */
 const JEZ = ['pl', 'en'], DOK = ['prywatnosc', 'warunki'] /* BR 28.11.2026: „2: Prywatność + Warunki (Rekomendowane)” — regulamin i licencja połączone w „Warunki” */;
 const ramkaDok = read('docs/teksty/ramka-w-aplikacji.md');
 /* tabela wariantu A: | A1 | pl | en | dowód | — sekcja „Wariant A” do „Wariant B” */
@@ -71,7 +71,7 @@ test('Z-33 appStoreId ustawione: plakietka w ramce prowadzi do https://apps.appl
   assert.equal(zle.length, 0, `${zle.length} stron`);
 });
 
-test('Z-33 appStoreId puste (przypadek brzegowy, stan dzisiejszy config.json): ramka jest, ale bez plakietki i linku do sklepu; brak meta apple-itunes-app', () => {
+test('Z-33 appStoreId puste (przypadek brzegowy, cfg jawnie puste): ramka jest, ale bez plakietki i linku do sklepu; brak meta apple-itunes-app', () => {
   for (const l of JEZ) for (const f of cwiczenia(bez.ctx, l)) {
     const h = czytaj(bez.out, f), r = element(h, 'aside', 'ramka'); assert.ok(r, `${f}: brak ramki`);
     assert.doesNotMatch(r.wnetrze, /apps\.apple\.com|plakietka/, f); assert.equal(meta(h, 'apple-itunes-app'), null, f);
