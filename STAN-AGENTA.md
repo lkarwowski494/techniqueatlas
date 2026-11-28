@@ -1,3 +1,12 @@
+# Stan agenta — BV: drobiazgi przed publikacją ukrytą (08-programista, build)
+
+Aktualizacja: 2026-11-28 · gałąź `strona/przed-publikacja` (start 3787b15 = strona/integracja-start) · polecenie: docs/koordynacja/polecenia/BV.md (repo trening, gałąź koordynacja)
+
+- a) zrobione: assets/fonty/OFL-ibm-plex-sans-condensed.txt (kopia 1:1 z makiet, 93 linie, nota Copyright 2019 IBM); build kopiuje assets/ do dist. Test: tests/bv-przed-publikacja.test.mjs.
+- b) zrobione: zdanie „The database right protecting it applies in the EU.” było tylko w warunki.en.md (pozostałe 34 języki z przekładu pl — bez niego; sprawdzone: 2 akapity w sekcji bazy w każdym z 35, brak EU/database right). Usunięte z en. Test nowy łapie dopisane zdanie (regex + liczba zdań en = pl). Zmiana istniejącego testu: tests/prawne-proste.test.mjs:42 — z listy wymagań en usunięto /database right/ i /\bEU\b/ (test wymagał właśnie usuwanego zdania; powód w komentarzu).
+- c) **STOP, niewykonane**: config.json bez zmian. Po ustawieniu appStoreId=6819977165 i dataObowiazywania=2026-11-28 padają 3 istniejące testy zakładające puste appStoreId: tests/z40-plakietka.test.mjs:56 `assert.equal(readJson('config.json').appStoreId, '', 'config.json: appStoreId zostaje puste do publikacji')`; tests/build.test.mjs:208-209 (ten sam warunek + `buildOnce()` na config.json: `doesNotMatch(... /apple-itunes-app|apps\.apple\.com/)`); tests/z33-prawne-ramka.test.mjs:74-78 (build na config.json: `doesNotMatch(r.wnetrze, /apps\.apple\.com|plakietka/)`, `meta(h,'apple-itunes-app') === null`). Pozostałe 88 testów celowanych przeszło (plakietka, z33, prawne, plan-startu, build, straznicy-startu).
+- d) zrobione: docs/55-plan-startu.md Z-35, Z-40, Z-41, Z-50 „zrobione” 2026-11-28 z podanymi dowodami; test plan-startu zielony.
+
 # Stan agenta — BT: poprawki z przeglądu Z-35 (08-programista, build)
 
 Aktualizacja: 2026-11-28 · gałąź `strona/z35-poprawki` (start 58ae378 = strona/integracja-start) · polecenie: docs/koordynacja/polecenia/BT.md (repo trening, gałąź koordynacja)

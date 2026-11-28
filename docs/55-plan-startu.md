@@ -37,10 +37,10 @@ Jak to działa:
 | Z-32 | Nazwa lokalna + angielska na każdej stronie | 08-programista (build) | sonnet/medium | 2 h | Z-31, Z-25 | zrobione | 2026-11-28 | strona/z32-z33 @ e15d336; tests.yml 46090643290 |
 | Z-33 | Strony prawne + stopka + ramka + akapit (35 języków); appStoreId; strażnik zdań ramki | 08-programista (build) | sonnet/medium | 4 h | Z-31, Z-27 | zrobione | 2026-11-28 | strony prawne, stopka, ramka w 35 językach: integracja `strona/integracja-start` @ 58ae378, tests.yml 46156099923 (success); wcześniej strona/z32-z33 @ e15d336, tests.yml 46090643290 |
 | Z-34 | Zasięg wg Z-06 i Z-22: tytuły, opisy, dane strukturalne, robots.txt, pliki dla robotów AI | 08-programista (build) | sonnet/medium | 4 h | Z-32, Z-33 | zrobione | 2026-11-28 | wdrożone: strona/z34-zasieg @ 7a227e3, tests.yml 46103668314; po Z-33: integracja @ 58ae378, tests.yml 46156099923 (success) |
-| Z-35 | Przegląd lokalizacji zbudowanych stron (pl, en + próbka 33) | 09-lokalizacja (audit) | opus/medium | 1,5 h | Z-34 | otwarte | — | — |
-| Z-40 | Audyt zgodności wyglądu z projektem | 04-studio-projektowe (audit) | opus/high | 1,5 h | Z-35 | w toku | 2026-11-28 | audyt i poprawki zrobione: strona/z40-poprawki @ 7294775, tests.yml 46119581733; „zrobione” po Z-35 (kolumna Po) |
-| Z-41 | Jeden audyt gotowości na jednym commicie (lista „przed pierwszym indeksowaniem”) | 07-jakosc (audit) | opus/high | 2,5 h | Z-40 | otwarte | — | — |
-| Z-50 | WŁAŚCICIEL: zgoda na pierwszą publikację (z blokadą Google) | właściciel | — | 2 min | Z-41, Z-05 | otwarte | — | — |
+| Z-35 | Przegląd lokalizacji zbudowanych stron (pl, en + próbka 33) | 09-lokalizacja (audit) | opus/medium | 1,5 h | Z-34 | zrobione | 2026-11-28 | przegląd BS + poprawki BT (integracja 3787b15, tests.yml 46169855092) |
+| Z-40 | Audyt zgodności wyglądu z projektem | 04-studio-projektowe (audit) | opus/high | 1,5 h | Z-35 | zrobione | 2026-11-28 | strona/z40-poprawki w integracji 3787b15 |
+| Z-41 | Jeden audyt gotowości na jednym commicie (lista „przed pierwszym indeksowaniem”) | 07-jakosc (audit) | opus/high | 2,5 h | Z-40 | zrobione | 2026-11-28 | audyt BU na 3787b15: 0 KRYT/WYS (gotowe do publikacji ukrytej) |
+| Z-50 | WŁAŚCICIEL: zgoda na pierwszą publikację (z blokadą Google) | właściciel | — | 2 min | Z-41, Z-05 | zrobione | 2026-11-28 | zgoda właściciela 28.11.2026 ~18:50 UTC: «Tak, publikuj ukrytą (Rekomendowane)» |
 | Z-51 | Ręczne pages.yml; przebieg dowodowy na żywej stronie | 10-wydanie (build) | sonnet/medium | 1 h + pages.yml | Z-50 | otwarte | — | — |
 | Z-52 | Niezależne sprawdzenie żywej strony (20 stron × pl/en) | 07-jakosc (reaudit) | opus/high | 1 h | Z-51 | otwarte | — | — |
 | Z-60 | Jeden PR: indeksowanie true, indeksowanieOd, push w pages.yml; test planu wymaga etapów 0–5 i Z-61; Z-60 i Z-61 odhaczane w commicie tego PR | 08-programista (build) | sonnet/medium | 0,5 h | Z-52 | otwarte | — | — |
