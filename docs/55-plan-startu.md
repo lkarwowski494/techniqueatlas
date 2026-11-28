@@ -41,10 +41,10 @@ Jak to działa:
 | Z-40 | Audyt zgodności wyglądu z projektem | 04-studio-projektowe (audit) | opus/high | 1,5 h | Z-35 | zrobione | 2026-11-28 | strona/z40-poprawki w integracji 3787b15 |
 | Z-41 | Jeden audyt gotowości na jednym commicie (lista „przed pierwszym indeksowaniem”) | 07-jakosc (audit) | opus/high | 2,5 h | Z-40 | zrobione | 2026-11-28 | audyt BU na 3787b15: 0 KRYT/WYS (gotowe do publikacji ukrytej) |
 | Z-50 | WŁAŚCICIEL: zgoda na pierwszą publikację (z blokadą Google) | właściciel | — | 2 min | Z-41, Z-05 | zrobione | 2026-11-28 | zgoda właściciela 28.11.2026 ~18:50 UTC: «Tak, publikuj ukrytą (Rekomendowane)» |
-| Z-51 | Ręczne pages.yml; przebieg dowodowy na żywej stronie | 10-wydanie (build) | sonnet/medium | 1 h + pages.yml | Z-50 | otwarte | — | — |
+| Z-51 | Ręczne pages.yml; przebieg dowodowy na żywej stronie | 10-wydanie (build) | sonnet/medium | 1 h + pages.yml | Z-50 | zrobione | 2026-11-28 | pages.yml run 46188305434 na main 09934b1, success; sprawdzenie na żywo koordynatora 21:30 UTC |
 | Z-52 | Niezależne sprawdzenie żywej strony (20 stron × pl/en) | 07-jakosc (reaudit) | opus/high | 1 h | Z-51 | otwarte | — | — |
-| Z-60 | Jeden PR: indeksowanie true, indeksowanieOd, push w pages.yml; test planu wymaga etapów 0–5 i Z-61; Z-60 i Z-61 odhaczane w commicie tego PR | 08-programista (build) | sonnet/medium | 0,5 h | Z-52 | otwarte | — | — |
-| Z-61 | WŁAŚCICIEL: zgoda na włączenie Google | właściciel | — | 2 min | Z-60 | otwarte | — | — |
+| Z-60 | Jeden PR: indeksowanie true, indeksowanieOd, push w pages.yml; test planu wymaga etapów 0–5 i Z-61; Z-60 i Z-61 odhaczane w commicie tego PR | 08-programista (build) | sonnet/medium | 0,5 h | Z-52 | w toku | 2026-11-28 | gałąź strona/wlaczenie-google (SHA i tests.yml po pushu) |
+| Z-61 | WŁAŚCICIEL: zgoda na włączenie Google | właściciel | — | 2 min | Z-60 | w toku | 2026-11-28 | zgoda właściciela 28.11.2026 ~21:45 UTC: «A, działaj» na „A (polecam): najpierw niezależne sprawdzenie, potem włączenie” (KO-155) |
 | Z-62 | Publikacja + sprawdzenie na żywo | 10-wydanie (build) | sonnet/medium | 1 h | Z-61 | otwarte | — | — |
 | Z-63 | WŁAŚCICIEL: weryfikacja domeny i mapy w Google i drugiej wyszukiwarce | właściciel | — | 20 min | Z-62 | otwarte | — | — |
 | Z-64 | Linki do strony: adres marketingowy w ASC i link na apps4brew.com (za zgodą) | 10-wydanie (build) | sonnet/medium | 1 h | Z-62 | otwarte | — | — |

@@ -1,9 +1,11 @@
 # Publikacja strony na GitHub Pages (budowanie generatorem statycznym → artefakt → wdrożenie). Do startu z wersją 1.1 WYŁĄCZNIE ręcznie (workflow_dispatch):
-# Pages są wyłączone, a config.json ma indeksowanie=false (noindex w HTML; robots.txt BEZ Disallow — przy zablokowanym skanowaniu Google nie zobaczy noindex). Po włączeniu Pages dopisać wyzwalacz push na main w tym samym PR.
+# Pages są wyłączone, a config.json ma indeksowanie=false (noindex w HTML; robots.txt BEZ Disallow — przy zablokowanym skanowaniu Google nie zobaczy noindex). Wyzwalacz push na main dopisany w Z-60 (włączenie indeksowania, indeksowanie=true od 2026-11-29).
 # Bez sekretów; token tylko do odczytu treści i wdrożenia Pages. Pierwszy przebieg po włączeniu Pages to przebieg dowodowy (docs aplikacji, lekcja L-001):
 # sprawdzić w wdrożonej stronie — noindex w HTML, robots.txt bez Disallow (Allow), ładowanie figury (konsola bez błędów), adres https://<org>.github.io/techniqueatlas/ albo domena.
 name: Pages
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
