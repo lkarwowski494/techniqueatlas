@@ -77,7 +77,7 @@ test('pliki ustawień mają znany kształt (trademark-check.json, config.json �
 test('build: bez indeksowania luki to ostrzeżenia (S4, S11 plan startu, zamrożenie adresów), z indeksowaniem — błąd ze wszystkimi naruszeniami; CLI nie omija strażników', async () => {
   requireData();
   const pusty = { lock: {}, overrides: { nadpisania: {}, przekierowania: {} } }; /* zamrożenie podane jawnie: test nie zależy od stanu slugs.lock.json */
-  const stare = { wersjaWydania: '1.0.0' }; /* dane są z tagu 1.1.1: rozjazd wersji wywołuje S4 niezależnie od stanu config.json */
+  const stare = { wersjaWydania: '1.0.0', indeksowanie: false, indeksowanieOd: '' }; /* KO-156 (28.11.2026): „Test podaje ustawienie sam” — ścieżka „bez Google” nie czyta indeksowania z config.json */ /* dane są z tagu 1.1.1: rozjazd wersji wywołuje S4 niezależnie od stanu config.json */
   const w = await build({ out: tmpDist(), cfg: stare, slugi: pusty }); const joined = w.warnings.join('\n');
   for (const re of [/S4 wersja/, /plan startu: \d+ zadań etapów 0–5 niezrobionych/, /slugs\.lock\.json jest pusty/]) assert.match(joined, re);
   assert.doesNotMatch(joined, /S3|S6/); /* S3 wyłączony: ZM-20 */ /* P-1: brak pola „pelna” ani pełnej karty nie jest naruszeniem */
@@ -101,6 +101,6 @@ test('S6 (27.11.2026, P-1): strażnik jest podłączony do build() na zbudowanyc
   const man = readJson('.cache/dane/manifest.json'), own = l => JSON.parse(readFileSync(join(ROOT, '.cache/dane', man.languages.find(x => x.lang === l).file), 'utf8')).exercises.filter(e => e.cues.scope === 'own' && !e.cues.missing).length;
   assert.equal(r.report.indeksowaneCwiczenia, `indeksowane ćwiczenia: ${own('pl') + own('en')}`); /* tag 1.1.1: 310 na język */
   assert.equal(own('pl'), 310); assert.equal(own('en'), 310);
-  const off = await build({ out: tmpDist(), cfg: { jezyki: ['pl', 'en'] } }); assert.equal(off.report.indeksowaneCwiczenia, 'indeksowane ćwiczenia: 0');
+  const off = await build({ out: tmpDist(), cfg: { jezyki: ['pl', 'en'], indeksowanie: false, indeksowanieOd: '' } }); /* KO-156 */ assert.equal(off.report.indeksowaneCwiczenia, 'indeksowane ćwiczenia: 0');
   assert.doesNotMatch(readFileSync(join(ROOT, 'src/build.mjs'), 'utf8').split('if (process.argv[1]')[1], /zmianaDanych/);
 });

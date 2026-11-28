@@ -90,7 +90,7 @@ test('docs/55-plan-startu.md: format poprawny, reguły odhaczania spełnione, za
   assert.deepEqual(rows.find(r => r.id === 'Z-41').po, ['Z-40']);
   /* włączenie Google (Z-60) nie blokuje samo siebie: gdy etapy 0–5 są zrobione albo odpadły, a Z-60…Z-65 otwarte, S11 przy indeksowanie=true przechodzi */
   const zrobione = r => ({ ...r, stan: 'zrobione', data: '2026-11-28', dowod: 'abc1234', po: [] });
-  const gotowe = rows.map(r => etap(r.id) <= 5 && r.stan !== 'odpada' ? zrobione(r) : r);
+  const gotowe = rows.map(r => r.id === 'Z-61' ? { ...r, stan: 'otwarte', data: '—', dowod: '—' } : etap(r.id) <= 5 && r.stan !== 'odpada' ? zrobione(r) : r); /* KO-156: reguła „Z-61 wymagane” sprawdzana niezależnie od stanu pliku planu (Z-60/Z-61 odhaczone w tym PR) */
   assert.match(checkPlanStartu({ rows: gotowe, indexing: true }).errors.join(), /Z-61/); /* etapy 0–5 mało: potrzebna zgoda właściciela */
   const zZgoda = gotowe.map(r => r.id === 'Z-60' ? zrobione(r) : r.id === 'Z-61' ? { ...zrobione(r), dowod: 'właściciel 28.11.2026: „Włączamy Google.”' } : r);
   assert.deepEqual(checkPlanStartu({ rows: zZgoda, indexing: true }).errors, []); /* Z-60 i Z-61 odhaczone w commicie PR z indeksowanie=true; Z-62…Z-65 otwarte nie blokują */
