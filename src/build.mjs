@@ -30,8 +30,8 @@ export function dataWydania() {
 export const UCZENIE_MODELI = ['GPTBot', 'ClaudeBot', 'CCBot', 'Applebot-Extended', '__usage_ai-training'];
 const write = (out, file, text) => { const p = join(out, file); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, text); };
 
-/** `slugi`, `zmianaDanych` i `pominStraznikowStartu` to wejścia dla testów: pierwsze podaje zamrożenie i tabelę adresów zamiast plików, `bezNazw` (lista języków) pomija pliki nazw lokalnych tych języków (test gałęzi „język bez pliku nazw”, KO-141), `zmianaDanych` (data → data) podstawia pola eksportu (np. `pelna` przed PIN z F-20), ostatnie wyłącza warunki startu: S3/S4/S8, warunek „pole pelna w eksporcie” (S6) i wymóg zamrożonych adresów — reguła S6 dla zbudowanych stron działa zawsze (testy sitemap przy indeksowanie=true na danych przed wydaniem); CLI nie przekazuje żadnego. */
-export async function build({ out = join(ROOT, 'dist'), cfg: over = {}, slugi, zmianaDanych, pominStraznikowStartu = false, bezNazw = [], plakietkaDir = join(ROOT, 'assets/plakietka') } = {}) {
+/** `slugi`, `plan`, `zmianaDanych` i `pominStraznikowStartu` to wejścia dla testów: `slugi` podaje zamrożenie i tabelę adresów zamiast plików, `plan` (KO-159) treść docs/55-plan-startu.md zamiast pliku z repo, `bezNazw` (lista języków) pomija pliki nazw lokalnych tych języków (test gałęzi „język bez pliku nazw”, KO-141), `zmianaDanych` (data → data) podstawia pola eksportu (np. `pelna` przed PIN z F-20), ostatnie wyłącza warunki startu: S3/S4/S8, warunek „pole pelna w eksporcie” (S6) i wymóg zamrożonych adresów — reguła S6 dla zbudowanych stron działa zawsze (testy sitemap przy indeksowanie=true na danych przed wydaniem); CLI nie przekazuje żadnego. */
+export async function build({ out = join(ROOT, 'dist'), cfg: over = {}, slugi, plan, zmianaDanych, pominStraznikowStartu = false, bezNazw = [], plakietkaDir = join(ROOT, 'assets/plakietka') } = {}) {
   const cfg = { ...readJson('config.json'), ...over };
   if (!hasData()) throw new Error('brak danych z aplikacji — uruchom: npm run dane');
   checkPin();
@@ -54,7 +54,7 @@ export async function build({ out = join(ROOT, 'dist'), cfg: over = {}, slugi, z
   ({ data, figs, sil } = remapSlugs({ data, figs, sil }, new Map(data[langs[0]].exercises.map(e => [e.slug, eff.slugs.get(e.id)]))));
   for (const l of langs) bySlug[l] = new Map(data[l].exercises.map(e => [e.slug, e]));
   const startErrors = []; /* błędy S3/S4/S8 zgłaszane razem z S6 (po zbudowaniu stron, przed zapisem): jeden komunikat ze wszystkimi naruszeniami */
-  if (!pominStraznikowStartu) { const g = startGuards({ cfg, pin, manifest: man, data, langs }); startErrors.push(...g.errors); warnings.push(...g.warnings); }
+  if (!pominStraznikowStartu) { const g = startGuards({ cfg, pin, manifest: man, data, langs, files: plan === undefined ? {} : { plan } }); startErrors.push(...g.errors); warnings.push(...g.warnings); }
   /* Z-33: wstawki stron prawnych (tylko data obowiązywania), liczba dni bez opłat z kodu aplikacji, teksty prawne */
   const wartosci = { dataObowiazywania: cfg.dataObowiazywania ?? '' };
   const uiEn = readJson('src/ui/en.json'), dni = dniBezOplat(), prawne = wczytajPrawne({ langs, wartosci, brak: Object.fromEntries(Object.entries(ui).map(([l, x]) => [l, x.prawneBrak]).filter(([, x]) => x)) });
