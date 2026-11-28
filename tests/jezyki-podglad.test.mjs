@@ -18,9 +18,9 @@ const read = (out, f) => readFileSync(join(out, f), 'utf8');
 const robots = h => h.match(/<meta name="robots" content="([^"]*)">/)?.[1] ?? null;
 const hrefs = h => [...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => [m[1], m[2]]);
 
-test('config: budowane są wszystkie języki z eksportu aplikacji (35), indeksowanie wyłączone, do indeksu tylko podzbiór (po przeglądzie native speakera)', () => {
+test('config: budowane są wszystkie języki z eksportu aplikacji (35), indeksowanie włączone (Z-60), do indeksu tylko podzbiór (po przeglądzie native speakera)', () => {
   assert.equal(ALL.length, 35); assert.deepEqual([...cfg0.jezyki].sort(), [...ALL].sort()); assert.equal(new Set(cfg0.jezyki).size, 35);
-  assert.equal(cfg0.indeksowanie, false); assert.ok(cfg0.indeksujJezyki.length > 0 && cfg0.indeksujJezyki.every(l => cfg0.jezyki.includes(l)));
+  assert.equal(cfg0.indeksowanie, true); assert.equal(cfg0.indeksowanieOd, '2026-11-29'); /* KO-161 (28.11.2026): „Pilnują nowego stanu (Rekomendowane)” */ assert.ok(cfg0.indeksujJezyki.length > 0 && cfg0.indeksujJezyki.every(l => cfg0.jezyki.includes(l)));
   assert.ok(cfg0.indeksujJezyki.length < cfg0.jezyki.length, 'nie wszystkie języki są w indeksie bez przeglądu');
   for (const l of ALL) assert.ok(existsSync(new URL(`../src/ui/${l}.json`, import.meta.url)), `src/ui/${l}.json`);
 });
