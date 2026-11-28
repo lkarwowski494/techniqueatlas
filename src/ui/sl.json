@@ -5,10 +5,10 @@
   "library": "Knjižnica",
   "allExercises": "Vse vaje",
   "countLine": {
-    "one": "{n} vaja z opisom tehnike, mišicami in alternativami.",
-    "two": "{n} vaji z opisom tehnike, mišicami in alternativami.",
-    "few": "{n} vaje z opisom tehnike, mišicami in alternativami.",
-    "other": "{n} vaj z opisom tehnike, mišicami in alternativami."
+    "one": "{n} vaja — brskajte po mišični skupini in opremi.",
+    "two": "{n} vaji — brskajte po mišični skupini in opremi.",
+    "few": "{n} vaje — brskajte po mišični skupini in opremi.",
+    "other": "{n} vaj — brskajte po mišični skupini in opremi."
   },
   "searchLabel": "Iskanje vaj",
   "searchPlaceholder": "Ime vaje",
@@ -28,12 +28,23 @@
   "language": "Jezik",
   "privacy": "Zasebnost",
   "rights": "© Apps4Brew. Vse pravice pridržane.",
-  "appStore": "Prenesi v App Store",
+  "appStore": "Prenesi v trgovini App Store",
   "skip": "Preskoči na vsebino",
   "breadcrumbs": "Drobtinice",
   "pageNotFound": "Strani ni mogoče najti",
   "exercisesIn": "Vaje: {nazwa}",
   "anyOf": "{lista}",
+  "menu": "Meni",
+  "menuMain": "Glavni meni",
+  "tempo": "Tempo ponovitve",
+  "tempoTotal": "skupaj {t} na ponovitev",
+  "sec": "s",
+  "nameLabel": "Ime",
+  "muscles": "Mišice",
+  "commonErrors": "Pogoste napake:",
+  "emptyHint": "Spremenite ali počistite filtre, da vidite vaje.",
+  "changeLanguage": "Jezik: {nazwa}. Zamenjaj jezik",
+  "howTo": "Kako izvesti to vajo?",
   "families": {
     "squat": "Počepi",
     "bench_press": "Potisk s klopi",
@@ -41,8 +52,8 @@
     "pushup_plank": "Sklece in plank",
     "dip": "Dipi",
     "overhead_press": "Potisk nad glavo",
-    "row": "Veslanja",
-    "cable_row": "Veslanja na škripcu",
+    "row": "Veslanje",
+    "cable_row": "Veslanje na škripcu",
     "pull_up": "Zgibi in viseči položaji",
     "pulldown": "Poteg palice navzdol",
     "lunge": "Izpadni koraki in vzponi na klop",
@@ -50,7 +61,7 @@
     "leg_isolation": "Pregibi in iztegi nog",
     "calf_raise": "Dvigi na prste",
     "hip_bridge": "Hip thrusti in mostički",
-    "kb_ballistic": "Kettlebell: zamahi in sunki",
+    "kb_ballistic": "Kettlebell: zamahi in potegi",
     "olympic": "Olimpijski dvigi",
     "back_extension": "Iztegi trupa",
     "curl": "Pregibi za biceps",
@@ -62,7 +73,7 @@
     "core_floor": "Trebuh na tleh",
     "core_hang": "Trebuh v visu",
     "core_standing": "Core stoje in rotacije",
-    "carry": "Nošenja",
+    "carry": "Nošenje bremen",
     "cardio": "Kardio",
     "plyo": "Skoki in pliometrija",
     "sled_throw": "Sani in meti",
@@ -73,10 +84,37 @@
     "mobility_floor": "Gibljivost na tleh",
     "foam_roll": "Valjanje s penastim valjem",
     "neck": "Vrat",
-    "forearm": "Podlakti",
+    "forearm": "Podlakti in prijem",
     "thruster": "Thrusterji",
-    "chest_press_machine": "Naprave za potisk prsi",
+    "chest_press_machine": "Naprave za potiske",
     "cable_press": "Potiski na škripcih",
-    "kneeling_hinge": "Pregib v kolkih na kolenih"
+    "kneeling_hinge": "Pregib v kolkih kleče in sede"
+  },
+  "wynik": "{n} od {m} vaj",
+  "wszystkieJezyki": "vsi jeziki ({n})",
+  "appleZnaki": "App Store in logotip Apple sta blagovni znamki družbe Apple Inc., registrirani v ZDA in drugih državah.",
+  "prawne": {
+    "nav": "Pravni dokumenti",
+    "privacy": "Zasebnost",
+    "terms": "Pogoji"
+  },
+  "prawneBrak": {
+    "dataObowiazywania": "(datum objave)"
+  },
+  "wsparcie": {
+    "w1": "Ta spletna stran je brezplačna.",
+    "w2": "Aplikacija vam brez naročnine ponuja {dni} dni treninga na mesec. Polna različica je plačljiva: naročnina ali trajni dostop.",
+    "w3": "Njen nakup podpira tudi razvoj te spletne strani."
+  },
+  "ramka": {
+    "tytul": "V aplikaciji {nazwa}",
+    "z1": "V aplikaciji lahko to vajo dodate v trening ali v lastno predlogo.",
+    "z2": "Med treningom zapišete vsako serijo, ob njej pa vidite rezultat iz prejšnjega treninga.",
+    "z3": "Ko serijo označite kot opravljeno, se začne odštevanje počitka.",
+    "z4": "Če opreme nimate ali je zasedena, vam aplikacija predlaga nadomestke, tudi isti gib z drugo opremo.",
+    "z5": "Ko izberete, kje trenirate, seznam prikaže vaje, ki jih lahko tam izvedete.",
+    "z6": "Na zaslonu vaje vidite svoje zadnje treninge z njo, v razdelku »Napredek« pa graf in rekorde.",
+    "z7": "Iz predlog sestavite tedenski načrt ali pa predloge in načrt ustvarite na podlagi nekaj izbir.",
+    "z8": "Zgodovina, napredek, predloge in varnostne kopije so vedno na voljo, tudi brez plačljive različice."
   }
 }

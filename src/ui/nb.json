@@ -4,16 +4,19 @@
   "home": "Hjem",
   "library": "Bibliotek",
   "allExercises": "Alle øvelser",
-  "countLine": "{n} øvelser med teknikktips, muskler og alternativer.",
+  "countLine": {
+    "one": "{n} øvelse – bla etter kroppsdel og utstyr.",
+    "other": "{n} øvelser – bla etter kroppsdel og utstyr."
+  },
   "searchLabel": "Søk etter øvelser",
   "searchPlaceholder": "Navn på øvelsen",
   "noResults": "Ingen øvelser for disse filtrene",
   "clearFilters": "Fjern filtre",
-  "byMuscle": "Muskelgrupper",
+  "byMuscle": "Kroppsdeler",
   "byEquipment": "Utstyr",
   "byMovement": "Bevegelsestype",
   "basics": "Grunnøvelser",
-  "filterMuscle": "Muskelgruppe",
+  "filterMuscle": "Kroppsdel",
   "filterEquipment": "Utstyr",
   "filterMovement": "Bevegelsestype",
   "filterAll": "Alle",
@@ -29,6 +32,17 @@
   "pageNotFound": "Fant ikke siden",
   "exercisesIn": "Øvelser: {nazwa}",
   "anyOf": "{lista}",
+  "menu": "Meny",
+  "menuMain": "Hovedmeny",
+  "tempo": "Tempo per repetisjon",
+  "tempoTotal": "totalt {t} per repetisjon",
+  "sec": "s",
+  "nameLabel": "Navn",
+  "muscles": "Muskler",
+  "commonErrors": "Vanlige feil:",
+  "emptyHint": "Endre eller fjern filtrene for å se øvelser.",
+  "changeLanguage": "Språk: {nazwa}. Bytt språk",
+  "howTo": "Hvordan gjør du denne øvelsen?",
   "families": {
     "squat": "Knebøy",
     "bench_press": "Benkpress",
@@ -45,7 +59,7 @@
     "leg_isolation": "Beincurl og beinstrekk",
     "calf_raise": "Tåhev",
     "hip_bridge": "Hip thrusts og broer",
-    "kb_ballistic": "Kettlebell-svinger og snatches",
+    "kb_ballistic": "Kettlebell: swing og snatch",
     "olympic": "Olympiske løft",
     "back_extension": "Ryggstrekk",
     "curl": "Curl",
@@ -68,10 +82,37 @@
     "mobility_floor": "Mobilitet på gulvet",
     "foam_roll": "Foamrolling",
     "neck": "Nakke",
-    "forearm": "Underarmer",
+    "forearm": "Underarmer og grep",
     "thruster": "Thrusters",
-    "chest_press_machine": "Brystpressmaskiner",
+    "chest_press_machine": "Pressmaskiner",
     "cable_press": "Kabelpress",
-    "kneeling_hinge": "Hoftehengsel på knær"
+    "kneeling_hinge": "Hoftehengsel knestående og sittende"
+  },
+  "wynik": "{n} av {m} øvelser",
+  "wszystkieJezyki": "alle språk ({n})",
+  "appleZnaki": "App Store og Apple-logoen er varemerker for Apple Inc., registrert i USA og andre land.",
+  "prawne": {
+    "nav": "Juridiske dokumenter",
+    "privacy": "Personvern",
+    "terms": "Vilkår"
+  },
+  "prawneBrak": {
+    "dataObowiazywania": "(publiseringsdato)"
+  },
+  "wsparcie": {
+    "w1": "Denne nettsiden er gratis.",
+    "w2": "Appen gir deg {dni} treningsdager i måneden uten abonnement. Fullversjonen koster penger: abonnement eller livstidstilgang.",
+    "w3": "Når du kjøper den, støtter du også utviklingen av denne nettsiden."
+  },
+  "ramka": {
+    "tytul": "I {nazwa}-appen",
+    "z1": "I appen kan du legge til denne øvelsen i en økt eller i din egen mal.",
+    "z2": "Under økten logger du hvert sett, og ved siden av ser du resultatet fra forrige gang.",
+    "z3": "Når du huker av et sett, starter nedtellingen av hvilen.",
+    "z4": "Har du ikke utstyret, eller er det opptatt, foreslår appen erstatninger, også den samme bevegelsen på et annet apparat.",
+    "z5": "Når du har valgt hvor du trener, viser listen øvelsene du kan gjøre der.",
+    "z6": "På øvelsesskjermen ser du de siste øktene dine med den, og under «Fremgang» finner du graf og rekorder.",
+    "z7": "Med malene kan du sette opp en ukeplan, eller generere maler og en plan ut fra noen få valg.",
+    "z8": "Historikk, fremgang, maler og sikkerhetskopi er alltid tilgjengelige, også uten betalt versjon."
   }
 }

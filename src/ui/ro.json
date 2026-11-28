@@ -5,9 +5,9 @@
   "library": "Bibliotecă",
   "allExercises": "Toate exercițiile",
   "countLine": {
-    "one": "{n} exercițiu cu descrierea tehnicii, mușchii lucrați și înlocuitori.",
-    "few": "{n} exerciții cu descrierea tehnicii, mușchii lucrați și înlocuitori.",
-    "other": "{n} de exerciții cu descrierea tehnicii, mușchii lucrați și înlocuitori."
+    "one": "{n} exercițiu — răsfoiți după grupă musculară și echipament.",
+    "few": "{n} exerciții — răsfoiți după grupă musculară și echipament.",
+    "other": "{n} de exerciții — răsfoiți după grupă musculară și echipament."
   },
   "searchLabel": "Caută exerciții",
   "searchPlaceholder": "Numele exercițiului",
@@ -33,6 +33,17 @@
   "pageNotFound": "Pagina nu a fost găsită",
   "exercisesIn": "Exerciții: {nazwa}",
   "anyOf": "{lista}",
+  "menu": "Meniu",
+  "menuMain": "Meniu principal",
+  "tempo": "Tempoul repetării",
+  "tempoTotal": "în total {t} pe repetare",
+  "sec": "s",
+  "nameLabel": "Nume",
+  "muscles": "Mușchi",
+  "commonErrors": "Greșeli frecvente:",
+  "emptyHint": "Schimbați sau ștergeți filtrele pentru a vedea exercițiile.",
+  "changeLanguage": "Limba: {nazwa}. Schimbă limba",
+  "howTo": "Cum se face acest exercițiu?",
   "families": {
     "squat": "Genuflexiuni",
     "bench_press": "Împins la bancă",
@@ -70,12 +81,39 @@
     "hip_abd_add": "Abducție și adducție de șold",
     "mobility_stand": "Mobilitate în picioare",
     "mobility_floor": "Mobilitate la sol",
-    "foam_roll": "Rularea cu rola",
+    "foam_roll": "Rulare cu rola",
     "neck": "Gât",
-    "forearm": "Antebrațe",
+    "forearm": "Antebrațe și priză",
     "thruster": "Thrustere",
-    "chest_press_machine": "Aparate de împins pentru piept",
+    "chest_press_machine": "Aparate de împins",
     "cable_press": "Împingeri la cablu",
-    "kneeling_hinge": "Flexie de șold în genunchi"
+    "kneeling_hinge": "Flexie de șold în genunchi și șezând"
+  },
+  "wynik": "{n} din {m} exerciții",
+  "wszystkieJezyki": "toate limbile ({n})",
+  "appleZnaki": "App Store și sigla Apple sunt mărci comerciale ale Apple Inc., înregistrate în SUA și în alte țări.",
+  "prawne": {
+    "nav": "Documente juridice",
+    "privacy": "Confidențialitate",
+    "terms": "Termeni"
+  },
+  "prawneBrak": {
+    "dataObowiazywania": "(data publicării)"
+  },
+  "wsparcie": {
+    "w1": "Acest site este gratuit.",
+    "w2": "Aplicația vă oferă {dni} zile de antrenament pe lună fără abonament. Versiunea completă este cu plată: abonament sau acces pe viață.",
+    "w3": "Achiziționarea ei susține și dezvoltarea acestui site."
+  },
+  "ramka": {
+    "tytul": "În aplicația {nazwa}",
+    "z1": "În aplicație puteți adăuga acest exercițiu la un antrenament sau la propriul șablon.",
+    "z2": "În timpul antrenamentului înregistrați fiecare serie și vedeți alături rezultatul de data trecută.",
+    "z3": "După ce bifați o serie, pornește cronometrul pentru pauză.",
+    "z4": "Dacă nu aveți echipamentul sau este ocupat, aplicația vă sugerează înlocuitori, inclusiv aceeași mișcare pe alt echipament.",
+    "z5": "După ce alegeți locul de antrenament, lista afișează exercițiile pe care le puteți face acolo.",
+    "z6": "Pe ecranul exercițiului vedeți ultimele antrenamente cu el, iar în „Progres” un grafic și recordurile.",
+    "z7": "Din șabloane vă puteți face un plan săptămânal sau puteți genera șabloane și un plan pornind de la câteva opțiuni.",
+    "z8": "Istoricul, progresul, șabloanele și copia de rezervă sunt disponibile oricând, chiar și fără versiunea cu plată."
   }
 }

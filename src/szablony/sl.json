@@ -1,0 +1,39 @@
+{
+ "tytulCwiczenia": "{nazwa} — {dopisek}",
+ "nazwaPodwojna": "{lokalna} ({angielska})",
+ "miesnieGlowne": "Glavne mišice: {lista}.",
+ "miesniePomocnicze": "Pomožne mišice: {lista}.",
+ "partia": "Mišična skupina: {grupa}.",
+ "sprzet": "Potrebna oprema: {lista}.",
+ "rodzaj": "Vrsta gibanja: {rodzaj}.",
+ "blad": "Pogosta napaka: {zdanie}",
+ "albo": " ali ",
+ "pytania": {
+  "setup": "Kako zavzamete začetni položaj?",
+  "move": "Kako izvedete gib?",
+  "miesnie": "Katere mišice so aktivne?",
+  "tips": "Kaj pomaga pri tehniki?",
+  "mistakes": "Katerim napakam se izogibati?",
+  "sprzet": "Kakšno opremo potrebujete?",
+  "zamienniki": "S čim jo lahko nadomestite?"
+ },
+ "opisGlownej": "{n} {opisow}: risba gibanja pri {f}, nasveti za tehniko pri {c}, nadomestki pri {z}.",
+ "opisow": {
+  "one": "opis",
+  "few": "opisi",
+  "many": "opisi",
+  "other": "opisov",
+  "two": "opisa"
+ },
+ "opisListy": "{n} {pozycji} od A do Ž s filtri po mišični skupini, opremi in vrsti gibanja.",
+ "pozycji": {
+  "one": "vnos",
+  "few": "vnosi",
+  "many": "vnosi",
+  "other": "vnosov",
+  "two": "vnosa"
+ },
+ "opisKategorii": "{n} {pozycji}, med njimi {lista}.",
+ "opisKategoriiJedna": "En vnos: {lista}.",
+ "opisKategoriiBezPrzykladow": "{n} {pozycji} z risbo gibanja pri {f} in nasveti za tehniko pri {c}."
+}

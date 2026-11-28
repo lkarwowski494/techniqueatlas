@@ -4,7 +4,10 @@
   "home": "Home",
   "library": "Library",
   "allExercises": "All exercises",
-  "countLine": "{n} exercises with technique notes, muscles and alternatives.",
+  "countLine": {
+    "one": "{n} exercise — browse by muscle group and equipment.",
+    "other": "{n} exercises — browse by muscle group and equipment."
+  },
   "searchLabel": "Search exercises",
   "searchPlaceholder": "Exercise name",
   "noResults": "No exercises match these filters",
@@ -29,6 +32,20 @@
   "pageNotFound": "Page not found",
   "exercisesIn": "Exercises: {nazwa}",
   "anyOf": "{lista}",
+  "menu": "Menu",
+  "menuMain": "Main menu",
+  "tempo": "Repetition tempo",
+  "tempoTotal": "{t} per repetition in total",
+  "sec": "s",
+  "nameLabel": "Name",
+  "muscles": "Muscles",
+  "commonErrors": "Common mistakes:",
+  "emptyHint": "Change or clear the filters to see exercises.",
+  "changeLanguage": "Language: {nazwa}. Change language",
+  "howTo": "How do you do this exercise?",
+  "wynik": "{n} of {m} exercises",
+  "wszystkieJezyki": "all languages ({n})",
+  "appleZnaki": "App Store and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries.",
   "families": {
     "squat": "Squats",
     "bench_press": "Bench press",
@@ -73,5 +90,29 @@
     "chest_press_machine": "Press machines (chest and shoulders)",
     "cable_press": "Cable presses",
     "kneeling_hinge": "Kneeling and seated hinge"
+  },
+  "prawne": {
+    "nav": "Legal documents",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "prawneBrak": {
+    "dataObowiazywania": "(publication date)"
+  },
+  "wsparcie": {
+    "w1": "This website is free to use.",
+    "w2": "The app gives you {dni} training days a month without a subscription. The full version is paid: a subscription or lifetime access.",
+    "w3": "Buying it also supports this website."
+  },
+  "ramka": {
+    "tytul": "In the {nazwa} app",
+    "z1": "In the app, you can add this exercise to a workout or to your own template.",
+    "z2": "During a workout, you log each set and see your previous result next to it.",
+    "z3": "When you tick off a set, the rest timer starts.",
+    "z4": "If you don't have the equipment or it's taken, the app suggests alternatives, including the same movement with different equipment.",
+    "z5": "Once you choose where you train, the list shows the exercises you can do there.",
+    "z6": "The exercise screen lists your recent sessions with it, and Progress shows a chart and your records.",
+    "z7": "You can build a weekly plan from your templates, or generate templates and a plan from a few choices.",
+    "z8": "Your history, progress, templates and backups are always available, even without the paid version."
   }
 }

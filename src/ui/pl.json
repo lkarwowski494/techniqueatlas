@@ -5,10 +5,10 @@
   "library": "Biblioteka",
   "allExercises": "Wszystkie ćwiczenia",
   "countLine": {
-    "one": "{n} ćwiczenie z opisem techniki, mięśniami i zamiennikami.",
-    "few": "{n} ćwiczenia z opisem techniki, mięśniami i zamiennikami.",
-    "many": "{n} ćwiczeń z opisem techniki, mięśniami i zamiennikami.",
-    "other": "{n} ćwiczenia z opisem techniki, mięśniami i zamiennikami."
+    "one": "{n} ćwiczenie — przeglądaj według partii mięśniowej i sprzętu.",
+    "few": "{n} ćwiczenia — przeglądaj według partii mięśniowej i sprzętu.",
+    "many": "{n} ćwiczeń — przeglądaj według partii mięśniowej i sprzętu.",
+    "other": "{n} ćwiczenia — przeglądaj według partii mięśniowej i sprzętu."
   },
   "searchLabel": "Szukaj ćwiczenia",
   "searchPlaceholder": "Nazwa ćwiczenia",
@@ -34,6 +34,20 @@
   "pageNotFound": "Nie znaleziono strony",
   "exercisesIn": "Ćwiczenia: {nazwa}",
   "anyOf": "{lista}",
+  "menu": "Menu",
+  "menuMain": "Menu główne",
+  "tempo": "Tempo powtórzenia",
+  "tempoTotal": "razem {t} na powtórzenie",
+  "sec": "s",
+  "nameLabel": "Nazwa",
+  "muscles": "Mięśnie",
+  "commonErrors": "Częste błędy:",
+  "emptyHint": "Zmień albo wyczyść filtry, żeby zobaczyć ćwiczenia.",
+  "changeLanguage": "Język: {nazwa}. Zmień język",
+  "howTo": "Jak zrobić to ćwiczenie?",
+  "wynik": "{n} z {m} ćwiczeń",
+  "wszystkieJezyki": "wszystkie języki ({n})",
+  "appleZnaki": "App Store i logo Apple są znakami towarowymi firmy Apple Inc., zarejestrowanymi w USA i innych krajach.",
   "families": {
     "squat": "Przysiady",
     "bench_press": "Wyciskanie leżąc",
@@ -78,5 +92,29 @@
     "chest_press_machine": "Maszyny do wyciskania",
     "cable_press": "Wyciskanie na linkach",
     "kneeling_hinge": "Skłony w klęku i siedząc"
+  },
+  "prawne": {
+    "nav": "Dokumenty prawne",
+    "privacy": "Prywatność",
+    "terms": "Warunki"
+  },
+  "prawneBrak": {
+    "dataObowiazywania": "(data publikacji)"
+  },
+  "wsparcie": {
+    "w1": "Ta strona jest bezpłatna.",
+    "w2": "Aplikacja daje {dni} dni treningowych w miesiącu bez subskrypcji. Pełna wersja jest płatna: subskrypcja albo dostęp dożywotni.",
+    "w3": "Jej zakup wspiera też rozwój tej strony."
+  },
+  "ramka": {
+    "tytul": "W aplikacji {nazwa}",
+    "z1": "W aplikacji dodasz to ćwiczenie do treningu albo do własnego szablonu.",
+    "z2": "W czasie treningu zapisujesz każdą serię, a obok widzisz wynik z poprzedniego razu.",
+    "z3": "Po odhaczeniu serii zaczyna się odliczanie przerwy.",
+    "z4": "Gdy nie masz sprzętu albo jest zajęty, aplikacja podsuwa zamienniki, także ten sam ruch na innym przyrządzie.",
+    "z5": "Po wybraniu miejsca treningu lista pokazuje ćwiczenia, które da się tam zrobić.",
+    "z6": "Na ekranie ćwiczenia widzisz swoje ostatnie treningi z nim, a w „Postępach” wykres i rekordy.",
+    "z7": "Z szablonów ułożysz plan tygodnia albo wygenerujesz szablony i plan z kilku założeń.",
+    "z8": "Historia, postępy, szablony i kopia zapasowa są dostępne zawsze, także bez płatnej wersji."
   }
 }

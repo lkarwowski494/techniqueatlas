@@ -66,11 +66,11 @@ test('strona / (wybór języka): canonical na siebie, pełny zestaw hreflang (ka
 });
 test('lang strony: <html lang> i odnośniki językowe — sr-Cyrl dla serbskiego, es-419 zostaje (znacznik języka, nie kod wyszukiwarki)', () => {
   assert.match(read('sr/exercises/back-squat/index.html'), /<html lang="sr-Cyrl">/); assert.match(read('es-419/exercises/back-squat/index.html'), /<html lang="es-419">/);
-  assert.match(read('en/exercises/back-squat/index.html'), /<a href="[^"]*" hreflang="sr-Cyrl" lang="sr-Cyrl">/);
+  assert.match(read('en/exercises/back-squat/index.html'), /<a href="[^"]*">all languages \(\d+\)<\/a>/); /* Z-40 006: stopka ma skrót (bieżący, angielski, „wszystkie języki”); pełna lista z sr-Cyrl jest na stronie wyboru języka (niżej) */
   assert.match(read('index.html'), /hreflang="sr-Cyrl" lang="sr-Cyrl"/);
 });
 test('mapy witryny: xhtml:link z tymi samymi kodami (es-XX × region, sr-Cyrl), wzajemnie i bez duplikatów', () => {
-  const xml = read('sitemap-en.xml'), block = xml.match(/<url><loc>[^<]*\/en\/exercises\/[^<]+<\/loc>((?:<xhtml:link[^>]*\/>)+)<\/url>/)[1];
+  const xml = read('sitemap-en.xml'), block = xml.match(/<url><loc>[^<]*\/en\/exercises\/[^<]+<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?((?:<xhtml:link[^>]*\/>)+)(?:<image:image>.*?<\/image:image>)?<\/url>/)[1];
   const alts = [...block.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map(m => [m[1], m[2]]), codes = alts.map(a => a[0]);
   assert.equal(new Set(codes).size, codes.length);
   for (const r of ES_419_HREFLANG_REGIONS) assert.ok(codes.includes(`es-${r}`), r);

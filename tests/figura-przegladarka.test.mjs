@@ -34,7 +34,8 @@ test('„Ogranicz ruch”: wybór częstego błędu odsłania widoki z pozą bł
   await withPage({ reducedMotion: 'reduce' }, async page => {
     await page.waitForTimeout(300); await page.locator('[data-error]:visible').first().click();
     assert.equal(await vis(page, '[data-views]'), true); assert.equal(await vis(page, '[data-error-text]'), true);
-    assert.equal(await page.locator('[data-pause]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('[data-pause]').getAttribute('aria-pressed'), null); /* Z-40 003: przycisk animacji bez aria-pressed (stan niesie zmienna etykieta); wcześniej oczekiwano 'true' */
+    assert.equal(await page.locator('[data-pause]').textContent(), 'Resume animation');
   });
 });
 test('bez ograniczenia ruchu: animowane widoki zastępują pozycje, przycisk „Pause animation”, kształty się zmieniają w czasie', { skip: SKIP }, async () => {
@@ -42,7 +43,7 @@ test('bez ograniczenia ruchu: animowane widoki zastępują pozycje, przycisk „
     await page.waitForSelector('[data-views]:not([hidden])');
     assert.equal(await vis(page, '[data-poses]'), false); assert.equal(await page.locator('[data-pause]').textContent(), 'Pause animation');
     const a = await page.locator('[data-g]').first().innerHTML(); await page.waitForTimeout(700); assert.notEqual(await page.locator('[data-g]').first().innerHTML(), a);
-    await page.click('[data-pause]'); assert.equal(await page.locator('[data-pause]').getAttribute('aria-pressed'), 'true');
+    await page.click('[data-pause]'); assert.equal(await page.locator('[data-pause]').getAttribute('aria-pressed'), null); assert.equal(await page.locator('[data-pause]').textContent(), 'Resume animation'); /* Z-40 003: zamiast aria-pressed='true' — etykieta „Resume animation” */
   });
 });
 test('sylwetka: dwa rysunki (przód, tył) mają rozmiar, a partie ćwiczenia mają kolor akcentu (zmienne CSS przez <use>), nie domyślny', async () => {
@@ -53,7 +54,7 @@ test('sylwetka: dwa rysunki (przód, tył) mają rozmiar, a partie ćwiczenia ma
   });
 });
 test('404: adresy od korzenia (strona 404.html jest serwowana pod dowolnym adresem), arkusz stylów i linki języków działają z głębokiej ścieżki', async () => {
-  const h = readFileSync(join(out, '404.html'), 'utf8'); assert.match(h, /<link rel="stylesheet" href="\/assets\/site\.css">/); assert.match(h, /<a href="\/pl\/" lang="pl">/); assert.doesNotMatch(h, /href="(?!\/|\#|https:|data:)/);
+  const h = readFileSync(join(out, '404.html'), 'utf8'); assert.match(h, /<link rel="stylesheet" href="\/assets\/site\.css">/); assert.match(h, /<a href="\/pl\/" lang="pl">/); assert.doesNotMatch(h, /href="(?!\/|\#|https:|data:|mailto:)/); /* BR 28.11.2026: stopka ma mailto: z kontaktem prowadzącego („Jak apps4brew”) */
   const srv = await serve(out), browser = await launch(), page = await browser.newPage();
   try { const r = await page.goto(srv.url + '/a/b/c/nie-ma/'); assert.equal(r.status(), 404); assert.equal((await page.request.get(srv.url + await page.locator('link[rel=stylesheet]').getAttribute('href'))).status(), 200);
     await page.click('a[href="/pl/"]'); assert.match(page.url(), /\/pl\/$/); } finally { await browser.close(); await srv.close(); }

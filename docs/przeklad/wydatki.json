@@ -1,5 +1,186 @@
 {
  "_opis": "Licznik wydatków łącznych na API przekładu i przeglądu (limit 80 USD, słowa właściciela 27.11.2026). Wpisy dopisuje lokalnie: node scripts/przeklad/przeklad-api.mjs --zapisz-wydatek <katalog raportu>; limit w kodzie (scripts/przeklad/wspolne.mjs) jest nadrzędny wobec pola limit_usd.",
  "limit_usd": 80,
- "wpisy": []
+ "wpisy": [
+  {
+   "przebieg": "przeklad",
+   "batch_id": "msgbatch_01BrxigrL8TBaRCkLyo68FEb",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 112078,
+   "tokeny_wy": 73318,
+   "koszt_usd": 0.957336
+  },
+  {
+   "przebieg": "przeglad",
+   "batch_id": "msgbatch_01FVHaVT8rXSf15XireAWGQe",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 156056,
+   "tokeny_wy": 29801,
+   "koszt_usd": 0.6101219999999999
+  },
+  {
+   "przebieg": "przeklad",
+   "batch_id": "msgbatch_01TiZHbqyBjdsXq77TauCBSW",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 1855356,
+   "tokeny_wy": 1135913,
+   "koszt_usd": 15.069842
+  },
+  {
+   "przebieg": "przeglad",
+   "batch_id": "msgbatch_01A8hwfpZYrDQNowLNBfn2W5",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 2504565,
+   "tokeny_wy": 402857,
+   "koszt_usd": 9.037700000000003
+  },
+  {
+   "przebieg": "przeklad",
+   "batch_id": "msgbatch_01NnEA9z9GBN4KjbReqYW54q",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 25456,
+   "tokeny_wy": 5640,
+   "koszt_usd": 0.10731199999999999
+  },
+  {
+   "przebieg": "przeklad",
+   "batch_id": "msgbatch_01KQVj9LbwLRxZAne5oog1zZ",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 42839,
+   "tokeny_wy": 36022,
+   "koszt_usd": 0.445898
+  },
+  {
+   "przebieg": "przeklad",
+   "batch_id": "msgbatch_014brBTYuygaYCcBK6dmK484",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 198472,
+   "tokeny_wy": 27886,
+   "koszt_usd": 0.675804
+  },
+  {
+   "przebieg": "przeglad",
+   "batch_id": "msgbatch_01Rthee1AgDCN64Tfxs9DVBU",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 56264,
+   "tokeny_wy": 17197,
+   "koszt_usd": 0.284498
+  },
+  {
+   "przebieg": "przeklad",
+   "batch_id": "msgbatch_01GheyygU1i4AhE1y9AeDhkQ",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 13617,
+   "tokeny_wy": 2879,
+   "koszt_usd": 0.056024000000000004
+  },
+  {
+   "przebieg": "przeglad",
+   "batch_id": "msgbatch_01JtRNeh2fxFNEB65r9MyED7",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 215283,
+   "tokeny_wy": 13874,
+   "koszt_usd": 0.569306
+  },
+  {
+   "przebieg": "przeklad",
+   "batch_id": "msgbatch_01R3pxmosuVwH3q6UinC2Vj6",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 96849,
+   "tokeny_wy": 3220,
+   "koszt_usd": 0.22589800000000004
+  },
+  {
+   "przebieg": "przeglad",
+   "batch_id": "msgbatch_016a8sMRukZNoccnuZsPmU7p",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 29800,
+   "tokeny_wy": 3227,
+   "koszt_usd": 0.09187000000000001
+  },
+  {
+   "przebieg": "przeklad",
+   "batch_id": "msgbatch_01Xppxh9kvx55HxRaDi9fLpM",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 214543,
+   "tokeny_wy": 46066,
+   "koszt_usd": 0.8897460000000001
+  },
+  {
+   "przebieg": "przeglad",
+   "batch_id": "msgbatch_01BE4Z6eN2JurtfnzQwNaAqS",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 234969,
+   "tokeny_wy": 22557,
+   "koszt_usd": 0.695508
+  },
+  {
+   "przebieg": "przeklad",
+   "batch_id": "msgbatch_01TAXxYh9az8EufehB7Ye4Tf",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 220945,
+   "tokeny_wy": 44661,
+   "koszt_usd": 0.8884999999999998
+  },
+  {
+   "przebieg": "przeglad",
+   "batch_id": "msgbatch_01EZ6mLfn1t6YPcaHceZWvo1",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 204200,
+   "tokeny_wy": 54927,
+   "koszt_usd": 0.9576699999999999
+  },
+  {
+   "przebieg": "przeglad",
+   "batch_id": "msgbatch_01ATbK3tBifD1ZTKKxPNcqYk",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 190849,
+   "tokeny_wy": 52489,
+   "koszt_usd": 0.906588
+  },
+  {
+   "przebieg": "przeglad",
+   "batch_id": "msgbatch_01WwD4Pn2D3bVvrB2c6qM2tB",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-28",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 97765,
+   "tokeny_wy": 19432,
+   "koszt_usd": 0.38985
+  }
+ ]
 }

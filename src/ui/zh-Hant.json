@@ -4,7 +4,7 @@
   "home": "首頁",
   "library": "資料庫",
   "allExercises": "所有動作",
-  "countLine": "共 {n} 個動作，附有技巧提示、肌肉與替代動作。",
+  "countLine": "共 {n} 個動作，可依肌群與器材瀏覽。",
   "searchLabel": "搜尋動作",
   "searchPlaceholder": "動作名稱",
   "noResults": "沒有符合這些篩選條件的動作",
@@ -29,6 +29,17 @@
   "pageNotFound": "找不到頁面",
   "exercisesIn": "動作：{nazwa}",
   "anyOf": "{lista}",
+  "menu": "選單",
+  "menuMain": "主選單",
+  "tempo": "每次的節奏",
+  "tempoTotal": "每次共 {t}",
+  "sec": "秒",
+  "nameLabel": "名稱",
+  "muscles": "肌肉",
+  "commonErrors": "常見錯誤：",
+  "emptyHint": "變更或清除篩選，即可查看動作。",
+  "changeLanguage": "語言：{nazwa}。變更語言",
+  "howTo": "這個動作怎麼做？",
   "families": {
     "squat": "深蹲",
     "bench_press": "臥推",
@@ -41,7 +52,7 @@
     "pull_up": "引體向上與懸吊",
     "pulldown": "滑輪下拉",
     "lunge": "弓箭步與登階",
-    "leg_machine": "腿部器械",
+    "leg_machine": "腿部機器",
     "leg_isolation": "腿彎舉與腿伸展",
     "calf_raise": "提踵",
     "hip_bridge": "臀推與橋式",
@@ -50,7 +61,7 @@
     "back_extension": "背部伸展",
     "curl": "彎舉",
     "triceps": "三頭肌伸展",
-    "delt_raise": "肩部側舉",
+    "delt_raise": "肩部平舉",
     "chest_fly": "飛鳥",
     "shrug": "聳肩",
     "rotator_cuff": "旋轉肌群",
@@ -68,10 +79,37 @@
     "mobility_floor": "地板活動度訓練",
     "foam_roll": "滾筒放鬆",
     "neck": "頸部",
-    "forearm": "前臂",
+    "forearm": "前臂與握力",
     "thruster": "推舉蹲（Thruster）",
-    "chest_press_machine": "胸推機",
+    "chest_press_machine": "推舉機器",
     "cable_press": "滑輪推舉",
-    "kneeling_hinge": "跪姿髖關節鉸鏈"
+    "kneeling_hinge": "跪姿與坐姿髖關節鉸鏈"
+  },
+  "wynik": "{n} / {m} 個動作",
+  "wszystkieJezyki": "所有語言（{n}）",
+  "appleZnaki": "App Store 和 Apple 標誌是 Apple Inc. 在美國及其他國家和地區註冊的商標。",
+  "prawne": {
+    "nav": "法律文件",
+    "privacy": "隱私權",
+    "terms": "條款"
+  },
+  "prawneBrak": {
+    "dataObowiazywania": "（發布日期）"
+  },
+  "wsparcie": {
+    "w1": "本網站可免費使用。",
+    "w2": "不訂閱的話，App 每月提供 {dni} 個訓練日。完整版需要付費：訂閱或永久使用權。",
+    "w3": "購買 App 也能支持這個網站的發展。"
+  },
+  "ramka": {
+    "tytul": "在 {nazwa} App 中",
+    "z1": "在 App 中，你可以把這個動作加入訓練，或加入你自己的範本。",
+    "z2": "訓練時你可以記錄每一組，旁邊還會顯示上次的成績。",
+    "z3": "勾選一組後，就會開始休息倒數。",
+    "z4": "沒有器材或器材被佔用時，App 會推薦替代動作，包括用其他器材做同樣的動作。",
+    "z5": "選好訓練地點後，清單會顯示在那裡能做的動作。",
+    "z6": "在動作畫面可以看到你最近做這個動作的訓練，在「進度」中則有圖表和新紀錄。",
+    "z7": "你可以用範本排出每週計畫，或根據幾個設定自動產生範本和計畫。",
+    "z8": "歷史紀錄、進度、範本和備份隨時都能使用，沒有付費版也一樣。"
   }
 }

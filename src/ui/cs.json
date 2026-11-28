@@ -5,10 +5,10 @@
   "library": "Knihovna",
   "allExercises": "Všechny cviky",
   "countLine": {
-    "one": "{n} cvik s popisem techniky, svaly a alternativami.",
-    "few": "{n} cviky s popisem techniky, svaly a alternativami.",
-    "many": "{n} cviku s popisem techniky, svaly a alternativami.",
-    "other": "{n} cviků s popisem techniky, svaly a alternativami."
+    "one": "{n} cvik — procházejte podle svalové partie a vybavení.",
+    "few": "{n} cviky — procházejte podle svalové partie a vybavení.",
+    "many": "{n} cviku — procházejte podle svalové partie a vybavení.",
+    "other": "{n} cviků — procházejte podle svalové partie a vybavení."
   },
   "searchLabel": "Hledat cviky",
   "searchPlaceholder": "Název cviku",
@@ -34,6 +34,17 @@
   "pageNotFound": "Stránka nenalezena",
   "exercisesIn": "Cviky: {nazwa}",
   "anyOf": "{lista}",
+  "menu": "Menu",
+  "menuMain": "Hlavní menu",
+  "tempo": "Tempo opakování",
+  "tempoTotal": "celkem {t} na opakování",
+  "sec": "s",
+  "nameLabel": "Název",
+  "muscles": "Svaly",
+  "commonErrors": "Časté chyby:",
+  "emptyHint": "Změňte nebo zrušte filtry, abyste viděli cviky.",
+  "changeLanguage": "Jazyk: {nazwa}. Změnit jazyk",
+  "howTo": "Jak provést tento cvik?",
   "families": {
     "squat": "Dřepy",
     "bench_press": "Tlaky v lehu",
@@ -51,7 +62,7 @@
     "calf_raise": "Výpony na lýtka",
     "hip_bridge": "Hip thrusty a mostíky",
     "kb_ballistic": "Kettlebell: švihy a trhy",
-    "olympic": "Olympijské zdvihy",
+    "olympic": "Nadhoz a trh",
     "back_extension": "Extenze trupu",
     "curl": "Bicepsové zdvihy",
     "triceps": "Extenze na triceps",
@@ -68,15 +79,42 @@
     "sled_throw": "Saně a hody",
     "strongman": "Strongman",
     "glute_floor": "Hýždě na zemi",
-    "hip_abd_add": "Přitahování a odtahování nohou",
+    "hip_abd_add": "Odtahování a přitahování nohou",
     "mobility_stand": "Mobilita ve stoje",
     "mobility_floor": "Mobilita na zemi",
-    "foam_roll": "Masážní válec",
+    "foam_roll": "Rolování na válci",
     "neck": "Krk",
-    "forearm": "Předloktí",
+    "forearm": "Předloktí a úchop",
     "thruster": "Thrustery",
-    "chest_press_machine": "Tlakové stroje na hrudník",
+    "chest_press_machine": "Stroje na tlaky",
     "cable_press": "Tlaky na kladkách",
     "kneeling_hinge": "Předklony v kleku a vsedě"
+  },
+  "wynik": "{n} z {m} cviků",
+  "wszystkieJezyki": "všechny jazyky ({n})",
+  "appleZnaki": "App Store a logo Apple jsou ochranné známky společnosti Apple Inc. registrované v USA a dalších zemích.",
+  "prawne": {
+    "nav": "Právní dokumenty",
+    "privacy": "Soukromí",
+    "terms": "Podmínky"
+  },
+  "prawneBrak": {
+    "dataObowiazywania": "(datum zveřejnění)"
+  },
+  "wsparcie": {
+    "w1": "Používání tohoto webu je bezplatné.",
+    "w2": "Aplikace nabízí {dni} tréninkových dnů v měsíci bez předplatného. Plná verze je placená: předplatné, nebo doživotní přístup.",
+    "w3": "Jejím zakoupením zároveň podpoříte rozvoj tohoto webu."
+  },
+  "ramka": {
+    "tytul": "V aplikaci {nazwa}",
+    "z1": "V aplikaci můžete tento cvik přidat do tréninku nebo do vlastní šablony.",
+    "z2": "Během tréninku zapisujete každou sérii a vedle vidíte výsledek z minula.",
+    "z3": "Po odškrtnutí série se spustí odpočet pauzy.",
+    "z4": "Když vybavení nemáte nebo je obsazené, aplikace nabídne náhrady, včetně stejného pohybu na jiném nářadí.",
+    "z5": "Po výběru místa tréninku seznam zobrazí cviky, které tam lze provést.",
+    "z6": "Na obrazovce cviku vidíte své poslední tréninky s tímto cvikem a v sekci „Pokrok“ graf a rekordy.",
+    "z7": "Ze šablon sestavíte týdenní plán, nebo vygenerujete šablony a plán podle několika voleb.",
+    "z8": "Historie, pokrok, šablony a záloha jsou dostupné vždy, i bez placené verze."
   }
 }

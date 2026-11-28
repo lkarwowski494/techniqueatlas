@@ -4,7 +4,7 @@
   "home": "Laman utama",
   "library": "Pustaka",
   "allExercises": "Semua senaman",
-  "countLine": "{n} senaman dengan panduan teknik, otot dan pengganti.",
+  "countLine": "{n} senaman — layari mengikut kumpulan otot dan peralatan.",
   "searchLabel": "Cari senaman",
   "searchPlaceholder": "Nama senaman",
   "noResults": "Tiada senaman untuk penapis ini",
@@ -29,6 +29,17 @@
   "pageNotFound": "Halaman tidak dijumpai",
   "exercisesIn": "Senaman: {nazwa}",
   "anyOf": "{lista}",
+  "menu": "Menu",
+  "menuMain": "Menu utama",
+  "tempo": "Tempo ulangan",
+  "tempoTotal": "jumlah {t} setiap ulangan",
+  "sec": "s",
+  "nameLabel": "Nama",
+  "muscles": "Otot",
+  "commonErrors": "Kesilapan lazim:",
+  "emptyHint": "Ubah atau kosongkan penapis untuk melihat senaman.",
+  "changeLanguage": "Bahasa: {nazwa}. Tukar bahasa",
+  "howTo": "Bagaimana melakukan senaman ini?",
   "families": {
     "squat": "Squat",
     "bench_press": "Bench press",
@@ -68,10 +79,37 @@
     "mobility_floor": "Mobiliti di lantai",
     "foam_roll": "Foam rolling",
     "neck": "Leher",
-    "forearm": "Lengan bawah",
+    "forearm": "Lengan bawah dan genggaman",
     "thruster": "Thruster",
-    "chest_press_machine": "Mesin chest press",
+    "chest_press_machine": "Mesin press (dada dan bahu)",
     "cable_press": "Cable press",
-    "kneeling_hinge": "Hip hinge sambil melutut"
+    "kneeling_hinge": "Hip hinge sambil melutut dan duduk"
+  },
+  "wynik": "{n} daripada {m} senaman",
+  "wszystkieJezyki": "semua bahasa ({n})",
+  "appleZnaki": "App Store dan logo Apple ialah tanda dagangan Apple Inc., yang didaftarkan di A.S. dan negara-negara lain.",
+  "prawne": {
+    "nav": "Dokumen undang-undang",
+    "privacy": "Privasi",
+    "terms": "Terma"
+  },
+  "prawneBrak": {
+    "dataObowiazywania": "(tarikh penerbitan)"
+  },
+  "wsparcie": {
+    "w1": "Laman web ini percuma.",
+    "w2": "Aplikasi ini memberi anda {dni} hari latihan sebulan tanpa langganan. Versi penuh berbayar: langganan atau akses seumur hidup.",
+    "w3": "Pembeliannya juga menyokong pembangunan laman web ini."
+  },
+  "ramka": {
+    "tytul": "Dalam aplikasi {nazwa}",
+    "z1": "Dalam aplikasi, anda boleh menambah senaman ini pada latihan atau pada templat anda sendiri.",
+    "z2": "Semasa latihan, anda merekod setiap set dan melihat keputusan kali lepas di sebelahnya.",
+    "z3": "Selepas anda menandakan set, kiraan detik rehat bermula.",
+    "z4": "Jika anda tiada peralatan atau ia sedang digunakan, aplikasi mencadangkan pengganti, termasuk gerakan yang sama pada peralatan lain.",
+    "z5": "Selepas anda memilih tempat latihan, senarai menunjukkan senaman yang boleh dilakukan di sana.",
+    "z6": "Pada skrin senaman, anda melihat latihan terkini anda dengannya, dan dalam “Kemajuan” terdapat carta serta rekod anda.",
+    "z7": "Daripada templat, anda boleh menyusun pelan mingguan atau menjana templat dan pelan daripada beberapa pilihan.",
+    "z8": "Sejarah, kemajuan, templat dan sandaran sentiasa tersedia, walaupun tanpa versi berbayar."
   }
 }

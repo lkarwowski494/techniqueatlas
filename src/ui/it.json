@@ -4,10 +4,14 @@
   "home": "Home",
   "library": "Libreria",
   "allExercises": "Tutti gli esercizi",
-  "countLine": "{n} esercizi con tecnica, muscoli e alternative.",
+  "countLine": {
+    "one": "{n} esercizio — sfoglia per gruppo muscolare e attrezzatura.",
+    "many": "{n} esercizi — sfoglia per gruppo muscolare e attrezzatura.",
+    "other": "{n} esercizi — sfoglia per gruppo muscolare e attrezzatura."
+  },
   "searchLabel": "Cerca esercizi",
   "searchPlaceholder": "Nome dell'esercizio",
-  "noResults": "Nessun esercizio per questi filtri",
+  "noResults": "Nessun esercizio corrisponde a questi filtri",
   "clearFilters": "Cancella filtri",
   "byMuscle": "Gruppi muscolari",
   "byEquipment": "Attrezzatura",
@@ -23,12 +27,23 @@
   "language": "Lingua",
   "privacy": "Privacy",
   "rights": "© Apps4Brew. Tutti i diritti riservati.",
-  "appStore": "Scarica dall'App Store",
+  "appStore": "Scarica su App Store",
   "skip": "Vai al contenuto",
   "breadcrumbs": "Percorso di navigazione",
   "pageNotFound": "Pagina non trovata",
   "exercisesIn": "Esercizi: {nazwa}",
   "anyOf": "{lista}",
+  "menu": "Menu",
+  "menuMain": "Menu principale",
+  "tempo": "Cadenza della ripetizione",
+  "tempoTotal": "in totale {t} per ripetizione",
+  "sec": "s",
+  "nameLabel": "Nome",
+  "muscles": "Muscoli",
+  "commonErrors": "Errori frequenti:",
+  "emptyHint": "Modifica o cancella i filtri per vedere gli esercizi.",
+  "changeLanguage": "Lingua: {nazwa}. Cambia lingua",
+  "howTo": "Come si esegue questo esercizio?",
   "families": {
     "squat": "Squat",
     "bench_press": "Panca piana",
@@ -68,10 +83,37 @@
     "mobility_floor": "Mobilità a terra",
     "foam_roll": "Foam roller",
     "neck": "Collo",
-    "forearm": "Avambracci",
+    "forearm": "Avambracci e presa",
     "thruster": "Thruster",
-    "chest_press_machine": "Macchine per la spinta al petto",
+    "chest_press_machine": "Macchine per le spinte (petto e spalle)",
     "cable_press": "Spinte ai cavi",
-    "kneeling_hinge": "Hip hinge in ginocchio"
+    "kneeling_hinge": "Hip hinge in ginocchio e da seduti"
+  },
+  "wynik": "{n} di {m} esercizi",
+  "wszystkieJezyki": "tutte le lingue ({n})",
+  "appleZnaki": "App Store e il logo Apple sono marchi di Apple Inc., registrati negli Stati Uniti e in altri paesi.",
+  "prawne": {
+    "nav": "Documenti legali",
+    "privacy": "Privacy",
+    "terms": "Termini"
+  },
+  "prawneBrak": {
+    "dataObowiazywania": "(data di pubblicazione)"
+  },
+  "wsparcie": {
+    "w1": "Questo sito è gratuito.",
+    "w2": "L’app ti dà {dni} giorni di allenamento al mese senza abbonamento. La versione completa è a pagamento: abbonamento o accesso a vita.",
+    "w3": "Acquistarla sostiene anche lo sviluppo di questo sito."
+  },
+  "ramka": {
+    "tytul": "Nell’app {nazwa}",
+    "z1": "Nell’app puoi aggiungere questo esercizio a un allenamento o a una tua scheda.",
+    "z2": "Durante l’allenamento registri ogni serie e accanto vedi il risultato della volta precedente.",
+    "z3": "Quando spunti una serie, parte il conto alla rovescia del recupero.",
+    "z4": "Se non hai l’attrezzo o è occupato, l’app ti propone dei sostituti, anche lo stesso movimento con un attrezzo diverso.",
+    "z5": "Dopo aver scelto dove ti alleni, l’elenco mostra gli esercizi che puoi fare lì.",
+    "z6": "Nella schermata dell’esercizio vedi i tuoi ultimi allenamenti con quell’esercizio, e in “Progressi” il grafico e i record.",
+    "z7": "Con le schede puoi creare un piano settimanale, oppure generare schede e piano partendo da alcune scelte.",
+    "z8": "Cronologia, progressi, schede e backup sono sempre disponibili, anche senza la versione a pagamento."
   }
 }
