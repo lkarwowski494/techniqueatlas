@@ -47,9 +47,9 @@ test('BV d) plan startu: Z-35, Z-40, Z-41, Z-50 „zrobione” 2026-11-28 z dowo
   for (const [id, re] of Object.entries(dowod)) { const w = r.rows.find(x => x.id === id); assert.equal(w.stan, 'zrobione', id); assert.equal(w.data, '2026-11-28', id); assert.match(w.dowod, re, id); }
 });
 
-test('BV c) config.json do publikacji ukrytej (KO-154): appStoreId, data obowiązywania, indeksowanie wyłączone; build z config.json ma meta apple-itunes-app, link do App Store i datę w stronach prawnych', async () => {
+test('BV c) config.json po włączeniu Google (KO-154→Z-60, KO-158): appStoreId, data obowiązywania, indeksowanie włączone od 2026-11-29; build z config.json ma meta apple-itunes-app, link do App Store i datę w stronach prawnych', async () => {
   const cfg = JSON.parse(read('config.json'));
-  assert.equal(cfg.appStoreId, '6819977165'); assert.equal(cfg.dataObowiazywania, '2026-11-28'); assert.equal(cfg.indeksowanie, false); assert.equal(cfg.indeksowanieOd, '');
+  assert.equal(cfg.appStoreId, '6819977165'); assert.equal(cfg.dataObowiazywania, '2026-11-28'); assert.equal(cfg.indeksowanie, true); assert.equal(cfg.indeksowanieOd, '2026-11-29'); /* KO-158 (28.11.2026): „Test sprawdza nowy stan (Rekomendowane)” — Google włączone od 29.11.2026; łapie przypadkowe przestawienie */
   const { out } = await buildOnce('bv-config', { jezyki: ['pl', 'en'] }), h = readFileSync(join(out, 'pl/exercises/back-squat/index.html'), 'utf8');
   assert.match(h, /<meta name="apple-itunes-app" content="app-id=6819977165">/); assert.match(h, /https:\/\/apps\.apple\.com\/app\/id6819977165/);
   const w = readFileSync(join(out, WARUNKI), 'utf8').replace(/<[^>]+>/g, ' ');
