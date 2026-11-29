@@ -8,7 +8,7 @@ import { checkPin, build } from '../src/build.mjs';
 import { exercisePage } from '../src/pages.mjs';
 import { readJson, CACHE } from '../src/lib.mjs';
 import { buildOnce, requireData, distFiles, tmpDist, BEZ_STARTU } from './pomoc.mjs';
-import { GROUP_ID, EQUIPMENT_ID, familyId } from '../src/taksonomia.mjs';
+import { GROUP_ID, EQUIPMENT_ID, familyId, hreflangCodes } from '../src/taksonomia.mjs';
 import { effectiveSlugs } from '../src/slugi.mjs';
 import { nazwyLokalne, nazwaLokalna } from './strona-html.mjs';
 
@@ -88,13 +88,13 @@ test('mapa witryny: alternatywy językowe (xhtml:link) są wzajemne i dotyczą t
 });
 
 test('hreflang i canonical (S7): każda strona wymienia wszystkie języki wzajemnie i x-default, canonical wskazuje ją samą i nigdy inny język', async () => {
-  const { out } = await buildOnce(); const dom = readJson('config.json').domena;
+  const { out } = await buildOnce(); const dom = readJson('config.json').domena, HREFLANG_IDX = ['x-default', ...readJson('config.json').indeksujJezyki.flatMap(l => hreflangCodes(l))].sort();
   for (const f of htmlFiles(out).filter(f => /^(pl|en)\//.test(f))) {
     const h = read(out, f), lang = f.split('/')[0], dir = f.replace(/index\.html$/, '');
     if (/http-equiv="refresh"/.test(h)) continue; /* strona przekierowania starego adresu (slug-overrides.json): canonical na adres docelowy, bez hreflang */
     assert.equal(h.match(/<link rel="canonical" href="([^"]+)">/)?.[1], `${dom}/${dir}`, f);
     const alts = Object.fromEntries([...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => [m[1], m[2]]));
-    assert.deepEqual(Object.keys(alts).sort(), ['en', 'pl', 'x-default'], f); assert.equal(alts[lang], `${dom}/${dir}`); assert.equal(alts['x-default'], /^(pl|en)\/index\.html$/.test(f) ? `${dom}/` : `${dom}/${dir.replace(/^[^/]+/, readJson('config.json').jezykDomyslny)}`, 'x-default: strona główna → /, reszta → ta sama strona w języku domyślnym');
+    assert.deepEqual(Object.keys(alts).sort(), HREFLANG_IDX, f); /* stan z config.json → indeksujJezyki (KO-160; docs/56 krok 5: wszystkie 35, kody hreflang z hreflangCodes) */ assert.equal(alts[lang], `${dom}/${dir}`); assert.equal(alts['x-default'], /^(pl|en)\/index\.html$/.test(f) ? `${dom}/` : `${dom}/${dir.replace(/^[^/]+/, readJson('config.json').jezykDomyslny)}`, 'x-default: strona główna → /, reszta → ta sama strona w języku domyślnym');
     const other = lang === 'pl' ? 'en' : 'pl'; assert.ok(existsSync(join(out, alts[other].slice(dom.length + 1), 'index.html')), `${f} → ${alts[other]}`);
     assert.ok(read(out, alts[other].slice(dom.length + 1) + 'index.html').includes(`hreflang="${lang}" href="${dom}/${dir}"`), `wzajemność ${f}`);
   }
