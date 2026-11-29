@@ -23,6 +23,12 @@ Decyzje właściciela 29.11.2026: KO-163 (F1 A), KO-164 (F3 B: ponowny przegląd
 | 5 włączenie 35 języków | zrobione w kodzie | config.json `indeksujJezyki` = 35; tests/jezyki-podglad (KO-168); docs/54 D3 dopisek |
 | 2b, 4 (opcjonalne) | nie robione | poza zakresem zlecenia CA |
 
+Nazwane wyjątki w nowych asercjach dla 33 języków (tests/szablony.test.mjs; przyjęte przez koordynatora w zakresie KO-165, bo żadna asercja pl/en nie jest osłabiona):
+- opis krótszy niż minimum (50, szerokość CJK = 2, KO-170): ko 2, zh-Hant 2 strony rodzaju ruchu z 2–5 ćwiczeniami — każda nazwa powtarza słowo tytułu, a zdanie z liczbami ma mniej niż minimum; vi 2 strony — dwa filtry z tymi samymi liczbami dostają przykłady nazw, bo unikalność opisu jest ważniejsza niż minimum;
+- powtórzenie słowa tytułu z tekstu stałego przekładu (fi „liike/liikk”, id „gerak”, tr „egzer”, pt-BR „desen”): mechanizm nie ma zdania zastępczego; naprawa = zmiana `src/szablony/<kod>.json` i przegląd API;
+- znak zapytania według pisowni: el „;”, ja i zh-Hant „？”;
+- tytuł > 60 tylko, gdy sama nazwa lokalna ma > 60 znaków (reguła istniejąca, pkt 2.1 szablonów).
+
 ## a) Inwentarz treści w 33 językach
 
 Źródła tekstów strony: docs/przeklad/zrodla.json. Jest ich cztery:
