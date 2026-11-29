@@ -28,7 +28,7 @@
   "language": "Jezik",
   "privacy": "Zasebnost",
   "rights": "© Apps4Brew. Vse pravice pridržane.",
-  "appStore": "Prenesi v trgovini App Store",
+  "appStore": "Prenesite v trgovini App Store",
   "skip": "Preskoči na vsebino",
   "breadcrumbs": "Drobtinice",
   "pageNotFound": "Strani ni mogoče najti",
@@ -56,13 +56,13 @@
     "cable_row": "Veslanje na škripcu",
     "pull_up": "Zgibi in viseči položaji",
     "pulldown": "Poteg palice navzdol",
-    "lunge": "Izpadni koraki in vzponi na klop",
+    "lunge": "Izpadni koraki in vzponi na skrinjo",
     "leg_machine": "Naprave za noge",
     "leg_isolation": "Pregibi in iztegi nog",
     "calf_raise": "Dvigi na prste",
     "hip_bridge": "Hip thrusti in mostički",
     "kb_ballistic": "Kettlebell: zamahi in potegi",
-    "olympic": "Olimpijski dvigi",
+    "olympic": "Sunek in poteg",
     "back_extension": "Iztegi trupa",
     "curl": "Pregibi za biceps",
     "triceps": "Iztegi za triceps",
@@ -114,7 +114,7 @@
     "z4": "Če opreme nimate ali je zasedena, vam aplikacija predlaga nadomestke, tudi isti gib z drugo opremo.",
     "z5": "Ko izberete, kje trenirate, seznam prikaže vaje, ki jih lahko tam izvedete.",
     "z6": "Na zaslonu vaje vidite svoje zadnje treninge z njo, v razdelku »Napredek« pa graf in rekorde.",
-    "z7": "Iz predlog sestavite tedenski načrt ali pa predloge in načrt ustvarite na podlagi nekaj izbir.",
+    "z7": "Iz predlog lahko sestavite tedenski načrt ali pa na podlagi nekaj izbir ustvarite predloge in načrt.",
     "z8": "Zgodovina, napredek, predloge in varnostne kopije so vedno na voljo, tudi brez plačljive različice."
   }
 }

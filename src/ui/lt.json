@@ -12,7 +12,7 @@
   },
   "searchLabel": "Ieškoti pratimų",
   "searchPlaceholder": "Pratimo pavadinimas",
-  "noResults": "Šiems filtrams pratimų nėra",
+  "noResults": "Pagal šiuos filtrus pratimų nerasta",
   "clearFilters": "Išvalyti filtrus",
   "byMuscle": "Raumenų grupės",
   "byEquipment": "Įranga",

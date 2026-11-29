@@ -5,8 +5,8 @@
   "library": "Bibliotek",
   "allExercises": "Alle øvelser",
   "countLine": {
-    "one": "{n} øvelse – se efter muskelgruppe og udstyr.",
-    "other": "{n} øvelser – se efter muskelgruppe og udstyr."
+    "one": "{n} øvelse – gennemse efter muskelgruppe og udstyr.",
+    "other": "{n} øvelser – gennemse efter muskelgruppe og udstyr."
   },
   "searchLabel": "Søg efter øvelser",
   "searchPlaceholder": "Navn på øvelse",
@@ -26,7 +26,7 @@
   "language": "Sprog",
   "privacy": "Privatliv",
   "rights": "© Apps4Brew. Alle rettigheder forbeholdes.",
-  "appStore": "Download i App Store",
+  "appStore": "Hent i App Store",
   "skip": "Gå til indhold",
   "breadcrumbs": "Brødkrummesti",
   "pageNotFound": "Siden blev ikke fundet",
@@ -60,11 +60,11 @@
     "calf_raise": "Lægløft",
     "hip_bridge": "Hip thrusts og broer",
     "kb_ballistic": "Kettlebell-swings og snatches",
-    "olympic": "Olympiske løft",
+    "olympic": "Stød og træk",
     "back_extension": "Rygstræk",
     "curl": "Curls",
     "triceps": "Tricepsstræk",
-    "delt_raise": "Skulderløft",
+    "delt_raise": "Armløft (skuldre)",
     "chest_fly": "Flyes",
     "shrug": "Shrugs",
     "rotator_cuff": "Rotatormanchet",
@@ -111,7 +111,7 @@
     "z3": "Når du krydser et sæt af, starter nedtællingen af hvilen.",
     "z4": "Hvis du ikke har udstyret, eller det er optaget, foreslår appen erstatninger, også den samme bevægelse på et andet redskab.",
     "z5": "Når du har valgt, hvor du træner, viser listen de øvelser, du kan lave der.",
-    "z6": "På øvelsens skærm ser du dine seneste træninger med den, og under „Fremskridt“ ser du en graf og dine rekorder.",
+    "z6": "På øvelsens skærm ser du dine seneste træninger med den, og under »Fremskridt« ser du en graf og dine rekorder.",
     "z7": "Med dine skabeloner kan du lægge en ugeplan, eller du kan generere skabeloner og en plan ud fra nogle få valg.",
     "z8": "Din historik, dine fremskridt, skabeloner og sikkerhedskopier er altid tilgængelige, også uden den betalte version."
   }

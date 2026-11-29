@@ -46,11 +46,11 @@
   "howTo": "Come si esegue questo esercizio?",
   "families": {
     "squat": "Squat",
-    "bench_press": "Panca piana",
+    "bench_press": "Distensioni su panca",
     "hinge": "Hip hinge (stacchi)",
     "pushup_plank": "Piegamenti e plank",
     "dip": "Dip",
-    "overhead_press": "Military press",
+    "overhead_press": "Spinte sopra la testa",
     "row": "Rematori",
     "cable_row": "Rematori ai cavi",
     "pull_up": "Trazioni e sospensioni",
@@ -61,7 +61,7 @@
     "calf_raise": "Calf raise",
     "hip_bridge": "Hip thrust e ponti",
     "kb_ballistic": "Kettlebell: swing e strappi",
-    "olympic": "Sollevamenti olimpici",
+    "olympic": "Slancio e strappo",
     "back_extension": "Estensioni lombari",
     "curl": "Curl",
     "triceps": "Estensioni per i tricipiti",
@@ -72,7 +72,7 @@
     "core_floor": "Addominali a terra",
     "core_hang": "Addominali alla sbarra",
     "core_standing": "Core in piedi e rotazioni",
-    "carry": "Trasporti",
+    "carry": "Trasporto di carichi",
     "cardio": "Cardio",
     "plyo": "Salti e pliometria",
     "sled_throw": "Slitte e lanci",
@@ -95,7 +95,7 @@
   "prawne": {
     "nav": "Documenti legali",
     "privacy": "Privacy",
-    "terms": "Termini"
+    "terms": "Condizioni d'uso"
   },
   "prawneBrak": {
     "dataObowiazywania": "(data di pubblicazione)"

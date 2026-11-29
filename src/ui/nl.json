@@ -10,7 +10,7 @@
   },
   "searchLabel": "Oefeningen zoeken",
   "searchPlaceholder": "Naam van de oefening",
-  "noResults": "Geen oefeningen voor deze filters",
+  "noResults": "Geen oefeningen gevonden met deze filters",
   "clearFilters": "Filters wissen",
   "byMuscle": "Lichaamsdelen",
   "byEquipment": "Materiaal",
@@ -58,7 +58,7 @@
     "leg_machine": "Beenmachines",
     "leg_isolation": "Leg curls en leg extensions",
     "calf_raise": "Kuitheffen",
-    "hip_bridge": "Hip thrusts en bruggen",
+    "hip_bridge": "Hip thrusts en bruggetjes",
     "kb_ballistic": "Kettlebell-swings en snatches",
     "olympic": "Olympisch gewichtheffen",
     "back_extension": "Rugextensies",
@@ -85,7 +85,7 @@
     "forearm": "Onderarmen en grip",
     "thruster": "Thrusters",
     "chest_press_machine": "Persmachines (borst en schouders)",
-    "cable_press": "Kabelpersen",
+    "cable_press": "Drukken aan de kabel",
     "kneeling_hinge": "Heupscharnier geknield en zittend"
   },
   "wynik": "{n} van {m} oefeningen",
@@ -101,7 +101,7 @@
   },
   "wsparcie": {
     "w1": "Deze website is gratis.",
-    "w2": "De app geeft je {dni} trainingsdagen per maand zonder abonnement. Voor de volledige versie betaal je: een abonnement of levenslange toegang.",
+    "w2": "De app geeft je {dni} trainingsdagen per maand zonder abonnement. De volledige versie is betaald, via een abonnement of levenslange toegang.",
     "w3": "Met je aankoop steun je ook deze website."
   },
   "ramka": {

@@ -60,7 +60,7 @@
     "calf_raise": "Wadenheben",
     "hip_bridge": "Hip Thrusts und Brücken",
     "kb_ballistic": "Kettlebell-Swings und Snatches",
-    "olympic": "Olympisches Gewichtheben",
+    "olympic": "Stoßen und Reißen",
     "back_extension": "Rückenstrecken (Hyperextensions)",
     "curl": "Curls",
     "triceps": "Trizepsstrecken",
@@ -80,7 +80,7 @@
     "hip_abd_add": "Hüftabduktion und -adduktion",
     "mobility_stand": "Mobility im Stand",
     "mobility_floor": "Mobility am Boden",
-    "foam_roll": "Faszienrolle",
+    "foam_roll": "Faszienrollen",
     "neck": "Nacken",
     "forearm": "Unterarme und Griff",
     "thruster": "Thrusters",
@@ -111,7 +111,7 @@
     "z3": "Sobald du einen Satz abhakst, läuft der Timer für die Pause.",
     "z4": "Wenn du das Gerät nicht hast oder es belegt ist, schlägt dir die App Ersatzübungen vor, auch dieselbe Bewegung an einem anderen Gerät.",
     "z5": "Sobald du deinen Trainingsort wählst, zeigt die Liste die Übungen, die du dort machen kannst.",
-    "z6": "Auf dem Übungsbildschirm siehst du deine letzten Trainings mit dieser Übung, unter „Fortschritt“ ein Diagramm und deine Rekorde.",
+    "z6": "Auf dem Übungsbildschirm siehst du deine letzten Trainings mit dieser Übung und unter „Fortschritt“ ein Diagramm und deine Rekorde.",
     "z7": "Aus deinen Vorlagen stellst du einen Wochenplan zusammen oder lässt dir Vorlagen und einen Plan aus ein paar Angaben erstellen.",
     "z8": "Verlauf, Fortschritt, Vorlagen und Sicherungen stehen dir immer zur Verfügung, auch ohne die kostenpflichtige Version."
   }
