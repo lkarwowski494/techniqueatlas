@@ -11,6 +11,18 @@ Przebiegi lokalne tej sesji (dowody „P”):
 - P5: `przeklad-api.mjs --szacuj --zgoda-koszt`. Wynik: „nic do przetłumaczenia: wszystkie wybrane pary (źródło, język) mają już tłumaczenie”.
 - P6: liczenie kompletów plików (skrypt node na `docs/nazwy`, `src/szablony`, `src/ui`, `docs/teksty/prawne`) i wskazówek w `.cache/dane/atlas-<kod>.json`.
 
+## Stan kroków (29.11.2026, sesja CA, gałąź `strona/jezyki-33`)
+
+Decyzje właściciela 29.11.2026: KO-163 (F1 A), KO-164 (F3 B: ponowny przegląd hu, nb, sv, uk, vi; wszystkie 33 razem), KO-165 (F4 A), KO-168 (F6), KO-169 (zgoda_koszt=tak do 41 USD).
+
+| Krok | Stan | Dowód |
+|---|---|---|
+| 1 szablony 35 języków + S14 | zrobione | a5d67e7; tests/szablony 284/284, tests/rozmiar 4/4; build 35 jęz.: 13 091 stron indeksowanych, 592,4 MB, 0 ostrzeżeń; docs/teksty/szablony-stron.md pkt 4a |
+| 2a przegląd API ui + prawne | zrobione | f0d8f68; run 46246484328, 2,33 USD, 109 uwag (0 kryt.) nałożone; docs/przeklad/przeglad-2026-11-29.md |
+| 3 ponowny przegląd hu, nb, sv, uk, vi | KROK3 | KROK3DOWOD |
+| 5 włączenie 35 języków | zrobione w kodzie | config.json `indeksujJezyki` = 35; tests/jezyki-podglad (KO-168); docs/54 D3 dopisek |
+| 2b, 4 (opcjonalne) | nie robione | poza zakresem zlecenia CA |
+
 ## a) Inwentarz treści w 33 językach
 
 Źródła tekstów strony: docs/przeklad/zrodla.json. Jest ich cztery:

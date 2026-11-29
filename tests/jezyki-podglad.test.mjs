@@ -17,11 +17,16 @@ const FIG = !!JSON.parse(readFileSync(join(new URL('..', import.meta.url).pathna
 const read = (out, f) => readFileSync(join(out, f), 'utf8');
 const robots = h => h.match(/<meta name="robots" content="([^"]*)">/)?.[1] ?? null;
 const hrefs = h => [...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => [m[1], m[2]]);
+/* KO-168 (29.11.2026, F6): „Test sam podaje podzbiór języków (Rekomendowane)” — „Test dalej sprawdza, że język spoza listy jest ukryty i że dodanie języka działa,
+   ale na własnej, testowej liście języków zamiast prawdziwego ustawienia. Do tego nowe sprawdzenie, że w ustawieniu strony jest wszystkie 35.”
+   Testowa lista indeksowanych języków (pl i en — stan sprzed docs/56 krok 5); config.json indeksuje wszystkie 35. */
+const IDX_TEST = ['pl', 'en'];
 
-test('config: budowane są wszystkie języki z eksportu aplikacji (35), indeksowanie włączone (Z-60), do indeksu tylko podzbiór (po przeglądzie native speakera)', () => {
+test('config: budowane są wszystkie języki z eksportu aplikacji (35), indeksowanie włączone (Z-60), do indeksu wszystkie 35 (docs/56 krok 5, KO-168)', () => {
   assert.equal(ALL.length, 35); assert.deepEqual([...cfg0.jezyki].sort(), [...ALL].sort()); assert.equal(new Set(cfg0.jezyki).size, 35);
   assert.equal(cfg0.indeksowanie, true); assert.equal(cfg0.indeksowanieOd, '2026-11-29'); /* KO-161 (28.11.2026): „Pilnują nowego stanu (Rekomendowane)” */ assert.ok(cfg0.indeksujJezyki.length > 0 && cfg0.indeksujJezyki.every(l => cfg0.jezyki.includes(l)));
-  assert.ok(cfg0.indeksujJezyki.length < cfg0.jezyki.length, 'nie wszystkie języki są w indeksie bez przeglądu');
+  /* KO-168: nowe sprawdzenie stanu — w ustawieniu strony indeksowane są wszystkie 35 języki (przegląd = przegląd API Claude, KO-163); zastępuje dawne „nie wszystkie języki są w indeksie” */
+  assert.deepEqual([...cfg0.indeksujJezyki].sort(), [...cfg0.jezyki].sort(), 'wszystkie 35 języków w indeksujJezyki'); assert.equal(new Set(cfg0.indeksujJezyki).size, 35);
   for (const l of ALL) assert.ok(existsSync(new URL(`../src/ui/${l}.json`, import.meta.url)), `src/ui/${l}.json`);
 });
 test('podgląd 35 języków: każda strona każdego języka ma noindex,nofollow; robots.txt bez Disallow i Sitemap; brak map witryny; katalog na każdy język ze stroną główną, listą i ćwiczeniem', async () => {
@@ -35,8 +40,8 @@ test('podgląd 35 języków: każda strona każdego języka ma noindex,nofollow;
   const bezSzablonuFigury = h => h.replace(/<script type="application\/json" data-labels>.*?<\/script>/s, ''); /* data-labels niesie szablon „{opis}” wypełniany w przeglądarce (assets/figura-strona.js, fmt) — zamierzony, nie luka */
   for (const f of html) assert.doesNotMatch(bezSzablonuFigury(read(out, f)), /undefined|\[object Object\]|\{[a-zA-Z]+\}/, f); /* nieuzupełnione miejsca w szablonach, pole spoza kontraktu eksportu (np. r.region zamiast r.id) */
 });
-test('po przełączeniu indeksowania (35 języków budowanych, indeksujJezyki bez zmian): mapy witryny tylko dla języków indeksowanych, pozostałe noindex,follow poza mapami; hreflang w HTML = tylko języki indeksowane (zgodnie z mapami); przełącznik języków w stopce zostaje pełny', async () => {
-  const idxLangs = cfg0.indeksujJezyki, other = ALL.find(l => !idxLangs.includes(l)), { out, sitemaps } = await build({ out: tmpDist(), cfg: { indeksowanie: true }, ...BEZ_STARTU, ...zPelna('back-squat') });
+test('po przełączeniu indeksowania (35 języków budowanych, testowa lista indeksowanych IDX_TEST, KO-168): mapy witryny tylko dla języków indeksowanych, pozostałe noindex,follow poza mapami; hreflang w HTML = tylko języki indeksowane (zgodnie z mapami); przełącznik języków w stopce zostaje pełny', async () => {
+  const idxLangs = IDX_TEST, other = ALL.find(l => !idxLangs.includes(l)), { out, sitemaps } = await build({ out: tmpDist(), cfg: { indeksowanie: true, indeksujJezyki: IDX_TEST }, ...BEZ_STARTU, ...zPelna('back-squat') });
   assert.deepEqual([...sitemaps].sort(), [...idxLangs.map(l => `sitemap-${l}.xml`), 'sitemap-glowna.xml'].sort());
   for (const l of ALL.filter(l => !idxLangs.includes(l))) assert.equal(existsSync(join(out, `sitemap-${l}.xml`)), false, l);
   const sitemapText = sitemaps.map(s => read(out, s)).join(''); assert.ok(!new RegExp(`/${other.toLowerCase()}/`).test(sitemapText), `${other} poza mapami`);
@@ -53,12 +58,12 @@ test('po przełączeniu indeksowania (35 języków budowanych, indeksujJezyki be
   const xml = read(out, 'sitemap-en.xml'), block = xml.match(/<url><loc>[^<]*\/en\/exercises\/back-squat\/<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?((?:<xhtml:link[^>]*\/>)+)(?:<image:image>.*?<\/image:image>)?<\/url>/)[1];
   assert.deepEqual([...block.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map(m => m[1]).sort(), hrefs(read(out, 'en/exercises/back-squat/index.html')).map(a => a[0]).filter(c => c !== 'x-default').sort());
 });
-test('dodanie języka do indeksujJezyki: język dodany do indeksujJezyki wchodzi do klastra hreflang i map po obu stronach (wzajemnie), a ten sam język bez wpisu znika z obu', async () => {
-  const add = ALL.find(l => !cfg0.indeksujJezyki.includes(l) && !/^(es-419|sr)$/.test(l)), langs = [...cfg0.indeksujJezyki, add];
+test('dodanie języka do indeksujJezyki (na testowej liście IDX_TEST, KO-168): język dodany do indeksujJezyki wchodzi do klastra hreflang i map po obu stronach (wzajemnie), a ten sam język bez wpisu znika z obu', async () => {
+  const add = ALL.find(l => !IDX_TEST.includes(l) && !/^(es-419|sr)$/.test(l)), langs = [...IDX_TEST, add];
   const withAdd = await build({ out: tmpDist(), cfg: { indeksowanie: true, indeksujJezyki: langs }, ...BEZ_STARTU, ...zPelna('back-squat') });
   const a = hrefs(read(withAdd.out, 'en/exercises/back-squat/index.html')), b = hrefs(read(withAdd.out, `${add.toLowerCase()}/exercises/back-squat/index.html`));
   assert.ok(a.some(x => x[0] === hreflang(add))); assert.ok(b.some(x => x[0] === 'en')); assert.ok(withAdd.sitemaps.includes(`sitemap-${add}.xml`));
-  const without = await build({ out: tmpDist(), cfg: { indeksowanie: true }, ...BEZ_STARTU, ...zPelna('back-squat') }); assert.ok(!hrefs(read(without.out, 'en/exercises/back-squat/index.html')).some(x => x[0] === hreflang(add)));
+  const without = await build({ out: tmpDist(), cfg: { indeksowanie: true, indeksujJezyki: IDX_TEST }, ...BEZ_STARTU, ...zPelna('back-squat') }); assert.ok(!hrefs(read(without.out, 'en/exercises/back-squat/index.html')).some(x => x[0] === hreflang(add)));
 });
 
 test('przeglądarka: 35 języków × (strona główna, ćwiczenie z figurą, wyszukiwarka) — zero błędów konsoli, zero żądań poza serwerem, noindex w DOM, figura się rysuje, <html lang> zgodny z językiem', { timeout: 15 * 60 * 1000 }, async () => {
