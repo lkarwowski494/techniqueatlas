@@ -19,8 +19,8 @@ Decyzje właściciela 29.11.2026: KO-163 (F1 A), KO-164 (F3 B: ponowny przegląd
 |---|---|---|
 | 1 szablony 35 języków + S14 | zrobione | a5d67e7; tests/szablony 284/284, tests/rozmiar 4/4; build 35 jęz.: 13 091 stron indeksowanych, 592,4 MB, 0 ostrzeżeń; docs/teksty/szablony-stron.md pkt 4a |
 | 2a przegląd API ui + prawne | zrobione | f0d8f68; run 46246484328, 2,33 USD, 109 uwag (0 kryt.) nałożone; docs/przeklad/przeglad-2026-11-29.md |
-| 3 ponowny przegląd hu, nb, sv, uk, vi | KROK3 | KROK3DOWOD |
-| 5 włączenie 35 języków | zrobione w kodzie | config.json `indeksujJezyki` = 35; tests/jezyki-podglad (KO-168); docs/54 D3 dopisek |
+| 3 ponowny przegląd hu, nb, sv, uk, vi | zrobione | run 46247589580, 1,38 USD, 53 uwagi (1 kryt.: hu „Sled Push”) — wszystkie nałożone, krytycznych nie zostaje; docs/przeklad/przeglad-2026-11-29.md |
+| 5 włączenie 35 języków | zrobione w kodzie (działa po scaleniu do main) | config.json `indeksujJezyki` = 35; tests/jezyki-podglad (KO-168); docs/54 D3 dopisek |
 | 2b, 4 (opcjonalne) | nie robione | poza zakresem zlecenia CA |
 
 Nazwane wyjątki w nowych asercjach dla 33 języków (tests/szablony.test.mjs; przyjęte przez koordynatora w zakresie KO-165, bo żadna asercja pl/en nie jest osłabiona):
