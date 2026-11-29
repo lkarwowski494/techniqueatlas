@@ -59,7 +59,9 @@ export function szablonyCwiczenia(d, ui, lang, e, { nazwaLokalna, pelny = false,
      (angielska zostaje w h1 strony); lokalna dłuższa niż limit zostaje w całości (nazwy nie ucinamy, obcina wyszukiwarka). */
   const lokalna = nazwaLokalna && nazwaLokalna.toLocaleLowerCase(lang) !== e.name.toLocaleLowerCase(lang) ? nazwaLokalna : null;
   const podwojna = lokalna && fill(t.nazwaPodwojna, { lokalna, angielska: e.name });
-  const nazwa = !lokalna ? e.name : dl(podwojna) <= LIMITY.tytul.max ? podwojna : lokalna;
+  /* KO-175 (29.11.2026, recenzja a77700f): nazwa lokalna, która już zawiera nazwę angielską (np. de „Kniebeugen mit Langhantel (Back Squat)”), nie dostaje jej drugi raz */
+  const maAngielska = lokalna && (lokalna.toLocaleLowerCase(lang).includes(e.name.toLocaleLowerCase(lang)) || lokalna.toLowerCase().includes(e.name.toLowerCase())); /* także bez reguł języka: tr „I”→„ı” */
+  const nazwa = !lokalna ? e.name : maAngielska ? lokalna : dl(podwojna) <= LIMITY.tytul.max ? podwojna : lokalna;
   const glowne = e.regions.filter(r => r.load >= 1).map(r => d.labels.regions[r.id]).join(', ');
   /* dopisek z myślnikiem w etykiecie (np. „barki — przód”) odpada: tytuł miałby dwa myślniki */
   const dopiski = lokalna ? [] : [ui.families?.[e.family], glowne].filter(k => k && !k.includes('—') && !wspolne(lang, nazwa, k).length && dl(fill(t.tytulCwiczenia, { nazwa, dopisek: k })) <= LIMITY.tytul.max);

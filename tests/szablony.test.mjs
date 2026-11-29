@@ -158,6 +158,21 @@ for (const lang of JEZYKI) test(`${lang}: pusty opis tylko poza indeksem i jawni
   }
 });
 
+/* KO-175 (29.11.2026, recenzja a77700f, decyzja właściciela „Najpierw poprawka, potem link (Rekomendowane)”): tytuł nie zawiera dwa razy nazwy angielskiej
+   (np. de „Kniebeugen mit Langhantel (Back Squat) (Back Squat)”, pl „Burpees (Burpee)”) — nazwy lokalne z docs/nazwy/<kod>.json jak w buildzie, wszystkie języki z pl. */
+for (const lang of JEZYKI) test(`${lang}: tytuł z nazwą lokalną nie powtarza nazwy angielskiej (KO-175)`, () => {
+  const nz = existsSync(`docs/nazwy/${lang}.json`) ? readJson(`docs/nazwy/${lang}.json`) : {}, d = dane[lang];
+  const mapa = szablonyCwiczen(d, ui[lang], lang, Object.fromEntries(d.exercises.map(e => [e.slug, { nazwaLokalna: nz[e.id] }])));
+  const zle = [];
+  for (const e of d.exercises) {
+    const t = mapa.get(e.slug).tytul.toLowerCase(), n = e.name.toLowerCase();
+    const caly = new RegExp(`(^|[^\\p{L}\\p{N}])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'u'); /* nazwa angielska jako całe słowa */
+    if (t.split(`(${n})`).length > 2 || (t.includes(`(${n})`) && caly.test(t.replace(`(${n})`, '')))) zle.push(`${e.slug}: ${mapa.get(e.slug).tytul}`);
+    const nawiasy = [...t.matchAll(/\(([^()]+)\)/g)].map(m => m[1]); if (new Set(nawiasy).size < nawiasy.length) zle.push(`${e.slug}: ${mapa.get(e.slug).tytul} (powtórzony nawias)`);
+  }
+  assert.deepEqual(zle, []);
+});
+
 test('wzorce: 5 ćwiczeń o różnym profilu danych istnieje w eksporcie', () => {
   for (const w of WZORCE) assert.ok(dane.pl.exercises.some(e => e.slug === w.slug), w.slug);
 });
