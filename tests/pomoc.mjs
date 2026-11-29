@@ -31,7 +31,9 @@ export { ROOT, statSync };
 export function requireData() { if (!hasData()) throw new Error('brak danych z aplikacji (.cache) — uruchom: npm run dane'); }
 const memo = new Map();
 /** Budowanie raz na wariant ustawień (testy współdzielą wynik); zwraca { out, pages, cfg, report }. */
-export function buildOnce(name = 'domyslny', cfg = {}, opts = {}) { requireData(); if (!memo.has(name)) memo.set(name, build({ out: tmpDist(), cfg, ...opts })); return memo.get(name); }
+/* KO-160 (28.11.2026, zgoda dla klasy „test czyta stan ustawień z pliku”): domyślnie «Google wyłączony» podany jawnie, nie z config.json (od Z-60 indeksowanie=true); test, który chce innego stanu, nadpisuje go w cfg. */
+export const BEZ_GOOGLE = { indeksowanie: false, indeksowanieOd: '' };
+export function buildOnce(name = 'domyslny', cfg = {}, opts = {}) { requireData(); if (!memo.has(name)) memo.set(name, build({ out: tmpDist(), cfg: { ...BEZ_GOOGLE, ...cfg }, ...opts })); return memo.get(name); }
 /** Opcje dla testów, które włączają indeksowanie na danych sprzed wydania: bez warunków startu S3/S4/S6 i zamrożenia adresów (mają własne testy), reszta bez zmian. */
 export const BEZ_STARTU = { pominStraznikowStartu: true };
 /** Dane z polem `pelna: true` dla podanych slugów (we wszystkich językach). Od ZM-08 (P-1) pole nie wpływa na indeksowanie; helper zostaje w testach, które go już używają. */

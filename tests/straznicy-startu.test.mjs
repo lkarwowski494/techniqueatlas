@@ -76,16 +76,18 @@ test('pliki ustawień mają znany kształt (trademark-check.json, config.json �
 });
 test('build: bez indeksowania luki to ostrzeżenia (S4, S11 plan startu, zamrożenie adresów), z indeksowaniem — błąd ze wszystkimi naruszeniami; CLI nie omija strażników', async () => {
   requireData();
+  /* KO-159 (28.11.2026): „Test podaje plan sam (Rekomendowane)” — plan z jednym otwartym zadaniem etapu 0–5 (Z-52; Z-60 i Z-61 zależą od niego, więc też otwarte), niezależnie od stanu docs/55 w repo */
+  const planZOtwartym = readFileSync(join(ROOT, 'docs/55-plan-startu.md'), 'utf8').split('\n').map(l => /^\| Z-(52|60|61) \|/.test(l) ? l.replace(/\| (zrobione|w toku) \| [^|]* \| [^|]* \|\s*$/, '| otwarte | — | — |') : l).join('\n');
   const pusty = { lock: {}, overrides: { nadpisania: {}, przekierowania: {} } }; /* zamrożenie podane jawnie: test nie zależy od stanu slugs.lock.json */
-  const stare = { wersjaWydania: '1.0.0' }; /* dane są z tagu 1.1.1: rozjazd wersji wywołuje S4 niezależnie od stanu config.json */
-  const w = await build({ out: tmpDist(), cfg: stare, slugi: pusty }); const joined = w.warnings.join('\n');
+  const stare = { wersjaWydania: '1.0.0', indeksowanie: false, indeksowanieOd: '' }; /* KO-156 (28.11.2026): „Test podaje ustawienie sam” — ścieżka „bez Google” nie czyta indeksowania z config.json */ /* dane są z tagu 1.1.1: rozjazd wersji wywołuje S4 niezależnie od stanu config.json */
+  const w = await build({ out: tmpDist(), cfg: stare, slugi: pusty, plan: planZOtwartym }); const joined = w.warnings.join('\n');
   for (const re of [/S4 wersja/, /plan startu: \d+ zadań etapów 0–5 niezrobionych/, /slugs\.lock\.json jest pusty/]) assert.match(joined, re);
   assert.doesNotMatch(joined, /S3|S6/); /* S3 wyłączony: ZM-20 */ /* P-1: brak pola „pelna” ani pełnej karty nie jest naruszeniem */
   await assert.rejects(build({ out: tmpDist(), cfg: { ...stare, indeksowanie: true }, slugi: pusty }), /slugs\.lock\.json jest pusty/);
   const man = readJson('.cache/dane/manifest.json'), en = JSON.parse(readFileSync(join(ROOT, '.cache/dane', man.languages.find(l => l.lang === 'en').file), 'utf8'));
   const lock = Object.fromEntries(en.exercises.map(e => [e.id, e.slug])); /* adresy zamrożone — zostają same warunki S4/S11 */
-  await assert.rejects(build({ out: tmpDist(), cfg: { ...stare, indeksowanie: true }, slugi: { lock, overrides: { nadpisania: {}, przekierowania: {} } } }), err => /S4 wersja/.test(err.message) && /plan startu/.test(err.message) && !/S3|S6/.test(err.message));
-  assert.doesNotMatch(readFileSync(join(ROOT, 'src/build.mjs'), 'utf8').split('if (process.argv[1]')[1], /pominStraznikowStartu/);
+  await assert.rejects(build({ out: tmpDist(), cfg: { ...stare, indeksowanie: true }, slugi: { lock, overrides: { nadpisania: {}, przekierowania: {} } }, plan: planZOtwartym }), err => /S4 wersja/.test(err.message) && /plan startu/.test(err.message) && !/S3|S6/.test(err.message));
+  assert.doesNotMatch(readFileSync(join(ROOT, 'src/build.mjs'), 'utf8').split('if (process.argv[1]')[1], /pominStraznikowStartu|\bplan:|\bplan\b\s*[,}]/);
 });
 
 test('S8 start indeksowania: indeksowanie=true bez daty indeksowanieOd to błąd, z datą — zielone; bez indeksowania nic do sprawdzenia', () => {
@@ -101,6 +103,6 @@ test('S6 (27.11.2026, P-1): strażnik jest podłączony do build() na zbudowanyc
   const man = readJson('.cache/dane/manifest.json'), own = l => JSON.parse(readFileSync(join(ROOT, '.cache/dane', man.languages.find(x => x.lang === l).file), 'utf8')).exercises.filter(e => e.cues.scope === 'own' && !e.cues.missing).length;
   assert.equal(r.report.indeksowaneCwiczenia, `indeksowane ćwiczenia: ${own('pl') + own('en')}`); /* tag 1.1.1: 310 na język */
   assert.equal(own('pl'), 310); assert.equal(own('en'), 310);
-  const off = await build({ out: tmpDist(), cfg: { jezyki: ['pl', 'en'] } }); assert.equal(off.report.indeksowaneCwiczenia, 'indeksowane ćwiczenia: 0');
+  const off = await build({ out: tmpDist(), cfg: { jezyki: ['pl', 'en'], indeksowanie: false, indeksowanieOd: '' } }); /* KO-156 */ assert.equal(off.report.indeksowaneCwiczenia, 'indeksowane ćwiczenia: 0');
   assert.doesNotMatch(readFileSync(join(ROOT, 'src/build.mjs'), 'utf8').split('if (process.argv[1]')[1], /zmianaDanych/);
 });

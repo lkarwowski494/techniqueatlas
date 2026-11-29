@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { effectiveSlugs, checkSlugLock, checkRedirectRemoval, REDIRECT_MIN_DAYS, freeze, remapSlugs, SLUG_RE, SLUG_MAX } from '../src/slugi.mjs';
 import { build } from '../src/build.mjs';
 import { readJson, CACHE, ROOT } from '../src/lib.mjs';
-import { requireData, tmpDist, distFiles, BEZ_STARTU } from './pomoc.mjs';
+import { requireData, tmpDist, distFiles, BEZ_STARTU, BEZ_GOOGLE } from './pomoc.mjs';
 
 requireData();
 const ex = (id, slug) => ({ id, slug, alternatives: [] });
@@ -77,8 +77,9 @@ const first = async () => {
 test('build: zmiana adresu względem zamrożenia bez wpisu przerywa budowanie; nadpisanie zachowuje stary adres we wszystkich stronach (zamienniki, figura, sylwetka)', async () => {
   const sq = await first();
   const lock = { [sq.id]: 'back-squat-old' };
-  await assert.rejects(build({ out: tmpDist(), slugi: { lock, overrides: { nadpisania: {}, przekierowania: {} } } }), /zmienił się z back-squat-old na back-squat bez przekierowania/);
-  const r = await build({ out: tmpDist(), slugi: { lock, overrides: { nadpisania: { [sq.id]: 'back-squat-old' }, przekierowania: {} } } });
+  /* KO-160: «Google wyłączony» podane jawnie (BEZ_GOOGLE) w buildach bez cfg */
+  await assert.rejects(build({ out: tmpDist(), cfg: BEZ_GOOGLE, slugi: { lock, overrides: { nadpisania: {}, przekierowania: {} } } }), /zmienił się z back-squat-old na back-squat bez przekierowania/);
+  const r = await build({ out: tmpDist(), cfg: BEZ_GOOGLE, slugi: { lock, overrides: { nadpisania: { [sq.id]: 'back-squat-old' }, przekierowania: {} } } });
   assert.ok(existsSync(join(r.out, 'en/exercises/back-squat-old/index.html'))); assert.ok(!existsSync(join(r.out, 'en/exercises/back-squat/index.html')));
   if (sq.figure) { assert.ok(existsSync(join(r.out, 'assets/fig/back-squat-old.js'))); assert.ok(existsSync(join(r.out, 'assets/poz/back-squat-old.svg'))); } else assert.ok(!existsSync(join(r.out, 'assets/fig/back-squat-old.js')), 'eksport bez figury back-squat (figury czekają na recenzję): moduł figury nie powstaje');
   const h = readFileSync(join(r.out, 'en/exercises/back-squat-old/index.html'), 'utf8'); if (sq.figure) assert.match(h, /assets\/poz\/back-squat-old\.svg#start/); assert.match(h, /class="sylwetki /);
@@ -95,11 +96,11 @@ test('build: przeniesiony adres zostaje jako przekierowanie (meta refresh 0 s + 
     const g = readFileSync(join(r.out, `${l}/exercises/removed-one/index.html`), 'utf8'); assert.ok(g.includes(`<meta http-equiv="refresh" content="0;url=${dom}/${l}/exercises/">`)); assert.ok(g.includes(`<link rel="canonical" href="${dom}/${l}/exercises/">`));
     assert.ok(!readFileSync(join(r.out, `sitemap-${l}.xml`), 'utf8').includes('old-squat'));
   }
-  const off = await build({ out: tmpDist(), slugi }); assert.match(readFileSync(join(off.out, 'en/exercises/old-squat/index.html'), 'utf8'), /<meta name="robots" content="noindex,nofollow">/);
+  const off = await build({ out: tmpDist(), cfg: BEZ_GOOGLE, slugi }); assert.match(readFileSync(join(off.out, 'en/exercises/old-squat/index.html'), 'utf8'), /<meta name="robots" content="noindex,nofollow">/);
 });
 test('build: pusty plik zamrożenia — ostrzeżenie bez indeksowania, błąd przy indeksowaniu (adresy muszą być zamrożone przed publikacją)', async () => {
   const slugi = { lock: {}, overrides: { nadpisania: {}, przekierowania: {} } };
-  const w = await build({ out: tmpDist(), slugi }); assert.ok(w.warnings.some(x => /slugs\.lock\.json jest pusty/.test(x)));
+  const w = await build({ out: tmpDist(), cfg: BEZ_GOOGLE, slugi }); assert.ok(w.warnings.some(x => /slugs\.lock\.json jest pusty/.test(x)));
   await assert.rejects(build({ out: tmpDist(), cfg: { indeksowanie: true }, slugi }), /slugs\.lock\.json jest pusty/);
 });
 

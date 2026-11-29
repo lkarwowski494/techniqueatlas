@@ -23,7 +23,7 @@ const robots = html => html.match(/<meta name="robots" content="([^"]*)">/)?.[1]
 const htmlFiles = out => distFiles(out).filter(p => p.endsWith('.html')).map(p => p.slice(out.length + 1));
 const INDEXING = { indeksowanie: true };
 
-test('config: indeksowanie wyłączone do startu z wersją 1.1 (zmiana tej wartości to decyzja właściciela — zmień ten test w tym samym commicie)', () => { assert.equal(readJson('config.json').indeksowanie, false); });
+test('config: indeksowanie włączone od 2026-11-29 (Z-60; zmiana tej wartości to decyzja właściciela — zmień ten test w tym samym commicie)', () => { /* KO-161 (28.11.2026): „Pilnują nowego stanu (Rekomendowane)” */ const c = readJson('config.json'); assert.equal(c.indeksowanie, true); assert.equal(c.indeksowanieOd, '2026-11-29'); });
 test('przypięcie: dane z .cache pochodzą z commitu z PIN.json; rozjazd commitu w manifeście, figurach lub silniku przerywa budowanie', () => {
   const pin = checkPin(); assert.match(pin.commit, /^[0-9a-f]{40}$/);
   const a = 'a'.repeat(40), b = 'b'.repeat(40), ok = { pin: { commit: a }, manifest: { app: { commit: a } }, figury: { app: { commit: a } }, silnik: { app: { commit: a } } };
