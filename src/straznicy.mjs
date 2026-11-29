@@ -1,7 +1,7 @@
 // Strażnicy warunków startu strony (docs/54 pkt 12): S3 znaki towarowe nazw (od 27.11.2026 tylko status „ryzyko”, ZM-20), S4 wersja danych, S6 reguła indeksowania ćwiczeń (ZM-06, od 27.11.2026 P-1), S8 start indeksowania, S11 plan startu (docs/55). Czyste funkcje: dane → { errors, warnings }.
 // Zasada wspólna: przy config.indeksowanie=true każde naruszenie przerywa build (błąd); przy false to tylko ostrzeżenie — strona przed startem z wersją 1.1 ma być budowalna,
 // ale nie może zostać upubliczniona (włączenie indeksowania) z lukami. Bez zapytań sieciowych (sprawdzenie wersji w App Store po ID to osobny krok wydania, nie test).
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './lib.mjs';
 import { parsePlan, checkPlanStartu } from './plan-startu.mjs';
@@ -97,4 +97,23 @@ export function checkRamka({ doc, ui, wersjaWydania, indexing }) {
     if (zle.length || doc.zdania[l].length !== 8 || doc.wsparcie[l].length !== 3) errors.push(`S13 ramka: src/ui/${l}.json (${zle.join(', ') || 'liczba zdań'}) różni się od docs/teksty/ramka-w-aplikacji.md`);
   }
   return { errors, warnings };
+}
+
+/** Budżet rozmiaru opublikowanej strony (docs/54 pkt 10: „Cała opublikowana strona ≤ 700 MB, build przerywany przy 800 MB (limit Pages 1 GB)”). MB = 1 000 000 B (ostrożniej niż MiB). */
+export const BUDZET_ROZMIARU = { ostrzezenie: 700e6, przerwanie: 800e6 };
+/**
+ * S14 rozmiar dist (docs/56 krok 1, 29.11.2026): suma bajtów wszystkich plików w katalogu wyjściowym. Powyżej 700 MB ostrzeżenie, od 800 MB błąd niezależnie od indeksowania
+ * (limit GitHub Pages dotyczy każdej publikacji). Po włączeniu 35 języków build rośnie z ok. 339 MB do ok. 583 MB (docs/56 c).
+ */
+export function checkRozmiar({ bajty, budzet = BUDZET_ROZMIARU }) {
+  const errors = [], warnings = [], mb = b => `${(b / 1e6).toFixed(1)} MB`;
+  if (bajty >= budzet.przerwanie) errors.push(`S14 rozmiar: dist ma ${mb(bajty)} — próg przerwania ${mb(budzet.przerwanie)} (docs/54 pkt 10; limit Pages 1 GB)`);
+  else if (bajty > budzet.ostrzezenie) warnings.push(`S14 rozmiar: dist ma ${mb(bajty)} — powyżej budżetu ${mb(budzet.ostrzezenie)} (docs/54 pkt 10)`);
+  return { errors, warnings };
+}
+/** Suma rozmiarów plików w katalogu (rekurencyjnie, bez podążania za dowiązaniami). */
+export function rozmiarKatalogu(dir) {
+  let suma = 0;
+  for (const w of readdirSync(dir, { withFileTypes: true })) { const p = join(dir, w.name); suma += w.isDirectory() ? rozmiarKatalogu(p) : w.isFile() ? statSync(p).size : 0; }
+  return suma;
 }

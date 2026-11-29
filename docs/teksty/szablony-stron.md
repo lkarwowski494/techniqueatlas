@@ -77,6 +77,21 @@ Tabela generowana przez `npm run szablony` (test pilnuje, że jest aktualna). W 
 
 Sprawdzenie (test `tests/szablony.test.mjs`, wszystkie 708 ćwiczeń × 2 języki): tytuły niepuste, ≤ 60, unikalne; opisy ≤ 160; opisy stron indeksowanych ≥ 50 albo dane wyczerpane, unikalne poza bliźniakami o identycznych danych; powtórzenia słów tytuł↔opis tylko w zdaniach z pola `wyjatek`; krótszych niż 50 znaków 0; wskazówki w opisie i odpowiedzi dosłownie z eksportu (zdania błędów dosłownie w ramce „Częsty błąd: …”) i tylko przy własnych wskazówkach; pytania tylko przy sekcjach z treścią; strony główne, listy i kategorie: unikalne, 50–160, bez powtórzeń.
 
+## 4a. Wszystkie 35 języków (docs/56 krok 1, 29.11.2026, sesja CA)
+
+Decyzja właściciela KO-165 (F4): „Tak, najpierw podłączyć (Rekomendowane)”. `JEZYKI` w `src/szablony.mjs` = każdy plik `src/szablony/<kod>.json`; build, akapit-odpowiedź i strony główne, list i kategorii używają szablonów we wszystkich językach. Tabela wzorców (pkt 4) zostaje dla pl i en (`JEZYKI_WZORCOW`). Wynik pl i en bez zmian (porównanie wszystkich tytułów, opisów i odpowiedzi z main @ d6b770c).
+
+Zmiany w mechanizmie (bez zmian przetłumaczonych tekstów):
+- Próg minimum opisu (50) i próg „dość treści” liczą szerokość `szer`: znak szeroki CJK = 2. Granice górne (tytuł 60, opis 160, odpowiedź 320) dalej liczą znaki. Bez tego ja i zh-Hant nie osiągały minimum z samych danych. **[do potwierdzenia przez właściciela; wariant B: znaki i nazwane wyjątki]**
+- Rzeczownik przy liczbie (lista, kategorie): `pozycji`, a gdy przekład powtarza słowo tytułu (da, es-419, fr, nb, nl, pt, pt-BR, ro, sv: „ćwiczenia”) — `opisow`.
+- Kategorie: trzy przykłady nazw ponad 160 znaków → mniej przykładów (ro, ms, el, ru, uk); opis wybierany po ustaleniu tytułu; przykłady zamiast zdania z liczbami, gdy dwa filtry mają te same liczby (vi).
+- Ćwiczenia: ostatni przebieg rozdzielania powtórzonych opisów z pamięcią wcześniejszych bliźniaków (pt-BR clean-and-jerk / power-jerk / split-jerk), do 5 powtórzeń.
+
+Nazwane wyjątki (lista dokładna w `tests/szablony.test.mjs`):
+- opisy krótsze niż minimum: ko 2, zh-Hant 2, vi 2 strony rodzaju ruchu;
+- powtórzenie słowa tytułu z tekstu stałego przekładu: fi „liike/liikk”, id „gerak”, tr „egzer”, pt-BR „desen” (desenho ~ desenvolvimento) — naprawa wymaga zmiany przekładu `src/szablony/<kod>.json` i przeglądu API;
+- tytuł > 60 tylko, gdy sama nazwa lokalna ma > 60 znaków (reguła z pkt 2.1, jak w pl).
+
 ## 5. Decyzje do weta (analogia)
 
 | # | Decyzja | Odrzucone | Powód |
