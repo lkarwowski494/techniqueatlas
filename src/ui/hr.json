@@ -27,7 +27,7 @@
   "language": "Jezik",
   "privacy": "Privatnost",
   "rights": "© Apps4Brew. Sva prava pridržana.",
-  "appStore": "Preuzmi na App Storeu",
+  "appStore": "Preuzmite na App Storeu",
   "skip": "Preskoči na sadržaj",
   "breadcrumbs": "Putanja stranice",
   "pageNotFound": "Stranica nije pronađena",
@@ -47,7 +47,7 @@
   "families": {
     "squat": "Čučnjevi",
     "bench_press": "Potisak s klupe",
-    "hinge": "Pregib u kuku (mrtvo dizanje)",
+    "hinge": "Mrtva dizanja i pretkloni",
     "pushup_plank": "Sklekovi i plank",
     "dip": "Propadanja na bradljama",
     "overhead_press": "Potisak iznad glave",
@@ -61,7 +61,7 @@
     "calf_raise": "Podizanja na prste",
     "hip_bridge": "Hip thrust i mostovi",
     "kb_ballistic": "Kettlebell: zamasi i trzaji",
-    "olympic": "Olimpijska dizanja",
+    "olympic": "Izbačaj i trzaj",
     "back_extension": "Ekstenzije trupa",
     "curl": "Pregibi za biceps",
     "triceps": "Opružanja za triceps",
@@ -87,7 +87,7 @@
     "thruster": "Thrusteri",
     "chest_press_machine": "Sprave za potiske",
     "cable_press": "Potisci na sajlama",
-    "kneeling_hinge": "Pregib u kuku u klečanju i sjedeći"
+    "kneeling_hinge": "Pretkloni u klečanju i sjedeći"
   },
   "wynik": "{n} od {m} vježbi",
   "wszystkieJezyki": "svi jezici ({n})",
@@ -114,6 +114,6 @@
     "z5": "Nakon što odaberete mjesto treninga, popis prikazuje vježbe koje se ondje mogu izvesti.",
     "z6": "Na zaslonu vježbe vidite svoje posljednje treninge s njom, a u „Napretku” grafikon i rekorde.",
     "z7": "Od predložaka možete složiti tjedni plan ili generirati predloške i plan na temelju nekoliko postavki.",
-    "z8": "Povijest, napredak, predlošci i sigurnosna kopija uvijek su dostupni, i bez plaćene verzije."
+    "z8": "Povijest, napredak, predlošci i sigurnosna kopija uvijek su dostupni, čak i bez plaćene verzije."
   }
 }

@@ -8,7 +8,7 @@ import { checkPin, build } from '../src/build.mjs';
 import { exercisePage } from '../src/pages.mjs';
 import { readJson, CACHE } from '../src/lib.mjs';
 import { buildOnce, requireData, distFiles, tmpDist, BEZ_STARTU } from './pomoc.mjs';
-import { GROUP_ID, EQUIPMENT_ID, familyId } from '../src/taksonomia.mjs';
+import { GROUP_ID, EQUIPMENT_ID, familyId, hreflangCodes } from '../src/taksonomia.mjs';
 import { effectiveSlugs } from '../src/slugi.mjs';
 import { nazwyLokalne, nazwaLokalna } from './strona-html.mjs';
 
@@ -88,13 +88,13 @@ test('mapa witryny: alternatywy językowe (xhtml:link) są wzajemne i dotyczą t
 });
 
 test('hreflang i canonical (S7): każda strona wymienia wszystkie języki wzajemnie i x-default, canonical wskazuje ją samą i nigdy inny język', async () => {
-  const { out } = await buildOnce(); const dom = readJson('config.json').domena;
+  const { out } = await buildOnce(); const dom = readJson('config.json').domena, HREFLANG_IDX = ['x-default', ...readJson('config.json').indeksujJezyki.flatMap(l => hreflangCodes(l))].sort();
   for (const f of htmlFiles(out).filter(f => /^(pl|en)\//.test(f))) {
     const h = read(out, f), lang = f.split('/')[0], dir = f.replace(/index\.html$/, '');
     if (/http-equiv="refresh"/.test(h)) continue; /* strona przekierowania starego adresu (slug-overrides.json): canonical na adres docelowy, bez hreflang */
     assert.equal(h.match(/<link rel="canonical" href="([^"]+)">/)?.[1], `${dom}/${dir}`, f);
     const alts = Object.fromEntries([...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => [m[1], m[2]]));
-    assert.deepEqual(Object.keys(alts).sort(), ['en', 'pl', 'x-default'], f); assert.equal(alts[lang], `${dom}/${dir}`); assert.equal(alts['x-default'], /^(pl|en)\/index\.html$/.test(f) ? `${dom}/` : `${dom}/${dir.replace(/^[^/]+/, readJson('config.json').jezykDomyslny)}`, 'x-default: strona główna → /, reszta → ta sama strona w języku domyślnym');
+    assert.deepEqual(Object.keys(alts).sort(), HREFLANG_IDX, f); /* KO-172 (29.11.2026): „Sprawdza pełną listę 35 języków (Rekomendowane)” — „Test dalej porównuje dokładnie, ale z listą języków z ustawień strony.” Stan z config.json → indeksujJezyki (KO-160), kody z hreflangCodes */ assert.equal(alts[lang], `${dom}/${dir}`); assert.equal(alts['x-default'], /^(pl|en)\/index\.html$/.test(f) ? `${dom}/` : `${dom}/${dir.replace(/^[^/]+/, readJson('config.json').jezykDomyslny)}`, 'x-default: strona główna → /, reszta → ta sama strona w języku domyślnym');
     const other = lang === 'pl' ? 'en' : 'pl'; assert.ok(existsSync(join(out, alts[other].slice(dom.length + 1), 'index.html')), `${f} → ${alts[other]}`);
     assert.ok(read(out, alts[other].slice(dom.length + 1) + 'index.html').includes(`hreflang="${lang}" href="${dom}/${dir}"`), `wzajemność ${f}`);
   }
@@ -143,7 +143,13 @@ test('figura: ćwiczenia z figurą mają dwie pozycje statyczne z podpisami (wyj
   }
   if (withFig.some(e => e.slug === 'back-squat')) { const pl = read(out, 'pl/exercises/back-squat/index.html'); assert.match(pl, />Pozycja wyjściowa<\/p>/); assert.match(pl, />Pozycja końcowa<\/p>/); }
   for (const e of EN.exercises.filter(x => !x.figure).slice(0, 50)) { const h = read(out, `en/exercises/${e.slug}/index.html`); assert.doesNotMatch(h, /data-figure|figura-strona|data-poses/); }
-  const big = htmlFiles(out).filter(f => /exercises\/[^/]+\/index\.html$/.test(f)).filter(f => statSync(join(out, f)).size > 20 * 1024); assert.deepEqual(big, []);
+  /* KO-171 (29.11.2026, decyzja właściciela): „Dwa limity: treść 20 KB + języki 9 KB (Rekomendowane)” — „Treść strony pilnowana jak dziś (20 KB), a lista wersji językowych
+     dostaje własny limit 9 KB. Widać, skąd bierze się wzrost, i test sprawdza obie rzeczy osobno.” Blok hreflang = znaczniki <link rel="alternate" hreflang> w <head> (35 języków, es-419 rozpisany na regiony). */
+  const HREFLANG = /<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n?/g, bajty = s => Buffer.byteLength(s);
+  const strony = htmlFiles(out).filter(f => /exercises\/[^/]+\/index\.html$/.test(f)).map(f => { const h = read(out, f), hl = (h.match(HREFLANG) ?? []).join(''); return { f, tresc: bajty(h) - bajty(hl), hreflang: bajty(hl) }; });
+  assert.ok(strony.length > 700, `stron ćwiczeń: ${strony.length}`); assert.ok(strony.some(x => x.hreflang > 0), 'blok hreflang znaleziony (wzorzec działa)');
+  assert.deepEqual(strony.filter(x => x.tresc > 20 * 1024).map(x => `${x.f}: ${x.tresc} B`), [], 'treść strony ćwiczenia (bez hreflang) ≤ 20 KB');
+  assert.deepEqual(strony.filter(x => x.hreflang > 9 * 1024).map(x => `${x.f}: ${x.hreflang} B`), [], 'blok hreflang ≤ 9 KB');
 });
 test('sylwetka mięśni: arkusz assets/sylwetka.svg + klasy stopni partii (bez inline style — CSP), przód i tył z podpisami, dekoracyjna (aria-hidden); zgodna z danymi eksportu; arkusz klas CSS dla wszystkich partii i stopni', async () => {
   const { out } = await buildOnce(); const sil0 = JSON.parse(readFileSync(join(CACHE, 'dane/sylwetka.json'), 'utf8')), sil = { ...sil0, levels: rekey(sil0.levels) };

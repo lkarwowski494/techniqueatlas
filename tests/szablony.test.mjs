@@ -1,11 +1,14 @@
-// Z-22: szablony tytułu, opisu (meta description), nagłówków-pytań i krótkiej odpowiedzi (pl, en) — wyłącznie z danych eksportu i tekstów stałych.
+// Z-22: szablony tytułu, opisu (meta description), nagłówków-pytań i krótkiej odpowiedzi — wyłącznie z danych eksportu i tekstów stałych.
+// docs/56 krok 1: wszystkie języki z src/szablony/<kod>.json (JEZYKI), nie tylko pl i en. Decyzja właściciela 29.11.2026 (KO-165, F4): „Tak, najpierw podłączyć (Rekomendowane)”
+// — „Wymaga rozszerzenia jednego testu szablonów z pl/en na wszystkie języki”. Próg minimum opisu liczy szerokość (`szer`: znak szeroki CJK = 2); dla pl i en szer = liczba znaków.
 // Sprawdza: długości w granicach z docs/teksty/szablony-stron.md, brak powtórzeń słów między tytułem a opisem, unikalność, tylko dane (wskazówki dosłownie z eksportu),
 // pytania tylko przy sekcjach z treścią oraz zgodność tabeli wzorców w dokumencie z wynikiem generatora (tabela nie może się rozjechać z kodem).
 import { test } from 'node:test';
+import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { requireData, read } from './pomoc.mjs';
 import { readJson, fill } from '../src/lib.mjs';
-import { LIMITY, WZORCE, JEZYKI, rdzenie, wspolne, szablonyCwiczenia, szablonyCwiczen, szablonyGlownej, szablonyListy, szablonyKategorii, tabelaWzorcow } from '../src/szablony.mjs';
+import { LIMITY, WZORCE, JEZYKI, szer, rdzenie, wspolne, szablonyCwiczenia, szablonyCwiczen, szablonyGlownej, szablonyListy, szablonyKategorii, tabelaWzorcow } from '../src/szablony.mjs';
 
 requireData();
 const dane = Object.fromEntries(JEZYKI.map(l => [l, readJson(`.cache/dane/atlas-${l}.json`)]));
@@ -20,6 +23,16 @@ test('rdzenie: wielkość liter, odmiana (5 pierwszych liter), słowa krótkie i
   assert.deepEqual(wspolne('en', 'Pull with the bar', 'with the arms'), []);
   assert.deepEqual([...rdzenie('pl', 'i na do ze')], []);
 });
+
+const KROTKIE_KATEGORIE = { vi: ['Bài tập: Duỗi lưng', 'Bài tập: Bụng khi treo xà'], ko: ['종목: 스러스터', '종목: 무릎 꿇고 하거나 앉아서 하는 힙 힌지'], 'zh-Hant': ['動作：雙槓撐體', '動作：跪姿與坐姿髖關節鉸鏈'] };
+/* nazwany wyjątek (docs/56 krok 1, 29.11.2026): tekst stały przekładu (src/szablony/<kod>.json) powtarza słowo tytułu — mechanizm nie ma zdania zastępczego;
+   naprawa w tekście wymaga zmiany przekładu i przeglądu API. Lista dokładna rdzeni na język (fi „liikepiirros/liikkeessä”, id „gambar gerakan”, tr „alternatif egzersizler”,
+   pt-BR „desenho” ~ „desenvolvimento” przez porównanie 5 pierwszych liter); każdy rdzeń musi pochodzić z tekstu stałego, nie z danych. */
+const POWTORZENIA_STRON = { fi: ['liike', 'liikk'], id: ['gerak'], 'pt-BR': ['desen'], tr: ['egzer'] };
+/* znak zapytania według pisowni języka: grecki „;” (U+003B lub U+037E), japoński i chiński pełnoszeroki „？” */
+const PYTAJNIK = { el: /[;\u037E]$/, ja: /？$/, 'zh-Hant': /？$/ };
+/* strony główna, lista i kategorie z nazwami lokalnymi jak w buildzie (src/build.mjs, Z-35 002: nazwaLokalna dopisana do ćwiczeń) */
+const zNazwami = (lang, d) => { const nz = existsSync(`docs/nazwy/${lang}.json`) ? readJson(`docs/nazwy/${lang}.json`) : {}; return { ...d, exercises: d.exercises.map(e => nz[e.id] && nz[e.id].toLocaleLowerCase(lang) !== e.name.toLocaleLowerCase(lang) ? { ...e, nazwaLokalna: nz[e.id] } : e) }; };
 
 for (const lang of JEZYKI) {
   const d = dane[lang], mapa = szablonyCwiczen(d, ui[lang], lang), wyniki = d.exercises.map(e => ({ e, s: mapa.get(e.slug) }));
@@ -43,7 +56,7 @@ for (const lang of JEZYKI) {
     assert.equal(idx.length, 310, 'liczba ćwiczeń z własnymi wskazówkami (P-1) — zmiana danych wymaga przeglądu szablonów');
     /* krótszy niż minimum tylko wtedy, gdy dane się wyczerpały: poniżej minimum wchodzą też zdania z powtórzeniem słowa tytułu (06-tresci-007, SZ-5),
        więc jedynym powodem pominięcia zdania w krótkim opisie jest limit długości (nie dopisujemy tekstu spoza danych); próg krótkich opisów 0 */
-    const krotkie = idx.filter(({ s }) => dl(s.opis) < LIMITY.opis.min);
+    const krotkie = idx.filter(({ s }) => szer(s.opis) < LIMITY.opis.min);
     for (const { e, s } of krotkie) for (const z of s.pominiete) assert.ok(dl(`${s.opis} ${z.tekst}`) > LIMITY.opis.max, `${e.slug}: pominięte ${z.zrodlo} (${z.powod}) przy opisie krótszym niż ${LIMITY.opis.min}`);
     assert.equal(krotkie.length, 0, `opisów krótszych niż ${LIMITY.opis.min} znaków: ${krotkie.map(({ e, s }) => `${e.slug} „${s.opis}”`).join('; ')}`);
     /* opis z samej partii mięśniowej (np. „Muscle group: other.”) nic nie mówi o stronie */
@@ -91,16 +104,25 @@ for (const lang of JEZYKI) {
     for (const { e, s } of wyniki) {
       const ma = { setup: wlasne(e) && e.cues.setup?.length, move: wlasne(e) && e.cues.move?.length, tips: wlasne(e) ? e.cues.tips?.length : e.cues.ok?.length, mistakes: e.cues.mistakes?.length, sprzet: e.requires.length, zamienniki: e.alternatives.length, miesnie: e.regions.some(r => r.load >= 0.5) /* Z-34: sekcja mięśni na stronie (listy main/aux) istnieje od obciążenia 0,5; same lekkie regiony — brak sekcji, więc brak nagłówka */ };
       for (const [k, v] of Object.entries(ma)) assert.equal(k in s.pytania, !!v, `${e.slug}: ${k}`);
-      for (const q of Object.values(s.pytania)) { assert.match(q, /\?$/); assert.ok(!q.includes(e.name), e.slug); }
+      for (const q of Object.values(s.pytania)) { assert.match(q, PYTAJNIK[lang] ?? /\?$/); assert.ok(!q.includes(e.name), e.slug); }
     }
   });
 
   test(`${lang}: strona główna, lista i kategorie — tytuły unikalne, opisy unikalne i w limicie, bez powtórzeń z tytułem`, () => {
-    const strony = [szablonyGlownej(d, ui[lang], lang), szablonyListy(d, ui[lang], lang), ...szablonyKategorii(d, ui[lang], lang)];
+    const dn = zNazwami(lang, d), strony = [szablonyGlownej(dn, ui[lang], lang), szablonyListy(dn, ui[lang], lang), ...szablonyKategorii(dn, ui[lang], lang)];
+    const krotkie = [], powt = {};
     for (const s of strony) {
-      assert.ok(dl(s.tytul) <= LIMITY.tytul.max && dl(s.opis) >= LIMITY.opis.min && dl(s.opis) <= LIMITY.opis.max, `${s.tytul} | ${s.opis}`);
-      assert.deepEqual(wspolne(lang, s.tytul, s.opis), [], s.tytul);
+      assert.ok(dl(s.tytul) <= LIMITY.tytul.max && dl(s.opis) <= LIMITY.opis.max, `${s.tytul} | ${s.opis}`);
+      if (szer(s.opis) < LIMITY.opis.min) krotkie.push(s.tytul);
+      for (const w of wspolne(lang, s.tytul, s.opis)) powt[w] = [...(powt[w] ?? []), s.tytul];
     }
+    assert.deepEqual(Object.keys(powt).sort(), POWTORZENIA_STRON[lang] ?? [], `powtórzenia słów tytułu w opisie: ${JSON.stringify(powt)}`);
+    const stale = Object.values(SZ[lang]).filter(v => typeof v === 'string').join(' ');
+    for (const w of Object.keys(powt)) assert.ok(rdzenie(lang, stale).has(w), `${w}: powtórzenie spoza tekstu stałego`);
+    /* nazwany wyjątek (docs/56 krok 1, 29.11.2026): strony rodzaju ruchu z 2–5 ćwiczeniami w ko i zh-Hant — każda nazwa powtarza słowo tytułu, a zdanie z liczbami
+       ma mniej niż minimum, a mechanizm nie ma innych danych bez powtórzeń; vi — dwa filtry z tymi samymi liczbami dostają przykłady nazw (unikalność przed minimum).
+       Lista dokładna: nowa krótka strona albo naprawiona = czerwony test. */
+    assert.deepEqual(krotkie, KROTKIE_KATEGORIE[lang] ?? [], `opisy krótsze niż ${LIMITY.opis.min}`);
     for (const k of ['tytul', 'opis']) { const v = strony.map(s => s[k]); assert.equal(new Set(v).size, v.length, k); }
   });
 }
@@ -134,6 +156,21 @@ for (const lang of JEZYKI) test(`${lang}: pusty opis tylko poza indeksem i jawni
     assert.equal(s.pominOpis, s.opis === '', `${e.slug}: pominOpis`);
     if (s.pominOpis) assert.ok(!wlasne(e), `${e.slug}: pusty opis na stronie indeksowanej`);
   }
+});
+
+/* KO-175 (29.11.2026, recenzja a77700f, decyzja właściciela „Najpierw poprawka, potem link (Rekomendowane)”): tytuł nie zawiera dwa razy nazwy angielskiej
+   (np. de „Kniebeugen mit Langhantel (Back Squat) (Back Squat)”, pl „Burpees (Burpee)”) — nazwy lokalne z docs/nazwy/<kod>.json jak w buildzie, wszystkie języki z pl. */
+for (const lang of JEZYKI) test(`${lang}: tytuł z nazwą lokalną nie powtarza nazwy angielskiej (KO-175)`, () => {
+  const nz = existsSync(`docs/nazwy/${lang}.json`) ? readJson(`docs/nazwy/${lang}.json`) : {}, d = dane[lang];
+  const mapa = szablonyCwiczen(d, ui[lang], lang, Object.fromEntries(d.exercises.map(e => [e.slug, { nazwaLokalna: nz[e.id] }])));
+  const zle = [];
+  for (const e of d.exercises) {
+    const t = mapa.get(e.slug).tytul.toLowerCase(), n = e.name.toLowerCase();
+    const caly = new RegExp(`(^|[^\\p{L}\\p{N}])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'u'); /* nazwa angielska jako całe słowa */
+    if (t.split(`(${n})`).length > 2 || (t.includes(`(${n})`) && caly.test(t.replace(`(${n})`, '')))) zle.push(`${e.slug}: ${mapa.get(e.slug).tytul}`);
+    const nawiasy = [...t.matchAll(/\(([^()]+)\)/g)].map(m => m[1]); if (new Set(nawiasy).size < nawiasy.length) zle.push(`${e.slug}: ${mapa.get(e.slug).tytul} (powtórzony nawias)`);
+  }
+  assert.deepEqual(zle, []);
 });
 
 test('wzorce: 5 ćwiczeń o różnym profilu danych istnieje w eksporcie', () => {

@@ -75,8 +75,8 @@
     "strongman": "Strongman",
     "glute_floor": "Mông trên sàn",
     "hip_abd_add": "Dang và khép hông",
-    "mobility_stand": "Dẻo dai khi đứng",
-    "mobility_floor": "Dẻo dai trên sàn",
+    "mobility_stand": "Linh hoạt khi đứng",
+    "mobility_floor": "Linh hoạt trên sàn",
     "foam_roll": "Lăn foam",
     "neck": "Cổ",
     "forearm": "Cẳng tay và grip",
@@ -98,7 +98,7 @@
   },
   "wsparcie": {
     "w1": "Trang web này được sử dụng miễn phí.",
-    "w2": "Ứng dụng cho bạn {dni} ngày tập mỗi tháng mà không cần gói đăng ký. Phiên bản đầy đủ là trả phí: gói đăng ký hoặc quyền truy cập vĩnh viễn.",
+    "w2": "Ứng dụng cho bạn {dni} ngày tập mỗi tháng mà không cần gói đăng ký. Phiên bản đầy đủ phải trả phí: gói đăng ký hoặc quyền truy cập vĩnh viễn.",
     "w3": "Việc mua ứng dụng cũng giúp phát triển trang web này."
   },
   "ramka": {

@@ -10,7 +10,9 @@ const run = mkdtempSync(join(tmpdir(), 'atlas-test-run-'));
 let kod = 1;
 try {
   const args = process.argv.slice(2), pliki = args.some(a => !a.startsWith('-')) ? [] : ['tests/*.test.mjs'];
-  const r = spawnSync(process.execPath, ['--test', ...args, ...pliki], { stdio: 'inherit', env: { ...process.env, TMPDIR: run, TMP: run, TEMP: run } });
+  const r = spawnSync(process.execPath, ['--test', ...args, ...pliki], { stdio: 'inherit', env: { ...process.env, TMPDIR: run, TMP: run, TEMP: run, NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --max-old-space-size=6144`.trim() } });
+  /* sterta 6 GB dla każdego pliku testów (NODE_OPTIONS dziedziczą procesy node --test): po docs/56 krok 5 (35 języków w indeksie) build.test z kilkoma pełnymi buildami
+     przekraczał domyślne ok. 4 GB (tests.yml 46254419896: „JavaScript heap out of memory”, SIGABRT); runner ma 16 GB RAM */
   kod = r.status ?? 1;
   const zostalo = readdirSync(run).filter(n => n.startsWith('atlas-'));
   if (zostalo.length) { console.error(`\nstrażnik sprzątania: po testach zostało ${zostalo.length} katalogów w katalogu tymczasowym (${zostalo.join(', ')}) — użyj tmpDist()/tmpDir() z tests/pomoc.mjs`); kod = kod || 1; }

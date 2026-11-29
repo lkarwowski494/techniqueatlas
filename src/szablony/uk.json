@@ -17,7 +17,7 @@
   "sprzet": "Яке обладнання потрібне?",
   "zamienniki": "Чим її можна замінити?"
  },
- "opisGlownej": "{n} {opisow}: малюнок руху в {f}, підказки з техніки в {c}, заміни в {z}.",
+ "opisGlownej": "{n} {opisow}: малюнок руху для {f}, підказки з техніки для {c}, заміни для {z}.",
  "opisow": {
   "one": "опис",
   "few": "описи",
@@ -33,5 +33,5 @@
  },
  "opisKategorii": "{n} {pozycji}, зокрема {lista}.",
  "opisKategoriiJedna": "Одна позиція: {lista}.",
- "opisKategoriiBezPrzykladow": "{n} {pozycji}: малюнок руху в {f}, підказки з техніки в {c}."
+ "opisKategoriiBezPrzykladow": "{n} {pozycji}: малюнок руху для {f}, підказки з техніки для {c}."
 }

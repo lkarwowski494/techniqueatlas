@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, CACHE, readJson, hasData, esc } from './lib.mjs';
 import { chooserPage, notFoundPage, homePage, listPage, filterPage, exercisePage, legalPage, figureModule, poseSheet, redirectPage, nazwaLokalna, paths, urlOf } from './pages.mjs';
 import { effectiveSlugs, checkSlugLock, remapSlugs } from './slugi.mjs';
-import { startGuards, checkIndexingRule, checkPrawne, checkRamka } from './straznicy.mjs';
+import { startGuards, checkIndexingRule, checkPrawne, checkRamka, checkRozmiar, rozmiarKatalogu } from './straznicy.mjs';
 import { DOKUMENTY, wczytajPrawne } from './prawne.mjs';
 import { szablonyCwiczen, JEZYKI as JEZYKI_SZABLONOW } from './szablony.mjs';
 import { dniBezOplat, dokumentRamki } from './aplikacja.mjs';
@@ -31,7 +31,7 @@ export const UCZENIE_MODELI = ['GPTBot', 'ClaudeBot', 'CCBot', 'Applebot-Extende
 const write = (out, file, text) => { const p = join(out, file); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, text); };
 
 /** `slugi`, `plan`, `zmianaDanych` i `pominStraznikowStartu` to wejścia dla testów: `slugi` podaje zamrożenie i tabelę adresów zamiast plików, `plan` (KO-159) treść docs/55-plan-startu.md zamiast pliku z repo, `bezNazw` (lista języków) pomija pliki nazw lokalnych tych języków (test gałęzi „język bez pliku nazw”, KO-141), `zmianaDanych` (data → data) podstawia pola eksportu (np. `pelna` przed PIN z F-20), ostatnie wyłącza warunki startu: S3/S4/S8, warunek „pole pelna w eksporcie” (S6) i wymóg zamrożonych adresów — reguła S6 dla zbudowanych stron działa zawsze (testy sitemap przy indeksowanie=true na danych przed wydaniem); CLI nie przekazuje żadnego. */
-export async function build({ out = join(ROOT, 'dist'), cfg: over = {}, slugi, plan, zmianaDanych, pominStraznikowStartu = false, bezNazw = [], plakietkaDir = join(ROOT, 'assets/plakietka') } = {}) {
+export async function build({ out = join(ROOT, 'dist'), cfg: over = {}, slugi, plan, zmianaDanych, pominStraznikowStartu = false, bezNazw = [], plakietkaDir = join(ROOT, 'assets/plakietka'), budzetRozmiaru } = {}) {
   const cfg = { ...readJson('config.json'), ...over };
   if (!hasData()) throw new Error('brak danych z aplikacji — uruchom: npm run dane');
   checkPin();
@@ -61,7 +61,7 @@ export async function build({ out = join(ROOT, 'dist'), cfg: over = {}, slugi, p
   if (!pominStraznikowStartu) for (const g of [checkPrawne({ wartosci, indexing: !!cfg.indeksowanie }), checkRamka({ doc: dokumentRamki(), ui: { pl: readJson('src/ui/pl.json'), en: uiEn }, wersjaWydania: cfg.wersjaWydania, indexing: !!cfg.indeksowanie })]) { startErrors.push(...g.errors); warnings.push(...g.warnings); }
   const familyLabel = (l, f) => ui[l].families?.[f];
   if (sil.app.commit !== pin.commit) throw new Error('sylwetka.json pochodzi z innego commitu niż PIN.json — uruchom npm run dane');
-  /* Z-34 (A10): tytuły i opisy stron ćwiczeń z szablonów Z-22 (pl, en); pozostałe języki — dotychczasowe zachowanie do czasu przekładu szablonów przez API */
+  /* Z-34 (A10): tytuły i opisy stron ćwiczeń z szablonów Z-22 — każdy język z src/szablony/<kod>.json (docs/56 krok 1, KO-165); język bez pliku — dotychczasowe zachowanie */
   const sz = Object.fromEntries(langs.filter(l => JEZYKI_SZABLONOW.includes(l)).map(l => [l, szablonyCwiczen(data[l], ui[l], l, Object.fromEntries(data[l].exercises.map(e => [e.slug, { nazwaLokalna: nazwy[l]?.[e.id] }])))]));
   const plakietki = new Set(langs.filter(l => existsSync(join(plakietkaDir, `${l}.svg`)))); /* grafiki Apple dostarcza właściciel (docs/teksty/plakietka-app-store.md) */
   if (cfg.appStoreId && plakietki.size < langs.length) warnings.push(`plakietka App Store: brak assets/plakietka/<język>.svg dla ${langs.length - plakietki.size} z ${langs.length} języków (link tekstowy bez grafiki): ${langs.filter(l => !plakietki.has(l)).join(', ')}`);
@@ -108,8 +108,11 @@ export async function build({ out = join(ROOT, 'dist'), cfg: over = {}, slugi, p
   } else write(out, 'robots.txt', 'User-agent: *\nAllow: /\n'); /* bez Disallow: przy zablokowanym skanowaniu Google nie zobaczy noindex (badanie indeksowania 01.11.2026, pkt 5); brak Sitemap */
   cpSync(join(ROOT, 'assets/apple-touch-icon.png'), join(out, 'apple-touch-icon.png')); /* stały adres w korzeniu (specyfikacja §7); kopia pliku z assets/ */
   write(out, '.nojekyll', '');
+  /* S14 (docs/56 krok 1): budżet rozmiaru dist — ostrzeżenie > 700 MB, błąd od 800 MB (docs/54 pkt 10); `budzetRozmiaru` tylko dla testu strażnika */
+  const rozmiar = rozmiarKatalogu(out), s14 = checkRozmiar({ bajty: rozmiar, ...(budzetRozmiaru ? { budzet: budzetRozmiaru } : {}) });
+  warnings.push(...s14.warnings); if (s14.errors.length) throw new Error(s14.errors.join('\n'));
   mkdirSync(CACHE, { recursive: true }); writeFileSync(join(CACHE, 'raport-brakow.json'), JSON.stringify({ app: man.app, ...report }, null, 1) + '\n'); /* raport poza dist: nie jest publikowany */
-  return { out, pages, cfg, report, sitemaps, warnings, ctx };
+  return { out, pages, cfg, report, sitemaps, warnings, ctx, rozmiar };
 }
 
 if (process.argv[1] && import.meta.url === new URL(process.argv[1], 'file://').href) {
@@ -117,6 +120,6 @@ if (process.argv[1] && import.meta.url === new URL(process.argv[1], 'file://').h
   const a = process.argv.slice(2), arg = n => { const i = a.indexOf(n); return i >= 0 ? a[i + 1] : undefined; };
   const jezyki = a.includes('--wszystkie') ? readJson('.cache/dane/manifest.json').languages.map(l => l.lang) : arg('--jezyki')?.split(',');
   const r = await build({ ...(arg('--out') ? { out: arg('--out') } : {}), ...(jezyki ? { cfg: { jezyki } } : {}) });
-  console.log(`build: ${r.pages.length} stron → ${r.out} (indeksowanie: ${r.cfg.indeksowanie}; języki: ${r.cfg.jezyki.length > 6 ? r.cfg.jezyki.length : r.cfg.jezyki.join(',')}; wersja aplikacji ${readJson('.cache/dane/manifest.json').app.version})`);
+  console.log(`build: ${r.pages.length} stron, ${(r.rozmiar / 1e6).toFixed(1)} MB → ${r.out} (indeksowanie: ${r.cfg.indeksowanie}; języki: ${r.cfg.jezyki.length > 6 ? r.cfg.jezyki.length : r.cfg.jezyki.join(',')}; wersja aplikacji ${readJson('.cache/dane/manifest.json').app.version})`);
   for (const w of r.warnings ?? []) console.warn(`UWAGA: ${w}`);
 }

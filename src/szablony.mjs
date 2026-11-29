@@ -2,9 +2,14 @@
 // rodzina ruchu, liczby) i tekstów stałych z src/szablony/<język>.json. Czyste funkcje; wdrożenie w src/pages.mjs to Z-34. Zasady: docs/teksty/szablony-stron.md.
 // Uruchomienie `node src/szablony.mjs` drukuje tabelę wzorców dla dokumentu (test pilnuje, że dokument ma aktualną).
 import { fileURLToPath } from 'node:url';
-import { fill, plural, readJson } from './lib.mjs';
+import { readdirSync } from 'node:fs';
+import { fill, plural, readJson, ROOT } from './lib.mjs';
+import { join } from 'node:path';
 
-export const JEZYKI = ['pl', 'en'];
+/* docs/56 krok 1 (KO-165, 29.11.2026): szablony każdego języka, który ma plik src/szablony/<kod>.json (pl, en i 33 przekłady API); pl i en pierwsze */
+export const JEZYKI = ['pl', 'en', ...readdirSync(join(ROOT, 'src/szablony')).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).filter(l => l !== 'pl' && l !== 'en').sort()];
+/** Języki tabeli wzorców w docs/teksty/szablony-stron.md (dokument opisuje wzorce na pl i en). */
+export const JEZYKI_WZORCOW = ['pl', 'en'];
 /** Granice długości (znaki). Źródła nie podają liczby (Google: „there's no limit”, obcinanie do szerokości urządzenia) — to decyzja studia, opis w dokumencie. */
 export const LIMITY = { tytul: { max: 60 }, opis: { min: 50, max: 160 }, odpowiedz: { max: 320 } };
 /** 5 ćwiczeń o różnym profilu danych (tabela wzorców w dokumencie). */
@@ -20,6 +25,11 @@ const teksty = Object.fromEntries(JEZYKI.map(l => [l, readJson(`src/szablony/${l
 /** Słowa pomijane przy porównaniu tytułu z opisem (spójniki i przyimki ≥ 4 litery; krótsze pomija próg długości). */
 const POMIJANE = { pl: new Set(['albo', 'przez', 'oraz', 'przy', 'jako', 'żeby', 'który', 'która', 'które']), en: new Set(['with', 'from', 'your', 'into', 'over', 'then', 'that', 'this', 'keep', 'while', 'until']) };
 const dl = s => [...s].length;
+/** Szerokość tekstu do progów „dość treści” (minimum opisu): znak szeroki CJK (Unicode East Asian Width W/F: kana, kanji, hangul, pełnoszerokie znaki przestankowe) liczy się
+ *  podwójnie — jedno takie słowo niesie tyle co kilka liter łacińskich, a wyszukiwarka obcina opis po szerokości. Granice górne (tytuł, opis max, odpowiedź) liczą znaki (`dl`).
+ *  docs/56 krok 1 (29.11.2026): bez tego opisy ja, ko, zh-Hant nie osiągają minimum 50 znaków z samych danych; dla języków bez znaków szerokich szer = dl. */
+const SZEROKI = /[\u1100-\u115F\u2E80-\u303E\u3041-\u33FF\u3400-\u4DBF\u4E00-\u9FFF\uA960-\uA97F\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE4F\uFF01-\uFF60\uFFE0-\uFFE6]/u;
+export const szer = s => [...String(s)].reduce((a, c) => a + (SZEROKI.test(c) ? 2 : 1), 0);
 
 /** Rdzenie słów tekstu: małe litery, słowa ≥ 4 liter, pierwsze 5 liter (łapie odmianę: sztanga/sztangę, press/pressing), bez słów pomijanych. */
 export function rdzenie(lang, s) {
@@ -42,14 +52,16 @@ function zdanieMiesni(d, t, e) {
  * Szablony strony ćwiczenia. `d` — atlas języka z eksportu, `ui` — src/ui/<język>.json, `nazwaLokalna` — po Z-24/Z-32 (zrecenzowana nazwa w języku strony; brak = sama angielska).
  * Zwraca { tytul, opis, odpowiedz, pytania, czesciOpisu, czesciOdpowiedzi } — części z polem `zrodlo` (ścieżka w danych), żeby test sprawdzał, że opis powstał z danych.
  */
-export function szablonyCwiczenia(d, ui, lang, e, { nazwaLokalna, pelny = false, wspolneZdania = null, sprzetMimoPowtorzenia = false, rozrozniajaceMimoPowtorzenia = false, krotkiMimoPowtorzenia = false } = {}) {
+export function szablonyCwiczenia(d, ui, lang, e, { nazwaLokalna, pelny = false, wspolneZdania = null, zdaniaWczesniejsze = null, sprzetMimoPowtorzenia = false, rozrozniajaceMimoPowtorzenia = false, krotkiMimoPowtorzenia = false } = {}) {
   const t = teksty[lang];
   /* Tytuł: nazwa (lokalna + angielska, gdy jest lokalna) i dopisek w języku strony: etykieta rodziny ruchu, a gdy powtarza słowa nazwy — mięśnie główne. Bez nazwy witryny (podaje ją WebSite JSON-LD na stronie /, A6 Z-06). */
   /* Nazwa lokalna (Z-32): różna od angielskiej (nie tylko wielkością liter) → „{lokalna} ({angielska})”; gdy to przekracza limit — sama lokalna
      (angielska zostaje w h1 strony); lokalna dłuższa niż limit zostaje w całości (nazwy nie ucinamy, obcina wyszukiwarka). */
   const lokalna = nazwaLokalna && nazwaLokalna.toLocaleLowerCase(lang) !== e.name.toLocaleLowerCase(lang) ? nazwaLokalna : null;
   const podwojna = lokalna && fill(t.nazwaPodwojna, { lokalna, angielska: e.name });
-  const nazwa = !lokalna ? e.name : dl(podwojna) <= LIMITY.tytul.max ? podwojna : lokalna;
+  /* KO-175 (29.11.2026, recenzja a77700f): nazwa lokalna, która już zawiera nazwę angielską (np. de „Kniebeugen mit Langhantel (Back Squat)”), nie dostaje jej drugi raz */
+  const maAngielska = lokalna && (lokalna.toLocaleLowerCase(lang).includes(e.name.toLocaleLowerCase(lang)) || lokalna.toLowerCase().includes(e.name.toLowerCase())); /* także bez reguł języka: tr „I”→„ı” */
+  const nazwa = !lokalna ? e.name : maAngielska ? lokalna : dl(podwojna) <= LIMITY.tytul.max ? podwojna : lokalna;
   const glowne = e.regions.filter(r => r.load >= 1).map(r => d.labels.regions[r.id]).join(', ');
   /* dopisek z myślnikiem w etykiecie (np. „barki — przód”) odpada: tytuł miałby dwa myślniki */
   const dopiski = lokalna ? [] : [ui.families?.[e.family], glowne].filter(k => k && !k.includes('—') && !wspolne(lang, nazwa, k).length && dl(fill(t.tytulCwiczenia, { nazwa, dopisek: k })) <= LIMITY.tytul.max);
@@ -70,6 +82,7 @@ export function szablonyCwiczenia(d, ui, lang, e, { nazwaLokalna, pelny = false,
   const kolejka0 = [cue('move', 0), miesnie, sprzet, cue('setup', 0), cue('tips', 0), ...wszystkie('move').slice(1), ...wszystkie('setup').slice(1), ...wszystkie('tips').slice(1), ...wszystkie('mistakes'), zdPom, zdRodzaj].filter(Boolean);
   const kolejka = [...kolejka0]
     .sort((x, y) => sprzetMimoPowtorzenia ? (y === sprzet) - (x === sprzet) : 0)
+    .sort((x, y) => zdaniaWczesniejsze ? zdaniaWczesniejsze.has(x.tekst) - zdaniaWczesniejsze.has(y.tekst) : 0) /* zdania bliźniaków z wcześniejszych przebiegów — dalej, ale przed zdaniami bliźniaków bieżących */
     .sort((x, y) => wspolneZdania ? wspolneZdania.has(x.tekst) - wspolneZdania.has(y.tekst) : 0); /* opis powtarzany z innym ćwiczeniem: najpierw zdania, których tamto nie ma (sort stabilny) */
   const zloz = tytul => {
     const czesci = [];
@@ -77,19 +90,19 @@ export function szablonyCwiczenia(d, ui, lang, e, { nazwaLokalna, pelny = false,
       const nowy = [...czesci, z].map(x => x.tekst).join(' ');
       if (dl(nowy) > LIMITY.opis.max || (wspolne(lang, tytul, z.tekst).length && !(sprzetMimoPowtorzenia && z === sprzet) && !(rozrozniajaceMimoPowtorzenia && wspolneZdania && !wspolneZdania.has(z.tekst)))) continue;
       czesci.push(z);
-      if (!pelny && dl(nowy) >= LIMITY.opis.min * 2) break; /* dość treści — nie dokładamy kolejnych zdań do granicy (pelny: dokładamy, gdy opis powtarza się z innym ćwiczeniem) */
+      if (!pelny && szer(nowy) >= LIMITY.opis.min * 2) break; /* dość treści — nie dokładamy kolejnych zdań do granicy (pelny: dokładamy, gdy opis powtarza się z innym ćwiczeniem) */
     }
     /* opis krótszy niż minimum (strona indeksowana, dane bez powtórzeń wyczerpane): zdania z powtórzeniem słowa tytułu dochodzą w kolejności kolejki do minimum (06-tresci-007, SZ-5) */
     if (krotkiMimoPowtorzenia) for (const z of kolejka) {
       const teraz = czesci.map(x => x.tekst).join(' '), nowy = [...czesci, z].map(x => x.tekst).join(' ');
-      if (dl(teraz) >= LIMITY.opis.min) break;
+      if (szer(teraz) >= LIMITY.opis.min) break;
       if (!czesci.includes(z) && dl(nowy) <= LIMITY.opis.max) czesci.push(z);
     }
     czesci.sort((x, y) => kolejka0.indexOf(x) - kolejka0.indexOf(y)); /* wybrane zdania w zwykłej kolejności (ruch, mięśnie główne, sprzęt…) */
     const tekst = czesci.map(x => x.tekst).join(' ');
     const pominiete = kolejka.filter(z => !czesci.includes(z)).map(z => ({ ...z, powod: wspolne(lang, tytul, z.tekst).length ? 'powtórzenie' : 'długość' }));
     /* ocena wariantu: opis w limicie > dopisek w języku strony, gdy nazwa jest tylko angielska (Google: tytuł w języku treści) > zawiera zdanie ruchu > zawiera mięśnie > kolejność wariantu (dopisek rodziny, dopisek mięśni, sama nazwa) */
-    const ocena = (dl(tekst) >= LIMITY.opis.min ? 16 : tekst ? dl(tekst) / LIMITY.opis.min * 12 : -100) + (jezykNazwy && tytul !== nazwa ? 4 + (tytul.endsWith(rodzina ?? '\u0000') ? 1 : 0) : 0) + (czesci.includes(kolejka0[0]) && kolejka0[0].zrodlo.startsWith('cues.') ? 2 : 0) + (czesci.includes(miesnie) ? 1 : 0);
+    const ocena = (szer(tekst) >= LIMITY.opis.min ? 16 : tekst ? szer(tekst) / LIMITY.opis.min * 12 : -100) + (jezykNazwy && tytul !== nazwa ? 4 + (tytul.endsWith(rodzina ?? '\u0000') ? 1 : 0) : 0) + (czesci.includes(kolejka0[0]) && kolejka0[0].zrodlo.startsWith('cues.') ? 2 : 0) + (czesci.includes(miesnie) ? 1 : 0);
     return { tytul, czesci, tekst, ocena, pominiete };
   };
   /* Tytuł: wariant, przy którym opis bez powtórzeń słów niesie najwięcej (zdanie ruchu, mięśnie); przy remisie wcześniejszy. */
@@ -121,12 +134,16 @@ export function szablonyCwiczen(d, ui, lang, opcje = {}) {
   /* Unikalność liczona wśród stron indeksowanych (własne wskazówki, P-1): strony noindex nie pokazują się w wynikach, więc nie dostają wyjątków od zakazu powtórzeń. */
   const idx = d.exercises.filter(wlasne), policz = () => { const m = new Map(); for (const e of idx) { const o = wynik.get(e.slug).opis; m.set(o, (m.get(o) ?? 0) + 1); } return m; };
   const ile = policz();
-  const rozdziel = (ile, dodatkowe = {}) => {
+  /* zdania bliźniaków z poprzednich przebiegów (slug → Set); używane tylko w przebiegu ostatnim (pamiec), gdy opis nadal powtarza się przy różnych danych */
+  const unikaj = new Map();
+  const rozdziel = (ile, { pamiec = false, ...dodatkowe } = {}) => {
     const grupy = new Map(); for (const e of idx) { const o = wynik.get(e.slug).opis; if (ile.get(o) > 1) grupy.set(o, [...(grupy.get(o) ?? []), e]); }
     for (const grupa of grupy.values()) for (const e of grupa) {
       /* zdania obecne w danych pozostałych ćwiczeń grupy (te same wskazówki wzorca ruchu) idą na koniec kolejki */
       const inne = new Set(grupa.filter(x => x !== e).flatMap(x => { const w = szablonyCwiczenia(d, ui, lang, x, { ...opcje[x.slug], pelny: true, ...dodatkowe }); return [...w.czesciOpisu, ...w.pominiete].map(z => z.tekst); }));
-      wynik.set(e.slug, szablonyCwiczenia(d, ui, lang, e, { ...opcje[e.slug], pelny: true, wspolneZdania: inne, ...dodatkowe }));
+      const wczesniejsze = pamiec ? unikaj.get(e.slug) ?? null : null;
+      unikaj.set(e.slug, new Set([...(unikaj.get(e.slug) ?? []), ...inne]));
+      wynik.set(e.slug, szablonyCwiczenia(d, ui, lang, e, { ...opcje[e.slug], pelny: true, wspolneZdania: inne, zdaniaWczesniejsze: wczesniejsze, ...dodatkowe }));
     }
   };
   rozdziel(ile);
@@ -137,9 +154,14 @@ export function szablonyCwiczen(d, ui, lang, opcje = {}) {
   /* Gdy i to nie wystarcza (warianty różnią się tylko zdaniami ze słowem z nazwy, np. „kettlebell”, „dual”), wchodzi zdanie, którego nie ma u bliźniaka, mimo powtórzenia. */
   const ile3 = policz();
   rozdziel(ile3, { rozrozniajaceMimoPowtorzenia: true });
+  /* Rozdzielenie jednej grupy potrafi trafić w zdanie wspólne z grupą z wcześniejszego przebiegu (docs/56 krok 1: pt-BR clean-and-jerk ↔ power-clean, potem ↔ split-jerk):
+     ostatni przebieg tylko dla grup, które zostały, ze zdaniami wszystkich dotychczasowych bliźniaków na końcu kolejki. W pl i en takich grup nie ma. */
+  const klucz = e => JSON.stringify([e.regions, e.requires, e.cues]);
+  const zostaly = () => idx.some(e => idx.some(x => x !== e && wynik.get(x.slug).opis === wynik.get(e.slug).opis && klucz(x) !== klucz(e)));
+  for (let i = 0; i < 5 && zostaly(); i++) rozdziel(policz(), { rozrozniajaceMimoPowtorzenia: true, pamiec: true }); /* do 5 powtórzeń: każde dokłada nowych bliźniaków do pamięci */
   /* Opis strony indeksowanej krótszy niż minimum: zdanie z powtórzeniem słowa tytułu jest lepsze niż „Muscle group: other.” (06-tresci-007; wyjątek w polu `wyjatek`).
      Opcje rozdzielania bliźniaków zostają, żeby opis nie wrócił do wspólnego. */
-  for (const e of idx) if (dl(wynik.get(e.slug).opis) < LIMITY.opis.min) {
+  for (const e of idx) if (szer(wynik.get(e.slug).opis) < LIMITY.opis.min) {
     const bliz = idx.filter(x => x !== e && wynik.get(x.slug).opis === wynik.get(e.slug).opis);
     const inne = bliz.length ? new Set(bliz.flatMap(x => { const w = szablonyCwiczenia(d, ui, lang, x, { ...opcje[x.slug], pelny: true }); return [...w.czesciOpisu, ...w.pominiete].map(z => z.tekst); })) : null;
     wynik.set(e.slug, szablonyCwiczenia(d, ui, lang, e, { ...opcje[e.slug], wspolneZdania: inne, krotkiMimoPowtorzenia: true }));
@@ -153,10 +175,13 @@ export function szablonyGlownej(d, ui, lang) {
   const t = teksty[lang], k = liczby(d);
   return { tytul: ui.siteName, opis: fill(t.opisGlownej, { ...k, opisow: plural(lang, t.opisow, k.n) }) };
 }
+/** Rzeczownik przy liczbie w opisie listy i kategorii: `pozycji`, a gdy powtarza słowo tytułu (przekład „pozycji” jako „ćwiczenia”: da, fr, nl, sv…) — `opisow` („opisy”).
+ *  docs/56 krok 1 (29.11.2026): naprawa w mechanizmie, bez zmiany przetłumaczonych tekstów; w pl i en `pozycji` nie powtarza tytułu, więc wynik bez zmian. */
+const rzeczownik = (lang, t, tytul, n) => { const p = plural(lang, t.pozycji, n); return wspolne(lang, tytul, p).length && !wspolne(lang, tytul, plural(lang, t.opisow, n)).length ? plural(lang, t.opisow, n) : p; };
 /** Lista A–Z: tytuł bez nazwy witryny (powtarzałby „ćwiczenia/exercise”). */
 export function szablonyListy(d, ui, lang) {
   const t = teksty[lang], n = d.exercises.length;
-  return { tytul: ui.allExercises, opis: fill(t.opisListy, { n, pozycji: plural(lang, t.pozycji, n) }) };
+  return { tytul: ui.allExercises, opis: fill(t.opisListy, { n, pozycji: rzeczownik(lang, t, ui.allExercises, n) }) };
 }
 /** Strony jednego filtra (partia, sprzęt, rodzaj ruchu): przykłady = pierwsze 3 nazwy A–Z (lokalne, gdy ćwiczenie ma pole `nazwaLokalna`) bez słów tytułu. */
 export function szablonyKategorii(d, ui, lang) {
@@ -168,27 +193,35 @@ export function szablonyKategorii(d, ui, lang) {
     const nz = e => e.nazwaLokalna ?? e.name; /* nazwa jak w h1 strony: lokalna, gdy build ją dopisał (Z-35 002) */
     const ex = d.exercises.filter(e => e[klucz] === wartosc).sort((a, b) => col.compare(nz(a), nz(b))), n = ex.length;
     const wolne = ex.map(nz).filter(x => !wspolne(lang, tytul, x).length), przyklady = wolne.slice(0, 3);
-    const zKategorii = lista => fill(t.opisKategorii, { n, pozycji: plural(lang, t.pozycji, n), lista: lista.join(', ') });
-    for (const x of wolne.slice(3)) { if (dl(zKategorii(przyklady)) >= LIMITY.opis.min || dl(zKategorii([...przyklady, x])) > LIMITY.opis.max) break; przyklady.push(x); } /* krótkie nazwy: dokładamy przykład, aż opis osiągnie minimum */
-    const bez = fill(t.opisKategoriiBezPrzykladow, { n, pozycji: plural(lang, t.pozycji, n), f: ex.filter(e => e.figure).length, c: ex.filter(e => e.cues.scope !== 'none').length });
+    const pozycji = rzeczownik(lang, t, tytul, n), zKategorii = lista => fill(t.opisKategorii, { n, pozycji, lista: lista.join(', ') });
+    /* długie nazwy (np. ro, ru, el): trzy przykłady przekraczają limit — odpadają ostatnie, do jednego (docs/56 krok 1) */
+    while (przyklady.length > 1 && dl(zKategorii(przyklady)) > LIMITY.opis.max) przyklady.pop();
+    for (const x of wolne.slice(3)) { if (szer(zKategorii(przyklady)) >= LIMITY.opis.min || dl(zKategorii([...przyklady, x])) > LIMITY.opis.max) break; przyklady.push(x); } /* krótkie nazwy: dokładamy przykład, aż opis osiągnie minimum */
+    const bez = fill(t.opisKategoriiBezPrzykladow, { n, pozycji, f: ex.filter(e => e.figure).length, c: ex.filter(e => e.cues.scope !== 'none').length });
     const zPrzykladami = n === 1 && przyklady.length ? fill(t.opisKategoriiJedna, { lista: przyklady[0] }) : przyklady.length ? zKategorii(przyklady) : '';
     /* przykłady nazw, a gdy za mało nazw bez słów tytułu — liczby z danych (rysunek, wskazówki) */
-    const opis = dl(zPrzykladami) >= LIMITY.opis.min ? zPrzykladami : bez;
-    out.push({ rodzaj: klucz, wartosc, label, tytul, opis });
+    out.push({ rodzaj: klucz, wartosc, label, tytul, zPrzykladami, bez });
   }
   /* Ta sama etykieta w dwóch rodzajach (np. „inne” jako partia i jako sprzęt): tytuł z nazwą filtra zamiast „Ćwiczenia: …”, żeby tytuły były unikalne. */
   const filtr = { group: ui.filterMuscle, equipment: ui.filterEquipment, family: ui.filterMovement };
   const powt = new Set(out.map(x => x.tytul).filter((x, i, a) => a.indexOf(x) !== i));
   for (const s of out) if (powt.has(s.tytul)) s.tytul = `${filtr[s.rodzaj]}: ${s.label}`;
-  return out;
+  /* Opis wybierany po ustaleniu tytułu: przykłady nazw, gdy w limicie i bez słowa tytułu; inaczej zdanie z liczbami, gdy ono jest bez powtórzenia (docs/56 krok 1:
+     tekst stały przekładu potrafi powtórzyć etykietę, np. da „blandt andet” przy „andet”); gdy oba powtarzają — dotychczasowa reguła (przykłady, jeśli w limicie). */
+  const wLimicie = o => o && szer(o) >= LIMITY.opis.min && dl(o) <= LIMITY.opis.max, bezPowt = (s, o) => !wspolne(lang, s.tytul, o).length;
+  const wynik = out.map(({ zPrzykladami, bez, ...s }) => ({ ...s, zPrzykladami, opis: wLimicie(zPrzykladami) && bezPowt(s, zPrzykladami) ? zPrzykladami : bezPowt(s, bez) || !wLimicie(zPrzykladami) ? bez : zPrzykladami }));
+  /* dwa filtry z tymi samymi liczbami mają to samo zdanie z liczbami (vi: „Duỗi lưng” i „Bụng khi treo xà”) — wtedy przykłady nazw, nawet krótsze niż minimum (unikalność opisu ważniejsza) */
+  const ile = new Map(); for (const s of wynik) ile.set(s.opis, (ile.get(s.opis) ?? 0) + 1);
+  for (const s of wynik) if (ile.get(s.opis) > 1 && s.zPrzykladami && dl(s.zPrzykladami) <= LIMITY.opis.max && bezPowt(s, s.zPrzykladami)) s.opis = s.zPrzykladami;
+  return wynik.map(({ zPrzykladami, ...s }) => s);
 }
 
 const kom = s => String(s).replace(/\|/g, '\\|');
 /** Tabela wzorców (Markdown) dla 5 ćwiczeń × pl, en — wklejana do docs/teksty/szablony-stron.md. */
 export function tabelaWzorcow(dane, ui) {
   const w = ['| Ćwiczenie (profil) | Język | Tytuł (znaki) | Opis (znaki) | Krótka odpowiedź | Nagłówki-pytania | Powtórzenia tytuł↔opis |', '|---|---|---|---|---|---|---|'];
-  const wszystkie = Object.fromEntries(JEZYKI.map(l => [l, szablonyCwiczen(dane[l], ui[l], l)]));
-  for (const { slug, profil } of WZORCE) for (const lang of JEZYKI) {
+  const wszystkie = Object.fromEntries(JEZYKI_WZORCOW.map(l => [l, szablonyCwiczen(dane[l], ui[l], l)]));
+  for (const { slug, profil } of WZORCE) for (const lang of JEZYKI_WZORCOW) {
     const s = wszystkie[lang].get(slug);
     const p = wspolne(lang, s.tytul, s.opis);
     w.push(`| ${lang === 'pl' ? `\`${slug}\` — ${kom(profil)}` : ''} | ${lang} | ${kom(s.tytul)} (${dl(s.tytul)}) | ${kom(s.opis)} (${dl(s.opis)}) | ${kom(s.odpowiedz)} | ${kom(Object.values(s.pytania).join(' · '))} | ${p.length ? `${p.join(', ')} (wyjątek: ${s.wyjatek.join(', ')})` : 'brak'} |`);

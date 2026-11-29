@@ -181,6 +181,26 @@
    "tokeny_we": 97765,
    "tokeny_wy": 19432,
    "koszt_usd": 0.38985
+  },
+  {
+   "przebieg": "przeglad",
+   "batch_id": "msgbatch_016Ao9WaRg23YXLNBWtVjM7e",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-29",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 656665,
+   "tokeny_wy": 101866,
+   "koszt_usd": 2.33199
+  },
+  {
+   "przebieg": "przeglad",
+   "batch_id": "msgbatch_01ABKQx5TvP1qCVzbhEeWHcH",
+   "model": "claude-opus-5-5",
+   "data": "2026-11-29",
+   "rodzaj_kosztu": "rzeczywisty",
+   "tokeny_we": 402526,
+   "tokeny_wy": 57453,
+   "koszt_usd": 1.379582
   }
  ]
 }

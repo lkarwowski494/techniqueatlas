@@ -273,7 +273,7 @@ export function exercisePage(ctx, lang, ex) {
   const enName = ctx.bySlug.en?.get(ex.slug)?.name ?? ex.name, family = ctx.familyLabel(lang, ex.family);
   const tabRow = (label, inner) => `<div><dt>${esc(label)}</dt><dd>${inner}</dd></div>`;
   const tabliczka = `<dl class="tabliczka"><div><dt>${esc(site.nameLabel)}</dt><dd lang="en">${esc(enName)}</dd></div>${tabRow(site.filterMuscle, `<a href="${u(urlOf(paths.muscle(lang, GROUP_ID[ex.group])))}">${esc(L.groups[ex.group])}</a>`)}${tabRow(site.filterEquipment, `<a href="${u(urlOf(paths.equipment(lang, EQUIPMENT_ID[ex.equipment])))}">${esc(L.equipment[ex.equipment])}</a>`)}${family ? tabRow(site.filterMovement, `<a href="${u(urlOf(paths.movement(lang, familyId(ex.family))))}">${esc(family)}</a>`) : ''}</dl>`;
-  /* krótka odpowiedź (KO-135): tylko przy własnych wskazówkach; szablon Z-22 (pl, en) — pozostałe języki dostaną ją z tłumaczeniem szablonów (Z-26/Z-34) */
+  /* krótka odpowiedź (KO-135): tylko przy własnych wskazówkach; szablon Z-22 — każdy język z src/szablony/<kod>.json (docs/56 krok 1, KO-165) */
   const own = ex.cues.scope === 'own' && !ex.cues.missing;
   const odpowiedz = own && JEZYKI_SZABLONOW.includes(lang) ? szablonyCwiczenia(d, site, lang, ex).odpowiedz : '';
   const odp = odpowiedz ? `<section class="odp" aria-labelledby="odp-t"><h2 id="odp-t">${esc(site.howTo)}</h2><p class="odp">${esc(odpowiedz)}</p></section>` : '';
@@ -292,7 +292,7 @@ ${ramka.html}
   /* S6/ZM-08 (27.11.2026, P-1; odwraca ZM-06): do indeksu ćwiczenia z własnymi wskazówkami kompletnymi w tym języku (D1), bez wymogu pełnej karty (`pelna` nie ma znaczenia);
      reszta noindex,follow. Reguła sama zdejmuje noindex, gdy ćwiczenie spełni warunek. Strażnik S6 sprawdza wynik niezależnie. */
   const indexable = !!ctx.cfg.indeksowanie && ctx.cfg.indeksujJezyki.includes(lang) && own;
-  /* tytuł i opis: szablony Z-22 (pl, en; pominOpis → bez <meta name="description">); pozostałe języki — nazwa i mięśnie, do czasu przekładu szablonów przez API */
+  /* tytuł i opis: szablony Z-22 (każdy język z src/szablony/<kod>.json, docs/56 krok 1; pominOpis → bez <meta name="description">); język bez pliku szablonów — nazwa i mięśnie */
   const tytul = sz ? sz.tytul : nazwaStrony(ctx, lang, ex), opis = sz ? (sz.pominOpis ? '' : sz.opis) : `${nazwaStrony(ctx, lang, ex)}${main.length ? ': ' + main.join(', ') : ''}`;
   /* podgląd (A9, A11): ten sam rysunek ćwiczenia (obie pozycje) jako PNG 1200×630 z assets/podglad/ — wspólny dla języków; bez rysunku brak obrazka (nie logo, nie ikona) */
   const obraz = fig ? { url: abs(ctx.cfg, `assets/podglad/${ex.slug}.png`), alt: nazwaStrony(ctx, lang, ex) } : null;
