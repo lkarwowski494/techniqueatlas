@@ -358,7 +358,7 @@ Przy 709 ćwiczeniach i 35 językach jest 24 815 stron ćwiczeń, a do tego stro
 - **Tekst:** strona ma własne zdania, nie kopiuje opisu ze sklepu (pkt 12, R5).
 
 ## 10. Wydajność (budżet; liczby to konwencja produktu do zatwierdzenia, nie wiedza dziedzinowa)
-- HTML strony ćwiczenia ≤ 20 KB bez kompresji. Same znaczniki hreflang to ok. 3 KB.
+- HTML strony ćwiczenia ≤ 20 KB bez kompresji. Same znaczniki hreflang to ok. 3 KB. **Zmienione 29.11.2026 (KO-171, decyzja właściciela: „Dwa limity: treść 20 KB + języki 9 KB (Rekomendowane)”):** treść strony bez bloku hreflang ≤ 20 KB, blok hreflang ≤ 9 KB — przy 35 językach w indeksie hreflang ma do 8,5 KB (es-419 rozpisany na regiony; pomiar docs/56 krok 5: bez hreflang największa strona 16,9 KB). Test: `tests/build.test.mjs`.
 - Animacja jako osobny, wspólny dla języków plik `/assets/fig/{slug}…` ≤ 30 KB, z pamięcią podręczną przeglądarki.
 - JS (pauza, przełączniki, filtry, wyszukiwarka) ≤ 15 KB na stronę, opcjonalny (strona działa bez niego). Indeks wyszukiwania ≤ 25 KB na język, ładowany dopiero po wejściu w pole.
 - JS narzędzi (F-02…F-08, F-17, F-18, F-19): osobne pliki ładowane tylko na stronach narzędzi i przy akcji na karcie ćwiczenia; budżet w KB `[DO USTALENIA]` (ustala programista z pomiarem przed falą 1, zapis tutaj i w strażniku S9). Bez JS narzędzie pokazuje stan „wymaga JavaScript” zamiast pustej strony; karta ćwiczenia działa jak dotąd (zmienione 02.11.2026, ZM-03).
