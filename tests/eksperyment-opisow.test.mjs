@@ -24,7 +24,7 @@ test('plik eksperymentu: 6 + 6 rozłącznych slugów, pary zmiana↔kontrola, sl
 });
 
 test('odcisk main zgodny z danymi (ten sam commit eksportu i ta sama grupa ZMIANA)', () => {
-  assert.equal(zapisany.commitDanych, pin.commit, 'dane zmienione (PIN.json) — odcisk opisów z main nieaktualny; zmiana danych w trakcie eksperymentu wymaga decyzji (docs/54)');
+  assert.equal(zapisany.commit, pin.commit, 'dane zmienione (PIN.json) — odcisk opisów z main nieaktualny; zmiana danych w trakcie eksperymentu wymaga decyzji (docs/54)');
   assert.deepEqual(zapisany.pominiete, eks.zmiana);
   assert.deepEqual(Object.keys(zapisany.jezyki), JEZYKI);
 });

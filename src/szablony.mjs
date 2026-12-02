@@ -181,7 +181,17 @@ export function szablonyCwiczen(d, ui, lang, opcje = {}, { bezEksperymentu = fal
   /* Eksperyment KO-179 (02.12.2026, docs/54): bliźniaki rozdzielone wyżej w zwykłej kolejności, więc opisy pozostałych ćwiczeń (w tym grupy KONTROLA) są takie jak bez
      eksperymentu; dopiero teraz ćwiczenia grupy ZMIANA dostają nową kolejność z tymi samymi opcjami. Nowa kolejność liczona w rozdzielaniu przenosiła zmiany na bliźniaki
      (np. dumbbell-lateral-raise, split-jerk, a w lt kontrolny barbell-curl). Powtórzenie opisu z innym ćwiczeniem pilnuje test unikalności (tests/szablony.test.mjs). */
-  if (!bezEksperymentu) for (const e of d.exercises) if (EKS_OPISY_ZMIANA.has(e.slug)) wynik.set(e.slug, szablonyCwiczenia(d, ui, lang, e, { ...uzyte.get(e.slug), eksperyment: true, tytulStaly: wynik.get(e.slug).tytul }));
+  if (!bezEksperymentu) for (const e of d.exercises) if (EKS_OPISY_ZMIANA.has(e.slug)) {
+    const o = { ...uzyte.get(e.slug), eksperyment: true, tytulStaly: wynik.get(e.slug).tytul };
+    wynik.set(e.slug, szablonyCwiczenia(d, ui, lang, e, o));
+    /* nowa kolejność potrafi zrównać opis z innym ćwiczeniem, od którego różniła go tylko kolejność tych samych zdań (id, nl: clean-and-jerk = split-jerk) —
+       wtedy zdania tamtych ćwiczeń idą na koniec kolejki (jak przy bliźniakach); zmienia się tylko ćwiczenie grupy ZMIANA */
+    const bliz = idx.filter(x => x !== e && wynik.get(x.slug).opis === wynik.get(e.slug).opis);
+    if (wlasne(e) && bliz.length) {
+      const inne = new Set(bliz.flatMap(x => { const w = szablonyCwiczenia(d, ui, lang, x, { ...uzyte.get(x.slug), pelny: true }); return [...w.czesciOpisu, ...w.pominiete].map(z => z.tekst); }));
+      wynik.set(e.slug, szablonyCwiczenia(d, ui, lang, e, { ...o, pelny: true, wspolneZdania: inne }));
+    }
+  }
   return wynik;
 }
 

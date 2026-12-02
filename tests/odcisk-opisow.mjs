@@ -35,7 +35,7 @@ export function roznice(lang, tryb, zapisany, pomin = []) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes('--zapisz')) {
   const pin = readJson('PIN.json'), eks = readJson('src/eksperymenty.json').opisy;
-  const out = { _opis: 'Odcisk tytułów i opisów stron ćwiczeń z main @ 34b4944 (przed eksperymentem opisów KO-179), bez slugów grupy ZMIANA. Generator: tests/odcisk-opisow.mjs.', commitKodu: '34b4944', commitDanych: pin.commit, pominiete: eks.zmiana, jezyki: {} };
+  const out = { _opis: 'Odcisk tytułów i opisów stron ćwiczeń z main @ 34b4944 (przed eksperymentem opisów KO-179), bez slugów grupy ZMIANA. Generator: tests/odcisk-opisow.mjs.', commitKodu: '34b4944', commit: pin.commit, pominiete: eks.zmiana, jezyki: {} };
   for (const l of JEZYKI) out.jezyki[l] = { build: odcisk(l, 'build', eks.zmiana), 'bez-nazw': odcisk(l, 'bez-nazw', eks.zmiana) };
   writeFileSync(join(ROOT, PLIK), JSON.stringify(out, null, 1) + '\n');
   console.log(`zapisano ${PLIK}: ${JEZYKI.length} języków`);

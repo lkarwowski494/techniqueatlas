@@ -1,7 +1,7 @@
 {
  "_opis": "Odcisk tytułów i opisów stron ćwiczeń z main @ 34b4944 (przed eksperymentem opisów KO-179), bez slugów grupy ZMIANA. Generator: tests/odcisk-opisow.mjs.",
  "commitKodu": "34b4944",
- "commitDanych": "d9382dbe5dde91e8b746d14193ed332ab889df62",
+ "commit": "d9382dbe5dde91e8b746d14193ed332ab889df62",
  "pominiete": [
   "single-arm-dumbbell-row",
   "preacher-curl",
