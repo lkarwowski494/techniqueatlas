@@ -431,5 +431,3371 @@
     "krotkie": "ce04b44ea244cd7c5b837848ce4377921c49a6cbe9e0931c2ec7d87ac69e6800529e780231ee0b87d9d340e26789d87e0c331d0ab70ddaf6a8533fc612fe60ffb54a58ab6257d0f84a95bc6d251fbfece7aa430d883ee345b8dcdff882eedc3198ed1b6edcf7288c0e6983d4d33b170c81c5856c0f13bfdf05aa9901d4c5a575be371f21a28c8251b58a53a123c297b16ddd98b82d363410ee25c8b3308ebccb3a2fc50ce013ebbf893036241e4abe04a00d0156e42b699f5c72a4b66dd33695befd1c52f711be851bc309caf31b57a00d9ddab23586c823de94871b572167aa07635fd3f7e9827b7d6bbc2aa798a1230463893cc366ff8d1f455b55aeb0d740e46613efdeb74e392b96628bff651d31ce0174e6fe41dce33bfb07197d8362ac1e7ce0b21c69a1052fa1b7906ac7a47885cc272121d23faf839acb223f884aff887846dd0ebe262b4403e9c0a2ff0ffcaf1c8ad4c3dba45ebb3e116c3fa3c5bc97799051cc402c43bf042c059875937327fbad630a9058881ff6d92d910973bf0e09abae2921f50d21e307a0ed16b09ff3ba429ab60f5bbbd7cb77db27bc937758de4119da28487d7955a8bce666214c65874d2c41b913e84a9607963f2f9bbbd90e1d84d7aae66712112114502129bb8901c06434de234622cc601b088c5f5c3138ac96272b9151b3ea5534135a4f957069b7446466d8dc8befdebf867b603701830e0f5863701af073c06d6dc9b22880eb5b9362e7ab0cd2999fc3a5551900619f16d74171eac6d20e7292e481531cbeb67f29487782cd7400d13f39e9f2626d69d0a8bef6697abd6d4501f101ef29a62d6aad05e9a3ef6b35a70fe0806c534aaecd218d51a4c1d1fa2cc70b7e86b50e97718862581940cb5c2becb72a1f4535a3c4ac7170c479038404f61c6c7405decff0ccb2c6bda49b375605a0bfd00f6f07a25bc65428011f21a0687d44e867e81eb10773f3906fd042fd9c46bc67843ab499e72582a09afe36f1c54ea0c8235644a2fbad20f91be2c471f61255e338d46a8af7cecd61d08eb7eae844fc38497cfcfd48bb70f5132fa1c668eec61e02fa800592a6a00a2782a1744f7160e230dde6f41bebdd77b912e88485c57c3060314d11f0a0d769127e221f87ccb9597fa10f48f8a15d510b9ccc11df2e7f337265f5287a15d9ffbbf85f8b696f0d74f8804f82014eb9bb43f38ba8df6ddaf3a0902a47c9185ecc76d364030839daf5e35fa6b8c359a38d639a1c1d8678ff2ad73fa8d52a2d877a6b9ce16339c1c326811d28f53c687a51d1340b140ef5eb3fdc3e89bc17fc324c021d747aec36065cedb63577a4b5a84527a864f85f8ef8a294ab2ff98851c16f835aaaa229bb0c770492f266e24bd4cdbacf68cf6b579d9c86d52e523f93b98d1a9706c2bb33304b8a284aac86415954906c88619d6f91b006f28d50d4659cf2f0fbcb554a122330616dacdc6c09da7b651b739094a6c72fb28f36e0982fc8db133fe87798afd4e2fe62e1d395221878b324bd37bd9bd34d3375278ed4ac8b7a641f3511debf6fa2a97ebecfc86c9ecbd179375e45d4a8a492eff78b7837d534652ea4c25b22b2f1069aeb10e8ffbd2af7977e6ed4ba332e4a595ef7a5343acf268b58ba724b083709196a50fb4f1e744c775d4fd881ef238f0d20619419b6082ce41d82fa8f7a4425bd0da427bbaf1242c9fab698c58b4641cb760a05983a417def0fd8e05d428064ac6077d584101ac303dfe1c9be468338a00d767a073dd733c61c9c1b829b661df198c1f51a78b75a0919a971093d2895a95347dcdb2bfb087813214df0d9096c135c02512314053a1d221f84af820472f85e43b687719d53e97e7603f85b2dbaf66a25038ae989496ae9040f3f64057809c9dc9c326eddd0520f7dacda34aae8d81ceadc7901fd9961e5a83438d3bb60a92deb3df0c30846a0947f95f1a94292b8a0585f9b29e3291508bb60"
    }
   }
+ },
+ "zmianaMain": {
+  "_opis": "Grupa ZMIANA na main @ 34b4944: tytuł i źródła zdań opisu (kolejność main) — eksperyment zmienia tylko kolejność tych zdań.",
+  "pl": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Wiosłowanie hantlą jednorącz (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Uginanie ramion na modlitewniku (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Uginanie ramion z hantlami (Dumbbell Curl)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Unoszenie ramienia bokiem na wyciągu (Cable Lateral Raise)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Unoszenie hantli bokiem jednorącz",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Zarzut i podrzut (clean and jerk)",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Wiosłowanie",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Uginanie ramion",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Uginanie ramion",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Unoszenie ramion (barki)",
+     "zrodla": [
+      "requires",
+      "cues.setup.0",
+      "cues.tips.1"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Unoszenie ramion (barki)",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Podrzut i rwanie",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   }
+  },
+  "en": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Rows",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Curls",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Curls",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.mistakes.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Olympic lifts",
+     "zrodla": [
+      "regions.glowne",
+      "cues.move.3"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Rows",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Curls",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Curls",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.mistakes.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Olympic lifts",
+     "zrodla": [
+      "regions.glowne",
+      "cues.move.3"
+     ]
+    }
+   }
+  },
+  "bg": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Гребане с дъмбел с една ръка (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Сгъване на скотова пейка (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Сгъване за бицепс с дъмбели (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Странично вдигане на скрипец (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "family"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Странично вдигане с дъмбел с една ръка",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Обръщане и тласкане (clean and jerk)",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Гребане",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Сгъвания за бицепс",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Сгъвания за бицепс",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Повдигания за рамене",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Повдигания за рамене",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Изтласкване и изтръгване",
+     "zrodla": [
+      "requires",
+      "cues.tips.1",
+      "cues.tips.2"
+     ]
+    }
+   }
+  },
+  "cs": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Přítah jednoručky jednou rukou (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.1",
+      "cues.tips.2"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Bicepsový zdvih na Scottově lavici (Preacher Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Bicepsový zdvih s jednoručkami (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1",
+      "cues.mistakes.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Upažování na kladce (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Upažování s jednoručkou jednou rukou",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Nadhoz (clean and jerk)",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Přítahy",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Bicepsové zdvihy",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Bicepsové zdvihy",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Upažování a předpažování",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Upažování a předpažování",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Nadhoz a trh",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   }
+  },
+  "da": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Etarms-roning med håndvægt (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Curls",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Bicepscurl med håndvægte (Dumbbell Curl)",
+     "zrodla": [
+      "requires",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Sidehæv i kabeltræk (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.tips.1"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Etarms-sidehæv med håndvægt",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Stød og træk",
+     "zrodla": [
+      "cues.move.3",
+      "cues.mistakes.2"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Roning",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Curls",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Curls",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Armløft (skuldre)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Armløft (skuldre)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Stød og træk",
+     "zrodla": [
+      "cues.move.3",
+      "cues.mistakes.2"
+     ]
+    }
+   }
+  },
+  "de": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Einarmiges Kurzhantelrudern (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Scottcurls (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Bizepscurls mit Kurzhanteln (Dumbbell Curl)",
+     "zrodla": [
+      "cues.move.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Seitheben am Kabelzug (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Einarmiges Seitheben mit Kurzhantel",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Umsetzen und Stoßen (Clean and Jerk)",
+     "zrodla": [
+      "cues.tips.2",
+      "cues.tips.3"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row – Rudern",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl – Curls",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl – Curls",
+     "zrodla": [
+      "cues.move.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise – Seit- und Frontheben",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise – Seit- und Frontheben",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk – Stoßen und Reißen",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    }
+   }
+  },
+  "el": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Κωπηλατική με αλτήρα με ένα χέρι (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.1",
+      "cues.tips.2"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Κάμψεις δικεφάλων σε πάγκο Scott (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Κάμψεις δικεφάλων με αλτήρες (Dumbbell Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Πλάγιες ανυψώσεις με ένα χέρι σε τροχαλία",
+     "zrodla": [
+      "requires",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Πλάγιες ανυψώσεις με αλτήρα με ένα χέρι",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Ολυμπιακή άρση",
+     "zrodla": [
+      "regions.glowne",
+      "cues.move.3"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Κωπηλατήσεις",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Κάμψεις δικεφάλων",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Κάμψεις δικεφάλων",
+     "zrodla": [
+      "cues.move.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Ανυψώσεις ώμων",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Ανυψώσεις ώμων",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Ολυμπιακή άρση",
+     "zrodla": [
+      "regions.glowne",
+      "cues.move.3"
+     ]
+    }
+   }
+  },
+  "es": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Remo con mancuerna a una mano (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.1",
+      "cues.tips.2"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Curl en banco Scott (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Curl de bíceps con mancuernas (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Elevación lateral en polea (Cable Lateral Raise)",
+     "zrodla": [
+      "requires",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Elevación lateral con mancuerna a una mano",
+     "zrodla": [
+      "cues.move.0",
+      "cues.tips.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Dos tiempos (clean and jerk)",
+     "zrodla": [
+      "requires",
+      "cues.move.3"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Remos",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Curls",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Curls",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Elevaciones de hombros",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Elevaciones de hombros",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Envión y arrancada",
+     "zrodla": [
+      "requires",
+      "cues.move.3"
+     ]
+    }
+   }
+  },
+  "es-419": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Remo con mancuerna a un brazo (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Curl en banco predicador (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Curl de bíceps con mancuernas (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Elevación lateral en polea (Cable Lateral Raise)",
+     "zrodla": [
+      "requires",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Elevación lateral con mancuerna a un brazo",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Cargada y envión (clean and jerk)",
+     "zrodla": [
+      "requires",
+      "cues.move.3"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Remos",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Curls",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Curls",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Elevaciones de brazos (hombros)",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Envión y arranque",
+     "zrodla": [
+      "requires",
+      "cues.move.3"
+     ]
+    }
+   }
+  },
+  "et": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Hantliga sõudmine ühe käega (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Biitsepsi kõverdus Scotti pingil (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Biitsepsi kõverdus hantlitega (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Külgtõsted plokil (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Külgtõsted hantliga ühe käega",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Rinnale võtt ja tõuge (clean and jerk)",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Sõudmine",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Biitsepsi painutused",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Biitsepsi painutused",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Käte tõsted (õlad)",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Käte tõsted (õlad)",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Rebimine ja tõukamine",
+     "zrodla": [
+      "cues.tips.1",
+      "cues.tips.2",
+      "regions.pomocnicze"
+     ]
+    }
+   }
+  },
+  "fi": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Käsipainosoutu yhdellä kädellä (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Scott-kääntö (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Hauiskääntö käsipainoilla (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Vipunosto sivulle taljassa (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Vipunosto sivulle käsipainolla yhdellä kädellä",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Rinnalleveto ja työntö (clean and jerk)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Soudut",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Hauiskäännöt",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Hauiskäännöt",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Olkapäiden vipunostot",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Olkapäiden vipunostot",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Työnnöt ja tempaukset",
+     "zrodla": [
+      "regions.glowne",
+      "cues.move.3"
+     ]
+    }
+   }
+  },
+  "fr": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Rowing unilatéral à l’haltère (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Curl au pupitre (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Curl biceps aux haltères (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Élévation latérale à la poulie (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.tips.1"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Élévation latérale unilatérale à l’haltère",
+     "zrodla": [
+      "cues.move.0",
+      "cues.tips.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Épaulé-jeté (clean and jerk)",
+     "zrodla": [
+      "requires",
+      "cues.move.3"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Rowing",
+     "zrodla": [
+      "cues.move.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Curls",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Curls",
+     "zrodla": [
+      "cues.move.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Élévations latérales et frontales",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.tips.1"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — deltoïdes latéraux",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Épaulé-jeté et arraché",
+     "zrodla": [
+      "requires",
+      "cues.move.3"
+     ]
+    }
+   }
+  },
+  "hr": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Veslanje bučicom jednom rukom (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.1",
+      "cues.tips.2"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Pregib na klupi za biceps (Preacher Curl)",
+     "zrodla": [
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Pregib bicepsa s bučicama (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Odručenje na sajli (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Odručenje s bučicom jednom rukom",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Nabačaj i izbačaj (clean and jerk)",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Veslanja",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Pregibi za biceps",
+     "zrodla": [
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Pregibi za biceps",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Podizanja za ramena",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Podizanja za ramena",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Izbačaj i trzaj",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   }
+  },
+  "hu": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Egykezes evezés kézisúlyzóval (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Bicepszhajlítás Scott-padon (Preacher Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Bicepszhajlítás kézisúlyzókkal (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Oldalemelés kábelen (Cable Lateral Raise)",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Egykezes oldalemelés kézisúlyzóval",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1",
+      "cues.mistakes.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Felvétel és lökés (clean and jerk)",
+     "zrodla": [
+      "cues.move.3",
+      "regions.pomocnicze"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Evezések",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Bicepszhajlítások",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Bicepszhajlítások",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Karemelések (váll)",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Karemelések (váll)",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Lökés és szakítás",
+     "zrodla": [
+      "cues.move.3",
+      "regions.pomocnicze"
+     ]
+    }
+   }
+  },
+  "id": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "One arm row dumbel (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — bisep",
+     "zrodla": [
+      "cues.setup.0",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Biceps curl dumbel (Dumbbell Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Lateral raise kabel (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Lateral raise dumbel satu tangan",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — bokong, paha depan",
+     "zrodla": [
+      "requires",
+      "cues.move.3"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Row",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — bisep",
+     "zrodla": [
+      "cues.setup.0",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — bisep",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — deltoid samping",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — deltoid samping",
+     "zrodla": [
+      "requires",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — bokong, paha depan",
+     "zrodla": [
+      "requires",
+      "cues.move.3"
+     ]
+    }
+   }
+  },
+  "it": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Rematore con manubrio a un braccio (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Curl alla panca Scott (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Curl con manubri (Dumbbell Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Alzate laterali al cavo (Cable Lateral Raise)",
+     "zrodla": [
+      "requires",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Alzate laterali con manubrio a un braccio",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Girata e slancio (clean and jerk)",
+     "zrodla": [
+      "requires",
+      "cues.move.3"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Rematori",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — bicipiti",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — bicipiti",
+     "zrodla": [
+      "cues.move.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Alzate per le spalle",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Alzate per le spalle",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Slancio e strappo",
+     "zrodla": [
+      "requires",
+      "cues.move.3"
+     ]
+    }
+   }
+  },
+  "ja": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "ワンハンドダンベルロウ（Single-Arm Dumbbell Row）",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "プリーチャーカール（Preacher Curl）",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "アームカール（ダンベル）（Dumbbell Curl）",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "ケーブルサイドレイズ（Cable Lateral Raise）",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "ワンアーム・サイドレイズ（ダンベル）（Single-Arm Dumbbell Lateral Raise）",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "クリーン＆ジャーク（Clean and Jerk）",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1",
+      "cues.tips.2",
+      "cues.tips.3",
+      "cues.mistakes.2"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — ロウ",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — カール",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — カール",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — ショルダーレイズ",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — ショルダーレイズ",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — オリンピックリフト",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1",
+      "cues.tips.2",
+      "cues.tips.3",
+      "cues.mistakes.2"
+     ]
+    }
+   }
+  },
+  "ko": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "원암 덤벨 로우 (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "프리처 컬 (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "덤벨 컬 (Dumbbell Curl)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "케이블 사이드 레터럴 레이즈 (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "원암 덤벨 사이드 레터럴 레이즈 (Single-Arm Dumbbell Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "클린 앤 저크 (Clean and Jerk)",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1",
+      "cues.tips.2",
+      "regions.pomocnicze"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — 로우",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — 컬",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — 컬",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — 숄더 레이즈",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — 숄더 레이즈",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — 클린 앤 저크와 스내치",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1",
+      "cues.tips.2",
+      "regions.pomocnicze"
+     ]
+    }
+   }
+  },
+  "lt": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Hantelio trauka viena ranka (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Rankų lenkimas ant Scotto suolo (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Rankų lenkimas su hanteliais (Dumbbell Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Rankos kėlimas į šoną su bloku (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Hantelio kėlimas į šoną viena ranka",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Paėmimas ant krūtinės ir stūmimas (clean and jerk)",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.2"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Trauka prisilenkus",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Bicepso lenkimai",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Bicepso lenkimai",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Rankų kėlimai (pečiams)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Rankų kėlimai (pečiams)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Stūmimas ir rovimas",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.2"
+     ]
+    }
+   }
+  },
+  "lv": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Hanteles vilkme ar vienu roku (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.1",
+      "cues.tips.2"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Roku saliekšana uz Skota sola (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Roku saliekšana ar hantelēm (Dumbbell Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Rokas celšana sānis blokā (Cable Lateral Raise)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Hanteles celšana sānis ar vienu roku",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Uzcelšana uz krūtīm un grūšana (clean and jerk)",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Airēšana",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Bicepsa saliekšana",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — bicepss",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Roku celšana (pleci)",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Roku celšana (pleci)",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Grūšana un raušana",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   }
+  },
+  "ms": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Row dumbel satu tangan (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.1",
+      "cues.tips.2"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — bisep",
+     "zrodla": [
+      "cues.setup.0",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Bicep curl dumbel (Dumbbell Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Lateral raise kabel (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Lateral raise dumbel satu tangan",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Angkatan olimpik",
+     "zrodla": [
+      "regions.glowne",
+      "cues.move.3"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Row",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — bisep",
+     "zrodla": [
+      "cues.setup.0",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — bisep",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — deltoid sisi",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — deltoid sisi",
+     "zrodla": [
+      "requires",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Angkatan olimpik",
+     "zrodla": [
+      "regions.glowne",
+      "cues.move.3"
+     ]
+    }
+   }
+  },
+  "nb": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Ettarms roing med manual (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl – biceps",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Bicepscurl med manualer (Dumbbell Curl)",
+     "zrodla": [
+      "requires",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Sidehev i kabel (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.tips.1"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Ettarms sidehev med manual",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Frivending og støt (Clean and Jerk)",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row – Roing",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl – biceps",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl – biceps",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise – Armhev (skuldre)",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise – Armhev (skuldre)",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk – Rykk og støt",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   }
+  },
+  "nl": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Eenarmig roeien met dumbbell (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Curls",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Bicepscurl met dumbbells (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Zijwaarts heffen aan de kabel (Cable Lateral Raise)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Eenarmig zijwaarts heffen met dumbbell",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Olympisch gewichtheffen",
+     "zrodla": [
+      "requires",
+      "cues.move.3"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Roeien",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Curls",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Curls",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Armheffingen (schouders)",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Armheffingen (schouders)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.mistakes.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Olympisch gewichtheffen",
+     "zrodla": [
+      "requires",
+      "cues.move.3"
+     ]
+    }
+   }
+  },
+  "pt": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Remada com halter com um braço (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Curl no banco Scott (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Curl de bíceps com halteres (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Elevação lateral na polia (Cable Lateral Raise)",
+     "zrodla": [
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Elevação lateral com halter com um braço",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Arremesso e arranque",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.move.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Remadas",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Roscas",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Roscas",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Elevações de ombros",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Elevações de ombros",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Arremesso e arranque",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.move.1"
+     ]
+    }
+   }
+  },
+  "pt-BR": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Remada serrote com halter (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Rosca Scott (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Rosca com halteres (Dumbbell Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Elevação lateral na polia (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.tips.1"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Elevação lateral unilateral com halter",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Arremesso (clean and jerk)",
+     "zrodla": [
+      "cues.tips.2",
+      "cues.tips.3"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Remadas",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Roscas",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Roscas",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.tips.1"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Arremesso e arranque",
+     "zrodla": [
+      "cues.tips.2",
+      "cues.tips.3"
+     ]
+    }
+   }
+  },
+  "ro": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Ramat cu gantera cu o mână (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Flexii biceps la banca Scott (Preacher Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Flexii biceps cu gantere (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Ridicare laterală la helcometru (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.setup.0",
+      "cues.tips.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Ridicări laterale cu gantera cu o mână",
+     "zrodla": [
+      "cues.tips.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Ridicare la piept și aruncare (clean and jerk)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.move.3"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Ramat",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Flexii pentru biceps",
+     "zrodla": [
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Flexii pentru biceps",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — fesieri, cvadricepși",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.setup.0"
+     ]
+    }
+   }
+  },
+  "ru": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Тяга гантели одной рукой (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.1",
+      "cues.tips.2"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Сгибание рук на скамье Скотта (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Сгибание рук с гантелями (Dumbbell Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Мах рукой в сторону на блоке (Cable Lateral Raise)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Мах гантелью в сторону одной рукой",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Взятие на грудь и толчок (Clean and Jerk)",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Тяги в наклоне",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Сгибания на бицепс",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — бицепс",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Махи на плечи",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Махи на плечи",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Толчок и рывок",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   }
+  },
+  "sk": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Príťahy jednoručky jednou rukou (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.1",
+      "cues.tips.2"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Bicepsový zdvih na Scottovej lavici (Preacher Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Bicepsový zdvih s jednoručkami (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1",
+      "cues.mistakes.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Upažovanie na kladke (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.tips.1"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Upažovanie s jednoručkou jednou rukou",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Nadhod a trh",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Veslovanie",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Bicepsové zdvihy",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Bicepsové zdvihy",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Upažovanie a predpažovanie",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Nadhod a trh",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   }
+  },
+  "sl": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Veslanje z ročko z eno roko (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.1"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Upogibi rok na Scottovi klopi (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Upogibi rok z ročkami (Dumbbell Curl)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Odročenje na škripcu (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "cues.tips.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Odročenje z ročko z eno roko",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Nalaganje in sunek (clean and jerk)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.move.3"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Veslanje",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Pregibi za biceps",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Pregibi za biceps",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Dvigi za ramena",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Dvigi za ramena",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Sunek in poteg",
+     "zrodla": [
+      "regions.glowne",
+      "cues.move.3"
+     ]
+    }
+   }
+  },
+  "sr": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Веслање бучицом једном руком (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.1",
+      "cues.tips.2"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Прегиб на Скот клупи (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Прегиб за бицепс са бучицама (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1",
+      "cues.mistakes.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Подизање руке у страну на сајли (Cable Lateral Raise)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Подизање бучице у страну једном руком",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Набачај и избачај (клин енд џерк) (Clean and Jerk)",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Веслања",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Савијања за бицепс",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — бицепс",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Подизања за рамена",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Подизања за рамена",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Избачај и трзај",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   }
+  },
+  "sv": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Enarmad hantelrodd (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.1"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Scottcurl (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Bicepscurl med hantlar (Dumbbell Curl)",
+     "zrodla": [
+      "cues.move.0",
+      "cues.tips.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Sidolyft i kabel (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.tips.1"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Enarmade sidolyft med hantel",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Frivändning och stöt (Clean and Jerk)",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Rodd",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Curls",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Curls",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Axellyft",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Axellyft",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Stöt och ryck",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   }
+  },
+  "tr": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Tek kol dambıl row (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — biceps",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dambıl biceps curl (Dumbbell Curl)",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Kablo lateral raise (Cable Lateral Raise)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Tek kol dambıl lateral raise",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Olimpik kaldırışlar",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Kürek çekme",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — biceps",
+     "zrodla": [
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — biceps",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — yan omuz",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Omuz kaldırma",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Olimpik kaldırışlar",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   }
+  },
+  "uk": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Тяга гантелі однією рукою (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.1",
+      "cues.tips.2"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Згинання рук на пюпітрі (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Згинання рук з гантелями (Dumbbell Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.tips.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Мах рукою в сторону на блоці (Cable Lateral Raise)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Мах гантеллю в сторону однією рукою",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Взяття на груди і поштовх (clean and jerk)",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Тяга в нахилі",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — Згинання на біцепс",
+     "zrodla": [
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — Згинання на біцепс",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Махи на дельти",
+     "zrodla": [
+      "cues.move.0",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Махи на дельти",
+     "zrodla": [
+      "cues.move.0",
+      "requires"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Поштовх і ривок",
+     "zrodla": [
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   }
+  },
+  "vi": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Kéo tạ đơn một tay (Single-Arm Dumbbell Row)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Cuốn tạ ghế Scott (Preacher Curl)",
+     "zrodla": [
+      "regions.glowne",
+      "cues.tips.0",
+      "cues.tips.1"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Cuốn tạ đơn (Dumbbell Curl)",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Nâng cáp sang ngang (Cable Lateral Raise)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Nâng tạ đơn sang ngang một tay",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Cử tạ Olympic",
+     "zrodla": [
+      "requires",
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row — Kéo xô",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl — cơ nhị đầu",
+     "zrodla": [
+      "regions.glowne",
+      "cues.setup.0",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl — cơ nhị đầu",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise — Nâng tay (vai)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise — Nâng tay (vai)",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk — Cử tạ Olympic",
+     "zrodla": [
+      "requires",
+      "cues.move.3",
+      "cues.tips.1"
+     ]
+    }
+   }
+  },
+  "zh-Hant": {
+   "build": {
+    "single-arm-dumbbell-row": {
+     "tytul": "單臂啞鈴划船（Single-Arm Dumbbell Row）",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "牧師椅彎舉（Preacher Curl）",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "啞鈴彎舉（Dumbbell Curl）",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "單臂滑輪側平舉（Cable Lateral Raise）",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "單臂啞鈴側平舉（Single-Arm Dumbbell Lateral Raise）",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "挺舉（Clean and jerk）",
+     "zrodla": [
+      "requires",
+      "cues.tips.0",
+      "cues.move.2",
+      "cues.move.3",
+      "cues.tips.1",
+      "cues.tips.2",
+      "cues.tips.3",
+      "cues.mistakes.1"
+     ]
+    }
+   },
+   "bez-nazw": {
+    "single-arm-dumbbell-row": {
+     "tytul": "Single-Arm Dumbbell Row｜划船",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "preacher-curl": {
+     "tytul": "Preacher Curl｜彎舉",
+     "zrodla": [
+      "regions.glowne",
+      "requires",
+      "cues.setup.0",
+      "cues.tips.0"
+     ]
+    },
+    "dumbbell-curl": {
+     "tytul": "Dumbbell Curl｜彎舉",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "cable-lateral-raise": {
+     "tytul": "Cable Lateral Raise｜肩部平舉",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "single-arm-dumbbell-lateral-raise": {
+     "tytul": "Single-Arm Dumbbell Lateral Raise｜肩部平舉",
+     "zrodla": [
+      "cues.move.0",
+      "regions.glowne",
+      "requires",
+      "cues.setup.0"
+     ]
+    },
+    "clean-and-jerk": {
+     "tytul": "Clean and Jerk｜上挺與抓舉",
+     "zrodla": [
+      "requires",
+      "cues.tips.0",
+      "cues.move.2",
+      "cues.move.3",
+      "cues.tips.1",
+      "cues.tips.2",
+      "cues.tips.3",
+      "cues.mistakes.1"
+     ]
+    }
+   }
+  }
  }
 }

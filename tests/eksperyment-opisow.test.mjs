@@ -13,6 +13,9 @@ import { existsSync } from 'node:fs';
 requireData();
 const eks = readJson('src/eksperymenty.json').opisy, zapisany = readJson(PLIK), pin = readJson('PIN.json');
 const dl = s => [...s].length;
+/* kolizje przestawienia (wyjątek nazwany w src/szablony.mjs i docs/54) — lista dokładna; nowa kolizja albo zniknięcie starej wymaga przeglądu */
+const KOLIZJE = ['es-419/build clean-and-jerk ↔ split-jerk', 'es/build clean-and-jerk ↔ split-jerk', 'id/bez-nazw clean-and-jerk ↔ split-jerk', 'id/build clean-and-jerk ↔ split-jerk', 'it/build clean-and-jerk ↔ split-jerk', 'nl/bez-nazw clean-and-jerk ↔ split-jerk', 'nl/build clean-and-jerk ↔ split-jerk'];
+const kolizje = [];
 
 test('plik eksperymentu: 6 + 6 rozłącznych slugów, pary zmiana↔kontrola, slugi istnieją we wszystkich językach', () => {
   assert.equal(eks.zmiana.length, 6); assert.equal(eks.kontrola.length, 6);
@@ -36,11 +39,18 @@ for (const lang of JEZYKI) {
     for (const [tryb, opcje] of [['bez-nazw', {}], ['build', Object.fromEntries(d.exercises.map(e => [e.slug, { nazwaLokalna: nz[e.id] }]))]]) {
       const m = szablonyCwiczen(d, ui, lang, opcje), bez = szablonyCwiczen(d, ui, lang, opcje, { bezEksperymentu: true });
       for (const slug of eks.zmiana) {
-        const e = d.exercises.find(x => x.slug === slug), s = m.get(slug);
-        const maWskazowke = e.cues.scope === 'own' && !e.cues.missing && ['move', 'setup', 'tips'].some(k => e.cues[k]?.length);
-        if (maWskazowke) assert.match(s.czesciOpisu[0]?.zrodlo ?? '', /^cues\./, `${lang}/${tryb} ${slug}: ${s.opis} (${s.czesciOpisu.map(z => z.zrodlo)})`);
-        assert.equal(s.tytul, bez.get(slug).tytul, `${lang}/${tryb} ${slug}: tytuł zmieniony — eksperyment zmienia tylko opis`);
-        assert.ok(dl(s.opis) <= LIMITY.opis.max && szer(s.opis) >= LIMITY.opis.min, `${lang}/${tryb} ${slug}: długość ${dl(s.opis)}: ${s.opis}`);
+        const s = m.get(slug), z = zapisany.zmianaMain[lang][tryb][slug], gdzie = `${lang}/${tryb} ${slug}: ${s.opis} (${s.czesciOpisu.map(x => x.zrodlo)})`;
+        /* tytuł i zbiór zdań jak na main @ 34b4944 — eksperyment zmienia tylko kolejność (KO-179, recenzja W-1, N-1) */
+        assert.equal(s.tytul, z.tytul, `${gdzie}: tytuł inny niż na main`);
+        if (s.kolizjaEksperymentu) {
+          /* wyjątek nazwany: przestawienie zdań z main zrównałoby opis z innym ćwiczeniem (id, nl: clean-and-jerk = split-jerk) — sprawdzamy, że kolizja jest prawdziwa */
+          const b = bez.get(slug).czesciOpisu, przest = [...b].sort((x, y) => !x.zrodlo.startsWith('cues.') - !y.zrodlo.startsWith('cues.')).map(x => x.tekst).join(' ');
+          assert.ok(s.kolizjaEksperymentu.length && s.kolizjaEksperymentu.every(x => m.get(x).opis === przest), `${gdzie}: kolizja nieprawdziwa`);
+          assert.ok(s.kolizjaEksperymentu.every(x => m.get(x).opis !== s.opis), `${gdzie}: opis nadal powtórzony`);
+          kolizje.push(`${lang}/${tryb} ${slug} ↔ ${s.kolizjaEksperymentu.join(', ')}`);
+        } else assert.deepEqual(s.czesciOpisu.map(x => x.zrodlo).sort(), [...z.zrodla].sort(), `${gdzie}: zbiór zdań inny niż na main`);
+        if (s.czesciOpisu.some(x => x.zrodlo.startsWith('cues.'))) assert.match(s.czesciOpisu[0].zrodlo, /^cues\./, `${gdzie}: nie zaczyna się od wskazówki`);
+        assert.ok(dl(s.opis) <= LIMITY.opis.max && szer(s.opis) >= LIMITY.opis.min, `${gdzie}: długość ${dl(s.opis)}`);
       }
     }
   });
@@ -53,3 +63,5 @@ for (const lang of JEZYKI) {
     }
   });
 }
+
+test('kolizje przestawienia: dokładnie lista nazwana (KOLIZJE)', () => { assert.deepEqual(kolizje.sort(), KOLIZJE); });
