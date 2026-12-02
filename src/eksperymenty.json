@@ -1,0 +1,21 @@
+{
+  "_opis": "Eksperymenty na stronie (docs/54, „Eksperyment opisów (02.12.2026, KO-179)”). Czytane przez src/szablony.mjs; listy slugów tylko tutaj, nie w kodzie. Do oceny (styczeń 2027, ZB-058) szablony opisów zamrożone.",
+  "opisy": {
+    "nazwa": "Opis meta zaczynający się od wskazówki ruchu/ustawienia zamiast od listy mięśni",
+    "start": "2026-12-02",
+    "decyzja": "KO-179 (właściciel 02.12.2026: „1 i 2 zgodnie z rekomendacja”)",
+    "ocena": "2027-01 (ZB-058)",
+    "seed": 20261202,
+    "zrodloPar": "polecenie koordynatora 02.12.2026 (dziennik koordynacji 02.12); pary wg kolejności list w poleceniu — do potwierdzenia z dziennikiem",
+    "zmiana": ["single-arm-dumbbell-row", "preacher-curl", "dumbbell-curl", "cable-lateral-raise", "single-arm-dumbbell-lateral-raise", "clean-and-jerk"],
+    "kontrola": ["leg-extension", "barbell-curl", "ez-bar-curl", "power-clean", "box-jump", "face-pull"],
+    "pary": [
+      ["single-arm-dumbbell-row", "leg-extension"],
+      ["preacher-curl", "barbell-curl"],
+      ["dumbbell-curl", "ez-bar-curl"],
+      ["cable-lateral-raise", "power-clean"],
+      ["single-arm-dumbbell-lateral-raise", "box-jump"],
+      ["clean-and-jerk", "face-pull"]
+    ]
+  }
+}
