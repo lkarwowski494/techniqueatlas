@@ -54,7 +54,7 @@ function zdanieMiesni(d, t, e) {
  * Szablony strony ćwiczenia. `d` — atlas języka z eksportu, `ui` — src/ui/<język>.json, `nazwaLokalna` — po Z-24/Z-32 (zrecenzowana nazwa w języku strony; brak = sama angielska).
  * Zwraca { tytul, opis, odpowiedz, pytania, czesciOpisu, czesciOdpowiedzi } — części z polem `zrodlo` (ścieżka w danych), żeby test sprawdzał, że opis powstał z danych.
  */
-export function szablonyCwiczenia(d, ui, lang, e, { nazwaLokalna, pelny = false, wspolneZdania = null, zdaniaWczesniejsze = null, sprzetMimoPowtorzenia = false, rozrozniajaceMimoPowtorzenia = false, krotkiMimoPowtorzenia = false, eksperyment = false, tytulStaly = null } = {}) {
+export function szablonyCwiczenia(d, ui, lang, e, { nazwaLokalna, pelny = false, wspolneZdania = null, zdaniaWczesniejsze = null, sprzetMimoPowtorzenia = false, rozrozniajaceMimoPowtorzenia = false, krotkiMimoPowtorzenia = false } = {}) {
   const t = teksty[lang];
   /* Tytuł: nazwa (lokalna + angielska, gdy jest lokalna) i dopisek w języku strony: etykieta rodziny ruchu, a gdy powtarza słowa nazwy — mięśnie główne. Bez nazwy witryny (podaje ją WebSite JSON-LD na stronie /, A6 Z-06). */
   /* Nazwa lokalna (Z-32): różna od angielskiej (nie tylko wielkością liter) → „{lokalna} ({angielska})”; gdy to przekracza limit — sama lokalna
@@ -69,8 +69,7 @@ export function szablonyCwiczenia(d, ui, lang, e, { nazwaLokalna, pelny = false,
   const dopiski = lokalna ? [] : [ui.families?.[e.family], glowne].filter(k => k && !k.includes('—') && !wspolne(lang, nazwa, k).length && dl(fill(t.tytulCwiczenia, { nazwa, dopisek: k })) <= LIMITY.tytul.max);
   const rodzina = ui.families?.[e.family];
   const jezykNazwy = lang !== 'en' && !lokalna; /* strona nie po angielsku, a w tytule tylko nazwa angielska */
-  /* tytulStaly (eksperyment KO-179): tytuł wybrany bez eksperymentu — grupa ZMIANA zmienia tylko opis, nie tytuł (inaczej w teście byłyby dwie zmienne) */
-  const warianty = tytulStaly ? [tytulStaly] : [...dopiski.map(k => fill(t.tytulCwiczenia, { nazwa, dopisek: k })), nazwa];
+  const warianty = [...dopiski.map(k => fill(t.tytulCwiczenia, { nazwa, dopisek: k })), nazwa];
 
   /* Opis: zdania z danych w kolejności ważności; zdanie, które powtarza słowo tytułu albo przekracza limit, wypada (bierze się następne). */
   const c = e.cues, cue = (k, i) => wlasne(e) && c[k]?.[i] ? { zrodlo: `cues.${k}.${i}`, tekst: k === 'mistakes' ? fill(t.blad, { zdanie: c[k][i] }) : c[k][i] } : null;
@@ -81,11 +80,8 @@ export function szablonyCwiczenia(d, ui, lang, e, { nazwaLokalna, pelny = false,
   const L = d.labels.regions, pomocnicze = miesnie.zrodlo === 'regions.glowne' ? e.regions.filter(r => r.load >= 0.5 && r.load < 1).map(r => L[r.id]) : [];
   const zdPom = pomocnicze.length ? { zrodlo: 'regions.pomocnicze', tekst: fill(t.miesniePomocnicze, { lista: pomocnicze.join(', ') }) } : null;
   const zdRodzaj = ui.families?.[e.family] ? { zrodlo: 'family', tekst: fill(t.rodzaj, { rodzaj: ui.families[e.family] }) } : null;
-  /* kolejność: pierwsze zdanie ruchu, mięśnie główne, sprzęt, pierwsze zdania ustawienia i wskazówek, dalsze zdania, mięśnie pomocnicze, rodzaj ruchu;
-     eksperyment KO-179 (grupa ZMIANA, tylko z opcją `eksperyment` — ustawia ją szablonyCwiczen po rozdzieleniu bliźniaków): pierwsze zdania ruchu, ustawienia
-     i wskazówek przed mięśniami i sprzętem — te same zdania, inna kolejność */
-  const zmiana = eksperyment && EKS_OPISY_ZMIANA.has(e.slug), ruch0 = cue('move', 0), poczatek = zmiana ? [ruch0, cue('setup', 0), cue('tips', 0), miesnie, sprzet] : [ruch0, miesnie, sprzet, cue('setup', 0), cue('tips', 0)];
-  const kolejka0 = [...poczatek, ...wszystkie('move').slice(1), ...wszystkie('setup').slice(1), ...wszystkie('tips').slice(1), ...wszystkie('mistakes'), zdPom, zdRodzaj].filter(Boolean);
+  /* kolejność: pierwsze zdanie ruchu, mięśnie główne, sprzęt, pierwsze zdania ustawienia i wskazówek, dalsze zdania, mięśnie pomocnicze, rodzaj ruchu */
+  const kolejka0 = [cue('move', 0), miesnie, sprzet, cue('setup', 0), cue('tips', 0), ...wszystkie('move').slice(1), ...wszystkie('setup').slice(1), ...wszystkie('tips').slice(1), ...wszystkie('mistakes'), zdPom, zdRodzaj].filter(Boolean);
   const kolejka = [...kolejka0]
     .sort((x, y) => sprzetMimoPowtorzenia ? (y === sprzet) - (x === sprzet) : 0)
     .sort((x, y) => zdaniaWczesniejsze ? zdaniaWczesniejsze.has(x.tekst) - zdaniaWczesniejsze.has(y.tekst) : 0) /* zdania bliźniaków z wcześniejszych przebiegów — dalej, ale przed zdaniami bliźniaków bieżących */
@@ -104,14 +100,11 @@ export function szablonyCwiczenia(d, ui, lang, e, { nazwaLokalna, pelny = false,
       if (szer(teraz) >= LIMITY.opis.min) break;
       if (!czesci.includes(z) && dl(nowy) <= LIMITY.opis.max) czesci.push(z);
     }
-    /* wybrane zdania w zwykłej kolejności (ruch, mięśnie główne, sprzęt…); grupa ZMIANA (KO-179): wszystkie wybrane wskazówki przed mięśniami i sprzętem — także dalsze
-       zdanie (np. cues.move.3), gdy pierwsze zdania odpadły przez powtórzenie słowa tytułu albo przez bliźniaka; wybór zdań bez zmian */
-    const miejsce = z => (zmiana && !z.zrodlo.startsWith('cues.') ? kolejka0.length : 0) + kolejka0.indexOf(z);
-    czesci.sort((x, y) => miejsce(x) - miejsce(y));
+    czesci.sort((x, y) => kolejka0.indexOf(x) - kolejka0.indexOf(y)); /* wybrane zdania w zwykłej kolejności (ruch, mięśnie główne, sprzęt…) */
     const tekst = czesci.map(x => x.tekst).join(' ');
     const pominiete = kolejka.filter(z => !czesci.includes(z)).map(z => ({ ...z, powod: wspolne(lang, tytul, z.tekst).length ? 'powtórzenie' : 'długość' }));
     /* ocena wariantu: opis w limicie > dopisek w języku strony, gdy nazwa jest tylko angielska (Google: tytuł w języku treści) > zawiera zdanie ruchu > zawiera mięśnie > kolejność wariantu (dopisek rodziny, dopisek mięśni, sama nazwa) */
-    const ocena = (szer(tekst) >= LIMITY.opis.min ? 16 : tekst ? szer(tekst) / LIMITY.opis.min * 12 : -100) + (jezykNazwy && tytul !== nazwa ? 4 + (tytul.endsWith(rodzina ?? '\u0000') ? 1 : 0) : 0) + (ruch0 && czesci.includes(ruch0) ? 2 : 0) + (czesci.includes(miesnie) ? 1 : 0);
+    const ocena = (szer(tekst) >= LIMITY.opis.min ? 16 : tekst ? szer(tekst) / LIMITY.opis.min * 12 : -100) + (jezykNazwy && tytul !== nazwa ? 4 + (tytul.endsWith(rodzina ?? '\u0000') ? 1 : 0) : 0) + (czesci.includes(kolejka0[0]) && kolejka0[0].zrodlo.startsWith('cues.') ? 2 : 0) + (czesci.includes(miesnie) ? 1 : 0);
     return { tytul, czesci, tekst, ocena, pominiete };
   };
   /* Tytuł: wariant, przy którym opis bez powtórzeń słów niesie najwięcej (zdanie ruchu, mięśnie); przy remisie wcześniejszy. */
@@ -140,9 +133,7 @@ export function szablonyCwiczenia(d, ui, lang, e, { nazwaLokalna, pelny = false,
 /** Szablony wszystkich ćwiczeń języka (Map slug → wynik): opis, który powtarza się u innego ćwiczenia, dostaje kolejne zdania z danych do limitu (unikalność, Z-06 A10).
  *  `bezEksperymentu` — wynik jak przed eksperymentem KO-179 (porównanie w testach i w ocenie). */
 export function szablonyCwiczen(d, ui, lang, opcje = {}, { bezEksperymentu = false } = {}) {
-  /* opcje, z którymi powstał bieżący wynik ćwiczenia (eksperyment KO-179: ćwiczenia grupy ZMIANA liczone na końcu ponownie z tymi samymi opcjami i nową kolejnością) */
-  const uzyte = new Map(), wynik = new Map(), ustaw = (e, o) => { uzyte.set(e.slug, o); wynik.set(e.slug, szablonyCwiczenia(d, ui, lang, e, o)); };
-  for (const e of d.exercises) ustaw(e, opcje[e.slug]);
+  const wynik = new Map(d.exercises.map(e => [e.slug, szablonyCwiczenia(d, ui, lang, e, opcje[e.slug])]));
   /* Unikalność liczona wśród stron indeksowanych (własne wskazówki, P-1): strony noindex nie pokazują się w wynikach, więc nie dostają wyjątków od zakazu powtórzeń. */
   const idx = d.exercises.filter(wlasne), policz = () => { const m = new Map(); for (const e of idx) { const o = wynik.get(e.slug).opis; m.set(o, (m.get(o) ?? 0) + 1); } return m; };
   const ile = policz();
@@ -155,7 +146,7 @@ export function szablonyCwiczen(d, ui, lang, opcje = {}, { bezEksperymentu = fal
       const inne = new Set(grupa.filter(x => x !== e).flatMap(x => { const w = szablonyCwiczenia(d, ui, lang, x, { ...opcje[x.slug], pelny: true, ...dodatkowe }); return [...w.czesciOpisu, ...w.pominiete].map(z => z.tekst); }));
       const wczesniejsze = pamiec ? unikaj.get(e.slug) ?? null : null;
       unikaj.set(e.slug, new Set([...(unikaj.get(e.slug) ?? []), ...inne]));
-      ustaw(e, { ...opcje[e.slug], pelny: true, wspolneZdania: inne, zdaniaWczesniejsze: wczesniejsze, ...dodatkowe });
+      wynik.set(e.slug, szablonyCwiczenia(d, ui, lang, e, { ...opcje[e.slug], pelny: true, wspolneZdania: inne, zdaniaWczesniejsze: wczesniejsze, ...dodatkowe }));
     }
   };
   rozdziel(ile);
@@ -176,22 +167,21 @@ export function szablonyCwiczen(d, ui, lang, opcje = {}, { bezEksperymentu = fal
   for (const e of idx) if (szer(wynik.get(e.slug).opis) < LIMITY.opis.min) {
     const bliz = idx.filter(x => x !== e && wynik.get(x.slug).opis === wynik.get(e.slug).opis);
     const inne = bliz.length ? new Set(bliz.flatMap(x => { const w = szablonyCwiczenia(d, ui, lang, x, { ...opcje[x.slug], pelny: true }); return [...w.czesciOpisu, ...w.pominiete].map(z => z.tekst); })) : null;
-    ustaw(e, { ...opcje[e.slug], wspolneZdania: inne, krotkiMimoPowtorzenia: true });
+    wynik.set(e.slug, szablonyCwiczenia(d, ui, lang, e, { ...opcje[e.slug], wspolneZdania: inne, krotkiMimoPowtorzenia: true }));
   }
-  /* Eksperyment KO-179 (02.12.2026, docs/54): bliźniaki rozdzielone wyżej w zwykłej kolejności, więc opisy pozostałych ćwiczeń (w tym grupy KONTROLA) są takie jak bez
-     eksperymentu; dopiero teraz ćwiczenia grupy ZMIANA dostają przestawione zdania. Nowa kolejność liczona w rozdzielaniu przenosiła zmiany na bliźniaki
-     (np. dumbbell-lateral-raise, split-jerk, a w lt kontrolny barbell-curl). Powtórzenie opisu z innym ćwiczeniem pilnuje test unikalności (tests/szablony.test.mjs). */
+  /* Eksperyment KO-179 (02.12.2026, docs/54): po rozdzieleniu bliźniaków (w zwykłej kolejności — opisy pozostałych ćwiczeń, w tym grupy KONTROLA, jak bez eksperymentu;
+     kolejność eksperymentu liczona w rozdzielaniu przenosiła zmiany na bliźniaki, np. dumbbell-lateral-raise, split-jerk, w lt kontrolny barbell-curl) ćwiczenia grupy
+     ZMIANA dostają przestawione zdania. Unikalność opisów pilnuje tests/szablony.test.mjs. */
   if (!bezEksperymentu) for (const e of d.exercises) if (EKS_OPISY_ZMIANA.has(e.slug)) {
     /* KO-179 „bez nowego tekstu — tylko kolejność” (recenzja koordynatora 02.12.2026, W-1): te same zdania co bez eksperymentu, wskazówki (cues.*) przed mięśniami,
        sprzętem i resztą; zbiór zdań, długość i tytuł bez zmian (sort stabilny: wskazówki i reszta we własnej kolejności) */
     const w = wynik.get(e.slug), czesci = [...w.czesciOpisu].sort((x, y) => !x.zrodlo.startsWith('cues.') - !y.zrodlo.startsWith('cues.'));
     const opis = czesci.map(x => x.tekst).join(' ');
-    /* przestawienie potrafi zrównać opis z innym ćwiczeniem, od którego różniła go tylko kolejność tych samych zdań (id, nl: clean-and-jerk = split-jerk) — wtedy
-       wyjątek nazwany: opis liczony w kolejności eksperymentu ze zdaniami tamtych ćwiczeń na końcu kolejki (zbiór zdań inny niż bez eksperymentu); tamte bez zmian */
+    /* przestawienie potrafi zrównać opis z innym ćwiczeniem, od którego różniła go tylko kolejność tych samych zdań (clean-and-jerk = split-jerk: es, es-419, id, it, nl)
+       — decyzja właściciela 03.12.2026 (KO-180, wariant A): opis jak bez eksperymentu (jak na main), strona poza grupą pomiaru; pole `kolizjaEksperymentu` nazywa wyjątek */
     const bliz = idx.filter(x => x !== e && wynik.get(x.slug).opis === opis);
     if (wlasne(e) && bliz.length) {
-      const inne = new Set(bliz.flatMap(x => { const v = szablonyCwiczenia(d, ui, lang, x, { ...uzyte.get(x.slug), pelny: true }); return [...v.czesciOpisu, ...v.pominiete].map(z => z.tekst); }));
-      wynik.set(e.slug, { ...szablonyCwiczenia(d, ui, lang, e, { ...uzyte.get(e.slug), eksperyment: true, tytulStaly: w.tytul, pelny: true, wspolneZdania: inne }), kolizjaEksperymentu: bliz.map(x => x.slug) });
+      wynik.set(e.slug, { ...w, kolizjaEksperymentu: bliz.map(x => x.slug) });
     } else wynik.set(e.slug, { ...w, opis, czesciOpisu: czesci });
   }
   return wynik;

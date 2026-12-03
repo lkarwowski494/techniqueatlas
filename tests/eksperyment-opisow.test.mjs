@@ -43,12 +43,16 @@ for (const lang of JEZYKI) {
         /* tytuł i zbiór zdań jak na main @ 34b4944 — eksperyment zmienia tylko kolejność (KO-179, recenzja W-1, N-1) */
         assert.equal(s.tytul, z.tytul, `${gdzie}: tytuł inny niż na main`);
         if (s.kolizjaEksperymentu) {
-          /* wyjątek nazwany: przestawienie zdań z main zrównałoby opis z innym ćwiczeniem (id, nl: clean-and-jerk = split-jerk) — sprawdzamy, że kolizja jest prawdziwa */
+          /* wyjątek KO-180 (03.12.2026, wariant A): przestawienie zdań z main zrównałoby opis z innym ćwiczeniem — opis zostaje jak na main (zbiór i kolejność źródeł),
+             strona poza grupą pomiaru; sprawdzamy, że kolizja jest prawdziwa */
           const b = bez.get(slug).czesciOpisu, przest = [...b].sort((x, y) => !x.zrodlo.startsWith('cues.') - !y.zrodlo.startsWith('cues.')).map(x => x.tekst).join(' ');
           assert.ok(s.kolizjaEksperymentu.length && s.kolizjaEksperymentu.every(x => m.get(x).opis === przest), `${gdzie}: kolizja nieprawdziwa`);
-          assert.ok(s.kolizjaEksperymentu.every(x => m.get(x).opis !== s.opis), `${gdzie}: opis nadal powtórzony`);
+          assert.deepEqual(s.czesciOpisu.map(x => x.zrodlo), z.zrodla, `${gdzie}: opis kolizji inny niż na main`);
+          assert.equal(s.opis, bez.get(slug).opis, `${gdzie}: opis kolizji inny niż bez eksperymentu`);
           kolizje.push(`${lang}/${tryb} ${slug} ↔ ${s.kolizjaEksperymentu.join(', ')}`);
-        } else assert.deepEqual(s.czesciOpisu.map(x => x.zrodlo).sort(), [...z.zrodla].sort(), `${gdzie}: zbiór zdań inny niż na main`);
+          continue;
+        }
+        assert.deepEqual(s.czesciOpisu.map(x => x.zrodlo).sort(), [...z.zrodla].sort(), `${gdzie}: zbiór zdań inny niż na main`);
         if (s.czesciOpisu.some(x => x.zrodlo.startsWith('cues.'))) assert.match(s.czesciOpisu[0].zrodlo, /^cues\./, `${gdzie}: nie zaczyna się od wskazówki`);
         assert.ok(dl(s.opis) <= LIMITY.opis.max && szer(s.opis) >= LIMITY.opis.min, `${gdzie}: długość ${dl(s.opis)}`);
       }
