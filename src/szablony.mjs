@@ -22,6 +22,8 @@ export const WZORCE = [
 ];
 
 const teksty = Object.fromEntries(JEZYKI.map(l => [l, readJson(`src/szablony/${l}.json`)]));
+/** Eksperyment opisów (KO-179, 02.12.2026, docs/54): ćwiczenia grupy ZMIANA z src/eksperymenty.json mają opis od wskazówki (ruch, ustawienie, wskazówki), potem mięśnie i sprzęt. */
+const EKS_OPISY_ZMIANA = new Set(readJson('src/eksperymenty.json').opisy.zmiana);
 /** Słowa pomijane przy porównaniu tytułu z opisem (spójniki i przyimki ≥ 4 litery; krótsze pomija próg długości). */
 const POMIJANE = { pl: new Set(['albo', 'przez', 'oraz', 'przy', 'jako', 'żeby', 'który', 'która', 'które']), en: new Set(['with', 'from', 'your', 'into', 'over', 'then', 'that', 'this', 'keep', 'while', 'until']) };
 const dl = s => [...s].length;
@@ -128,8 +130,9 @@ export function szablonyCwiczenia(d, ui, lang, e, { nazwaLokalna, pelny = false,
   return { tytul, opis, pominOpis: opis === '', odpowiedz, pytania, czesciOpisu, czesciOdpowiedzi, pominiete, wyjatek };
 }
 
-/** Szablony wszystkich ćwiczeń języka (Map slug → wynik): opis, który powtarza się u innego ćwiczenia, dostaje kolejne zdania z danych do limitu (unikalność, Z-06 A10). */
-export function szablonyCwiczen(d, ui, lang, opcje = {}) {
+/** Szablony wszystkich ćwiczeń języka (Map slug → wynik): opis, który powtarza się u innego ćwiczenia, dostaje kolejne zdania z danych do limitu (unikalność, Z-06 A10).
+ *  `bezEksperymentu` — wynik jak przed eksperymentem KO-179 (porównanie w testach i w ocenie). */
+export function szablonyCwiczen(d, ui, lang, opcje = {}, { bezEksperymentu = false } = {}) {
   const wynik = new Map(d.exercises.map(e => [e.slug, szablonyCwiczenia(d, ui, lang, e, opcje[e.slug])]));
   /* Unikalność liczona wśród stron indeksowanych (własne wskazówki, P-1): strony noindex nie pokazują się w wynikach, więc nie dostają wyjątków od zakazu powtórzeń. */
   const idx = d.exercises.filter(wlasne), policz = () => { const m = new Map(); for (const e of idx) { const o = wynik.get(e.slug).opis; m.set(o, (m.get(o) ?? 0) + 1); } return m; };
@@ -165,6 +168,21 @@ export function szablonyCwiczen(d, ui, lang, opcje = {}) {
     const bliz = idx.filter(x => x !== e && wynik.get(x.slug).opis === wynik.get(e.slug).opis);
     const inne = bliz.length ? new Set(bliz.flatMap(x => { const w = szablonyCwiczenia(d, ui, lang, x, { ...opcje[x.slug], pelny: true }); return [...w.czesciOpisu, ...w.pominiete].map(z => z.tekst); })) : null;
     wynik.set(e.slug, szablonyCwiczenia(d, ui, lang, e, { ...opcje[e.slug], wspolneZdania: inne, krotkiMimoPowtorzenia: true }));
+  }
+  /* Eksperyment KO-179 (02.12.2026, docs/54): po rozdzieleniu bliźniaków (w zwykłej kolejności — opisy pozostałych ćwiczeń, w tym grupy KONTROLA, jak bez eksperymentu;
+     kolejność eksperymentu liczona w rozdzielaniu przenosiła zmiany na bliźniaki, np. dumbbell-lateral-raise, split-jerk, w lt kontrolny barbell-curl) ćwiczenia grupy
+     ZMIANA dostają przestawione zdania. Unikalność opisów pilnuje tests/szablony.test.mjs. */
+  if (!bezEksperymentu) for (const e of d.exercises) if (EKS_OPISY_ZMIANA.has(e.slug)) {
+    /* KO-179 „bez nowego tekstu — tylko kolejność” (recenzja koordynatora 02.12.2026, W-1): te same zdania co bez eksperymentu, wskazówki (cues.*) przed mięśniami,
+       sprzętem i resztą; zbiór zdań, długość i tytuł bez zmian (sort stabilny: wskazówki i reszta we własnej kolejności) */
+    const w = wynik.get(e.slug), czesci = [...w.czesciOpisu].sort((x, y) => !x.zrodlo.startsWith('cues.') - !y.zrodlo.startsWith('cues.'));
+    const opis = czesci.map(x => x.tekst).join(' ');
+    /* przestawienie potrafi zrównać opis z innym ćwiczeniem, od którego różniła go tylko kolejność tych samych zdań (clean-and-jerk = split-jerk: es, es-419, id, it, nl)
+       — decyzja właściciela 03.12.2026 (KO-180, wariant A): opis jak bez eksperymentu (jak na main), strona poza grupą pomiaru; pole `kolizjaEksperymentu` nazywa wyjątek */
+    const bliz = idx.filter(x => x !== e && wynik.get(x.slug).opis === opis);
+    if (wlasne(e) && bliz.length) {
+      wynik.set(e.slug, { ...w, kolizjaEksperymentu: bliz.map(x => x.slug) });
+    } else wynik.set(e.slug, { ...w, opis, czesciOpisu: czesci });
   }
   return wynik;
 }
