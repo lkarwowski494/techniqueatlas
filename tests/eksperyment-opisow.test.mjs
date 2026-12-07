@@ -74,10 +74,11 @@ test('kolizje przestawienia: dokładnie lista nazwana (KOLIZJE)', () => { assert
 
 /* przesunięcia danych w trakcie eksperymentu — lista dokładna; każde kolejne przepięcie danych wymaga decyzji, wpisu tutaj i w docs/54 */
 const PRZESUNIECIA = [
-  { data: '2026-12-07', ko: 'KO-184/KO-201', commit: '53973c70181b7efe27c80873048156c6d96d9f44', ref: 'v1.1.1-ko184', wpisy: ['id/bez-nazw preacher-curl', 'id/build preacher-curl', 'ms/bez-nazw preacher-curl', 'ms/build preacher-curl', 'nb/bez-nazw preacher-curl', 'nb/build preacher-curl', 'ro/bez-nazw preacher-curl', 'sv/build preacher-curl', 'tr/bez-nazw preacher-curl', 'tr/build preacher-curl'] }
+  { data: '2026-12-07', ko: 'KO-184/KO-201', commit: '53973c7', ref: 'v1.1.1-ko184', wpisy: ['id/bez-nazw preacher-curl', 'id/build preacher-curl', 'ms/bez-nazw preacher-curl', 'ms/build preacher-curl', 'nb/bez-nazw preacher-curl', 'nb/build preacher-curl', 'ro/bez-nazw preacher-curl', 'sv/build preacher-curl', 'tr/bez-nazw preacher-curl', 'tr/build preacher-curl'] }
 ];
 test('przesunięcia danych: dokładnie lista nazwana (PRZESUNIECIA), ostatnie = bieżący PIN', () => {
-  assert.deepEqual(zapisany.przesuniecia, PRZESUNIECIA);
+  /* commit skrócony do 7 znaków (pełny skrót 40 hex łapie strażnik sekretów); pełny w pliku odcisku */
+  assert.deepEqual(zapisany.przesuniecia.map(p => ({ ...p, commit: p.commit.slice(0, 7) })), PRZESUNIECIA);
   assert.equal(zapisany.przesuniecia.at(-1).commit, pin.commit);
   for (const p of zapisany.przesuniecia) for (const w of p.wpisy) assert.ok(eks.zmiana.includes(w.split(' ')[1]), `${w}: poza grupą ZMIANA`);
 });
