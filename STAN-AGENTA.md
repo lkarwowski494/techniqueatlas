@@ -1,12 +1,16 @@
-# Stan agenta — RL: przepięcie danych na v1.1.1-ko184 (KO-184, KO-200) — STOP
+# Stan agenta — RL: przepięcie danych na v1.1.1-ko184 (KO-184, KO-200, KO-201)
 
 Aktualizacja: 2026-12-07 · gałąź `strona/pin-ko184` (od main @ 2e4246d) · polecenie: docs/koordynacja/polecenia/RL.md (repo trening, gałąź koordynacja)
 
 - Krok 1–2 zrobione: przed = d9382db, po = 53973c7 (`v1.1.1-ko184`); commit roboczy zawiera tylko PIN.json.
 - **Krok 3 = STOP (warunek KO-184 niespełniony):** tytuły/opisy stron ćwiczeń różnią się — odcisk `wyniki()`: build 77 stron (46 slugów, 0 tytułów), bez-nazw 79 stron (50 slugów, 2 tytuły: bg kettlebell-clean, vi plate-pinch); en i pl bez zmian na stronach ćwiczeń. ZMIANA: preacher-curl w id, ja, ms, nb, sv, tr (oba tryby) + ro (bez-nazw) = 13; KONTROLA: 0. Przyczyna: dane `cues.*` (setup/move/tips/mistakes, przegląd wskazówek i tłumaczenia) + rozdzielanie opisów-bliźniaków (double-kettlebell-clean w et/lt/lv bez zmian własnych danych). Poza ćwiczeniami: strona główna 35 języków + `/` oraz movements/shrug w 29 językach — licznik „technique cues 567 → 566” (calf-raise-machine-shrug: `cues` → scope none, `pelna` true → false; strona była i jest noindex).
 - Krok 5 (raport): ćwiczenia 708 → 708, z figurą 528 → 528, indeksowane 374/język → 374, slugi bez zmian (nic nie zniknęło), rodziny figur bez zmian, figury zmienione 126 (RD1–RD7), labels.phases zmienione w cs, fr, nb.
-- Odcisk NIE odświeżony, docs/54 bez zmian, PR nie otwarty. Test `eksperyment-opisow` na tej gałęzi będzie czerwony (oczekiwane do decyzji).
-- Zostało: decyzja koordynatora/właściciela (odświeżyć odcisk z przesunięciem w ocenie albo wstrzymać), potem kroki 4, 6–8.
+- Po STOP: decyzja właściciela 07.12.2026 (KO-201) „Przepiąć i zapisać”; ro preacher-curl zostaje w ocenie (opublikowana strona bez zmian) — przyjęte przez koordynatora.
+- Krok 4 zrobiony: `tests/odcisk-opisow.mjs --zapisz` zachowuje teraz `zmianaMain` (kod bez eksperymentu na bieżących danych; na starych danych 410/420 wpisów identycznych z zapisanymi, różne tylko 10 preacher-curl) i wymaga `--przesuniecie <data> <KO>` przy zmianie wzorca ZMIANA; odcisk zapisany z `--przesuniecie 2026-12-07 KO-184/KO-201` (10 wpisów: id, ms, nb, tr × 2 tryby, ro i sv po jednym). Test: `PRZESUNIECIA` (lista dokładna, commit 7 znaków — strażnik sekretów). docs/54: punkt „Przesunięcie danych 07.12.2026”.
+- Podglądy: `ATLAS_CHROME=/opt/pw-browsers/chromium node scripts/podglad.mjs` — 95 PNG w assets/podglad + src/podglad-skroty.json (zmienione rysunki).
+- Testy lokalnie: pełny `npm test` 889 ok / 4 fail → poprawione 2 (sekrety, podglądy; 83/83), build.test i jezyki-podglad zabite SIGKILL (limit pamięci) — osobno z `--test-concurrency=1`: 22/22 i 5/5. `npm run build`: 27057 stron, 592,4 MB.
+- Tag `v1.1.1-ko184` w repo aplikacji jeszcze nie istnieje (jest tylko v1.1.1-b1042); dane pobierane po commicie, S4 sprawdza tylko wzorzec ref — zakłada właściciel.
+- PR #14 otworzył koordynator; nie scalać.
 
 # Stan agenta — BV: drobiazgi przed publikacją ukrytą (08-programista, build)
 
