@@ -1,6 +1,8 @@
 // Eksperyment opisów (KO-179, decyzja właściciela 02.12.2026: „1 i 2 zgodnie z rekomendacja”; docs/54 „Eksperyment opisów (02.12.2026, KO-179)”).
 // Grupa ZMIANA (src/eksperymenty.json): opis meta zaczyna się od wskazówki (ruch, ustawienie, wskazówki) zamiast od listy mięśni — bez nowego tekstu, tylko kolejność.
 // Niezmiennik: tytuły i opisy wszystkich pozostałych ćwiczeń (w tym grupy KONTROLA) we wszystkich językach identyczne jak na main @ 34b4944 (tests/dane/odcisk-opisow-main.json).
+// 07.12.2026 (KO-184/KO-201): dane przepięte na v1.1.1-ko184 @ 53973c7 decyzją właściciela („Przepiąć i zapisać”) — odcisk i wzorzec ZMIANA (kod main na nowych danych) odświeżone;
+// wpisy ZMIANA zmienione przez dane są nazwane dokładnie w PRZESUNIECIA (wyjątek z datą i powodem: przegląd wskazówek i tłumaczeń, nie eksperyment) i wypadają z oceny od 07.12.2026 (docs/54).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { requireData } from './pomoc.mjs';
@@ -69,3 +71,13 @@ for (const lang of JEZYKI) {
 }
 
 test('kolizje przestawienia: dokładnie lista nazwana (KOLIZJE)', () => { assert.deepEqual(kolizje.sort(), KOLIZJE); });
+
+/* przesunięcia danych w trakcie eksperymentu — lista dokładna; każde kolejne przepięcie danych wymaga decyzji, wpisu tutaj i w docs/54 */
+const PRZESUNIECIA = [
+  { data: '2026-12-07', ko: 'KO-184/KO-201', commit: '53973c70181b7efe27c80873048156c6d96d9f44', ref: 'v1.1.1-ko184', wpisy: ['id/bez-nazw preacher-curl', 'id/build preacher-curl', 'ms/bez-nazw preacher-curl', 'ms/build preacher-curl', 'nb/bez-nazw preacher-curl', 'nb/build preacher-curl', 'ro/bez-nazw preacher-curl', 'sv/build preacher-curl', 'tr/bez-nazw preacher-curl', 'tr/build preacher-curl'] }
+];
+test('przesunięcia danych: dokładnie lista nazwana (PRZESUNIECIA), ostatnie = bieżący PIN', () => {
+  assert.deepEqual(zapisany.przesuniecia, PRZESUNIECIA);
+  assert.equal(zapisany.przesuniecia.at(-1).commit, pin.commit);
+  for (const p of zapisany.przesuniecia) for (const w of p.wpisy) assert.ok(eks.zmiana.includes(w.split(' ')[1]), `${w}: poza grupą ZMIANA`);
+});
