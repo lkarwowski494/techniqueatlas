@@ -1,3 +1,13 @@
+# Stan agenta — RL: przepięcie danych na v1.1.1-ko184 (KO-184, KO-200) — STOP
+
+Aktualizacja: 2026-12-07 · gałąź `strona/pin-ko184` (od main @ 2e4246d) · polecenie: docs/koordynacja/polecenia/RL.md (repo trening, gałąź koordynacja)
+
+- Krok 1–2 zrobione: przed = d9382db, po = 53973c7 (`v1.1.1-ko184`); commit roboczy zawiera tylko PIN.json.
+- **Krok 3 = STOP (warunek KO-184 niespełniony):** tytuły/opisy stron ćwiczeń różnią się — odcisk `wyniki()`: build 77 stron (46 slugów, 0 tytułów), bez-nazw 79 stron (50 slugów, 2 tytuły: bg kettlebell-clean, vi plate-pinch); en i pl bez zmian na stronach ćwiczeń. ZMIANA: preacher-curl w id, ja, ms, nb, sv, tr (oba tryby) + ro (bez-nazw) = 13; KONTROLA: 0. Przyczyna: dane `cues.*` (setup/move/tips/mistakes, przegląd wskazówek i tłumaczenia) + rozdzielanie opisów-bliźniaków (double-kettlebell-clean w et/lt/lv bez zmian własnych danych). Poza ćwiczeniami: strona główna 35 języków + `/` oraz movements/shrug w 29 językach — licznik „technique cues 567 → 566” (calf-raise-machine-shrug: `cues` → scope none, `pelna` true → false; strona była i jest noindex).
+- Krok 5 (raport): ćwiczenia 708 → 708, z figurą 528 → 528, indeksowane 374/język → 374, slugi bez zmian (nic nie zniknęło), rodziny figur bez zmian, figury zmienione 126 (RD1–RD7), labels.phases zmienione w cs, fr, nb.
+- Odcisk NIE odświeżony, docs/54 bez zmian, PR nie otwarty. Test `eksperyment-opisow` na tej gałęzi będzie czerwony (oczekiwane do decyzji).
+- Zostało: decyzja koordynatora/właściciela (odświeżyć odcisk z przesunięciem w ocenie albo wstrzymać), potem kroki 4, 6–8.
+
 # Stan agenta — BV: drobiazgi przed publikacją ukrytą (08-programista, build)
 
 Aktualizacja: 2026-11-28 · gałąź `strona/przed-publikacja` (start 3787b15 = strona/integracja-start) · polecenie: docs/koordynacja/polecenia/BV.md (repo trening, gałąź koordynacja)
