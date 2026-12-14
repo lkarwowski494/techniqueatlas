@@ -166,6 +166,15 @@ test('Z-34 (Z-22) strona główna języka, lista A–Z i strony filtrów: tytuł
   assert.equal(zle.length, 0, `${zle.length}, np. ${zle.slice(0, 3)}`);
 });
 
+test('KO-202 (14.12.2026): strony rodzin — <title> „Jak robić” z szablonów, h1 bez zmian („Ćwiczenia: …” / „Exercises: …”)', () => {
+  const zle = [];
+  for (const l of JEZ) for (const s of szablonyKategorii(ctx.data[l], ctx.ui[l], l).filter(x => x.rodzaj === 'family')) {
+    const f = `${l}/movements/${familyId(s.wartosc)}/index.html`, h = czytaj(out, f), h1 = tekst(element(h, 'h1')?.wnetrze ?? '');
+    if (h1 !== ctx.ui[l].exercisesIn.replace('{nazwa}', s.label) || h1 === tytul(h)) zle.push(`${f}: h1 „${h1}”, title „${tytul(h)}”`);
+  }
+  assert.deepEqual(zle, []);
+});
+
 test('Z-34 (A10) strona / ma opis witryny: <meta name="description"> 50–160 znaków', () => {
   const o = meta(czytaj(out, 'index.html'), 'description'); assert.ok(o, 'brak opisu'); assert.ok([...o].length >= 50 && [...o].length <= 160, o);
 });

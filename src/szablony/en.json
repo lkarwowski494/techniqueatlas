@@ -19,10 +19,41 @@
     "zamienniki": "What can you do instead?"
   },
   "opisGlownej": "{n} {opisow}: movement drawing for {f}, technique cues for {c}, substitutes for {z}.",
-  "opisow": { "one": "entry", "other": "entries" },
+  "opisow": {
+    "one": "entry",
+    "other": "entries"
+  },
   "opisListy": "{n} {pozycji} from A to Z, filterable by muscle group, equipment and movement type.",
-  "pozycji": { "one": "entry", "other": "entries" },
+  "pozycji": {
+    "one": "entry",
+    "other": "entries"
+  },
   "opisKategorii": "{n} {pozycji}, including {lista}.",
   "opisKategoriiJedna": "One entry: {lista}.",
-  "opisKategoriiBezPrzykladow": "{n} {pozycji}; movement drawing for {f}, technique cues for {c}."
+  "opisKategoriiBezPrzykladow": "{n} {pozycji}; movement drawing for {f}, technique cues for {c}.",
+  "tytulRodziny": "How to do {RodzinaWTytule}: {n} {odmian}",
+  "tytulRodzinyKrotki": "How to do {RodzinaWTytule}",
+  "odmian": {
+    "one": "variation",
+    "other": "variations"
+  },
+  "opisRodziny": "{Rodzina} technique: setup, movement and common mistakes for {c} of {n} variations{rysunek}.",
+  "opisRodzinyWszystkie": "{Rodzina} technique: setup, movement and common mistakes for {n} {odmian}{rysunek}.",
+  "opisRodzinyBezWskazowek": "{Rodzina}: {n} {odmian}{rysunek}.",
+  "rysunekRodziny": ", {f} with a movement drawing",
+  "zacznijOd": " Start with: {lista}.",
+  "rodzinaWTytule": {
+    "neck": "Neck exercises",
+    "rotator_cuff": "Rotator cuff exercises",
+    "core_floor": "Floor core exercises",
+    "core_hang": "Hanging core exercises",
+    "forearm": "Forearm and grip exercises",
+    "strongman": "Strongman events",
+    "glute_floor": "Floor glute exercises",
+    "leg_machine": "Leg machine exercises",
+    "chest_press_machine": "Machine chest and shoulder presses",
+    "mobility_floor": "Floor mobility exercises",
+    "mobility_stand": "Standing mobility exercises",
+    "sled_throw": "Sled drags, pushes and throws"
+  }
 }

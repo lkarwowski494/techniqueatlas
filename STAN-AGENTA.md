@@ -1,3 +1,13 @@
+# Stan agenta — RM: strony rodzin „Jak robić” (KO-202, programista)
+
+Aktualizacja: 2026-12-14 · gałąź `strona/rodziny-jak-robic` (baza main @ 2e4246d) · zlecenie od koordynatora (sesja koordynatora)
+
+- Kod: `src/szablony.mjs` — `szablonRodziny` (tytuł/opis stron rodzin, liczby n/c/f z danych, `maTechnike`), wywołane w `szablonyKategorii` tylko dla `family`, tylko gdy język ma komplet nowych kluczy (en, pl); reszta języków bez zmian do przekładu.
+- Teksty: `src/szablony/{en,pl}.json` — nowe klucze `tytulRodziny`, `tytulRodzinyKrotki`, `odmian`, `opisRodziny`, `opisRodzinyWszystkie`, `opisRodzinyBezWskazowek`, `rysunekRodziny`, `zacznijOd`, `rodzinaWTytule` (stare klucze nietknięte).
+- Testy: nowe `tests/rodziny-jak-robic.test.mjs` + odcisk `tests/dane/odcisk-kategorii-main.json` (zapisany z main @ 2e4246d przed zmianą); `tests/szablony.test.mjs` — reguła „bez powtórzeń” pomija strony rodzin (komentarz KO-202); `tests/z34-zasieg.test.mjs` — h1 rodzin bez zmian.
+- Tabela przed/po: `docs/teksty/ko-202-rodziny-przed-po.md`. docs/54 — dopisek KO-202 w sekcji eksperymentu.
+- Dalej: push, PR, CI, PRZEKAZANIE do koordynatora.
+
 # Stan agenta — BV: drobiazgi przed publikacją ukrytą (08-programista, build)
 
 Aktualizacja: 2026-11-28 · gałąź `strona/przed-publikacja` (start 3787b15 = strona/integracja-start) · polecenie: docs/koordynacja/polecenia/BV.md (repo trening, gałąź koordynacja)

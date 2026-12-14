@@ -19,10 +19,48 @@
     "zamienniki": "Czym można je zastąpić?"
   },
   "opisGlownej": "{n} {opisow}: rysunek ruchu przy {f}, wskazówki techniki przy {c}, zamienniki przy {z}.",
-  "opisow": { "one": "opis", "few": "opisy", "many": "opisów", "other": "opisu" },
+  "opisow": {
+    "one": "opis",
+    "few": "opisy",
+    "many": "opisów",
+    "other": "opisu"
+  },
   "opisListy": "{n} {pozycji} od A do Z z filtrem partii mięśniowej, sprzętu i rodzaju ruchu.",
-  "pozycji": { "one": "pozycja", "few": "pozycje", "many": "pozycji", "other": "pozycji" },
+  "pozycji": {
+    "one": "pozycja",
+    "few": "pozycje",
+    "many": "pozycji",
+    "other": "pozycji"
+  },
   "opisKategorii": "{n} {pozycji}, w tym {lista}.",
   "opisKategoriiJedna": "Jedna pozycja: {lista}.",
-  "opisKategoriiBezPrzykladow": "{n} {pozycji} z rysunkiem ruchu przy {f} i wskazówkami techniki przy {c}."
+  "opisKategoriiBezPrzykladow": "{n} {pozycji} z rysunkiem ruchu przy {f} i wskazówkami techniki przy {c}.",
+  "tytulRodziny": "Jak robić {rodzina}: {n} {odmian}",
+  "tytulRodzinyKrotki": "Jak robić {rodzina}",
+  "odmian": {
+    "one": "odmiana",
+    "few": "odmiany",
+    "many": "odmian",
+    "other": "odmiany"
+  },
+  "opisRodziny": "{Rodzina} — technika: ustawienie, ruch i częste błędy w {c} z {n} odmian{rysunek}.",
+  "opisRodzinyWszystkie": "{Rodzina} — technika: ustawienie, ruch i częste błędy we wszystkich {n} odmianach{rysunek}.",
+  "opisRodzinyBezWskazowek": "{Rodzina}: {n} {odmian}{rysunek}.",
+  "rysunekRodziny": ", rysunek ruchu przy {f}",
+  "zacznijOd": " Zacznij od: {lista}.",
+  "rodzinaWTytule": {
+    "neck": "ćwiczenia na szyję",
+    "rotator_cuff": "ćwiczenia na rotatory barku",
+    "core_floor": "ćwiczenia na brzuch na podłodze",
+    "core_hang": "ćwiczenia na brzuch w zwisie",
+    "core_standing": "ćwiczenia core stojąc i rotacje",
+    "forearm": "ćwiczenia na przedramiona i chwyt",
+    "strongman": "konkurencje strongman",
+    "glute_floor": "ćwiczenia na pośladki na podłodze",
+    "leg_machine": "ćwiczenia na maszynach na nogi",
+    "chest_press_machine": "wyciskanie na maszynach",
+    "mobility_floor": "ćwiczenia mobilności na podłodze",
+    "mobility_stand": "ćwiczenia mobilności stojąc",
+    "sled_throw": "pchanie i ciągnięcie sań oraz rzuty"
+  }
 }

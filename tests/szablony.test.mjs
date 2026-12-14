@@ -114,7 +114,9 @@ for (const lang of JEZYKI) {
     for (const s of strony) {
       assert.ok(dl(s.tytul) <= LIMITY.tytul.max && dl(s.opis) <= LIMITY.opis.max, `${s.tytul} | ${s.opis}`);
       if (szer(s.opis) < LIMITY.opis.min) krotkie.push(s.tytul);
-      for (const w of wspolne(lang, s.tytul, s.opis)) powt[w] = [...(powt[w] ?? []), s.tytul];
+      /* KO-202 (14.12.2026): strony rodzin w brzmieniu „Jak robić” celowo mają nazwę rodziny w tytule i w opisie — reguła „bez powtórzeń” tylko dla pozostałych stron;
+         rodziny sprawdza tests/rodziny-jak-robic.test.mjs (wzór, liczby z danych, limity, unikalność) */
+      if (!s.rodzinaJakRobic) for (const w of wspolne(lang, s.tytul, s.opis)) powt[w] = [...(powt[w] ?? []), s.tytul];
     }
     assert.deepEqual(Object.keys(powt).sort(), POWTORZENIA_STRON[lang] ?? [], `powtórzenia słów tytułu w opisie: ${JSON.stringify(powt)}`);
     const stale = Object.values(SZ[lang]).filter(v => typeof v === 'string').join(' ');

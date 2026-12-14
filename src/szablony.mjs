@@ -201,6 +201,37 @@ export function szablonyListy(d, ui, lang) {
   const t = teksty[lang], n = d.exercises.length;
   return { tytul: ui.allExercises, opis: fill(t.opisListy, { n, pozycji: rzeczownik(lang, t, ui.allExercises, n) }) };
 }
+/** Teksty stałe KO-202 (strony rodzin „Jak robić”); język bez kompletu (przekład API jeszcze nie przyszedł) zostaje na starym brzmieniu („Ćwiczenia: …”, przykłady). */
+const KLUCZE_RODZINY = ['tytulRodziny', 'tytulRodzinyKrotki', 'odmian', 'opisRodziny', 'opisRodzinyWszystkie', 'opisRodzinyBezWskazowek', 'rysunekRodziny', 'zacznijOd'];
+/** Ćwiczenie ma na stronie sekcje „ustawienie”, „ruch” i „częste błędy” (jak nagłówki-pytania w szablonyCwiczenia: setup i move tylko przy własnych wskazówkach). */
+export const maTechnike = e => wlasne(e) && !!e.cues.setup?.length && !!e.cues.move?.length && !!e.cues.mistakes?.length;
+/** {rodzina} w środku zdania: pierwsza litera mała, chyba że druga jest wielka (skrót, np. „TRX”); {Rodzina} — etykieta bez zmian (początek zdania, języki z wielkimi rzeczownikami);
+ *  {RodzinaWTytule} — fraza z rodzinaWTytule albo etykieta bez zmian (en: „How to do Olympic lifts” — mała litera psuje nazwy własne). */
+const malaPierwsza = (lang, s) => { const z = [...s]; return z.length > 1 && z[1] === z[1].toLocaleUpperCase(lang) && z[1] !== z[1].toLocaleLowerCase(lang) ? s : z[0].toLocaleLowerCase(lang) + z.slice(1).join(''); };
+/**
+ * KO-202 (decyzja właściciela 14.12.2026): tytuł i opis strony rodziny ruchu w brzmieniu „Jak robić”. Liczby z danych: n — ćwiczenia rodziny, c — z sekcjami ustawienie, ruch
+ * i częste błędy (maTechnike), f — z rysunkiem ruchu. Obietnica „ustawienie, ruch i częste błędy” tylko dla c ćwiczeń (c = n: wszystkie; 0 < c < n: „c z n”; c = 0: opis bez obietnicy).
+ * „Zacznij od”: najpierw ćwiczenia indeksowane (własne wskazówki, S6), potem reszta, każda grupa A–Z (nazwa jak w h1). Za długi opis: odpadają przykłady (2 → 1 → 0), potem fraza
+ * o rysunku; za długi tytuł — wariant bez liczby. Zwraca null, gdy język nie ma kompletu tekstów (stare brzmienie).
+ */
+function szablonRodziny(lang, t, col, label, ex) {
+  if (!KLUCZE_RODZINY.every(k => t[k])) return null;
+  const nz = e => e.nazwaLokalna ?? e.name, n = ex.length, c = ex.filter(maTechnike).length, f = ex.filter(e => e.figure).length;
+  /* rodzinaWTytule (opcjonalna mapa rodzina → fraza): etykieta, która nie jest czynnością („Szyja”, „Rotator cuff”), w tytule dostaje frazę z dopełnieniem („ćwiczenia na szyję”) */
+  const wTytule = t.rodzinaWTytule?.[ex[0].family];
+  const zm = { rodzina: wTytule ?? malaPierwsza(lang, label), Rodzina: label, RodzinaWTytule: wTytule ?? label, n, c, f, odmian: plural(lang, t.odmian, n) };
+  let tytul = fill(t.tytulRodziny, zm);
+  if (!wTytule && label.includes(':')) tytul = tytul.replace(`${zm.rodzina}: `, `${zm.rodzina} — `); /* etykieta z dwukropkiem (pl „Kettlebell: swingi i rwania”) — drugi dwukropek zastępuje myślnik */
+  const krotki = dl(tytul) > LIMITY.tytul.max;
+  if (krotki) tytul = fill(t.tytulRodzinyKrotki, zm);
+  const ab = (a, b) => col.compare(nz(a), nz(b)), kolej = [...ex.filter(wlasne).sort(ab), ...ex.filter(e => !wlasne(e)).sort(ab)].map(nz);
+  const glowny = c === n ? t.opisRodzinyWszystkie : c > 0 ? t.opisRodziny : t.opisRodzinyBezWskazowek;
+  const zloz = (ile, rysunek) => fill(glowny, { ...zm, rysunek: rysunek && f > 0 ? fill(t.rysunekRodziny, zm) : '' }) + (ile ? fill(t.zacznijOd, { lista: kolej.slice(0, ile).join(', ') }) : '');
+  const proby = [[2, true], [1, true], [0, true], [0, false]].filter(([ile]) => ile <= kolej.length);
+  let [ile, rysunek] = proby.find(([i, r]) => dl(zloz(i, r)) <= LIMITY.opis.max) ?? proby.at(-1);
+  while (szer(zloz(ile, rysunek)) < LIMITY.opis.min && ile < kolej.length && dl(zloz(ile + 1, rysunek)) <= LIMITY.opis.max) ile++; /* krótki opis: kolejny przykład do minimum */
+  return { tytul, opis: zloz(ile, rysunek), dane: { n, c, f, przyklady: ile, rysunek: rysunek && f > 0, tytulKrotki: krotki } };
+}
 /** Strony jednego filtra (partia, sprzęt, rodzaj ruchu): przykłady = pierwsze 3 nazwy A–Z (lokalne, gdy ćwiczenie ma pole `nazwaLokalna`) bez słów tytułu. */
 export function szablonyKategorii(d, ui, lang) {
   const t = teksty[lang], col = new Intl.Collator(lang), out = [];
@@ -218,12 +249,15 @@ export function szablonyKategorii(d, ui, lang) {
     const bez = fill(t.opisKategoriiBezPrzykladow, { n, pozycji, f: ex.filter(e => e.figure).length, c: ex.filter(e => e.cues.scope !== 'none').length });
     const zPrzykladami = n === 1 && przyklady.length ? fill(t.opisKategoriiJedna, { lista: przyklady[0] }) : przyklady.length ? zKategorii(przyklady) : '';
     /* przykłady nazw, a gdy za mało nazw bez słów tytułu — liczby z danych (rysunek, wskazówki) */
-    out.push({ rodzaj: klucz, wartosc, label, tytul, zPrzykladami, bez });
+    const rodz = klucz === 'family' ? szablonRodziny(lang, t, col, label, ex) : null;
+    out.push({ rodzaj: klucz, wartosc, label, tytul, zPrzykladami, bez, ...(rodz && { rodz }) });
   }
   /* Ta sama etykieta w dwóch rodzajach (np. „inne” jako partia i jako sprzęt): tytuł z nazwą filtra zamiast „Ćwiczenia: …”, żeby tytuły były unikalne. */
   const filtr = { group: ui.filterMuscle, equipment: ui.filterEquipment, family: ui.filterMovement };
   const powt = new Set(out.map(x => x.tytul).filter((x, i, a) => a.indexOf(x) !== i));
   for (const s of out) if (powt.has(s.tytul)) s.tytul = `${filtr[s.rodzaj]}: ${s.label}`;
+  /* KO-202 (14.12.2026): strony rodzin w języku z tekstami „Jak robić” — tytuł i opis z szablonRodziny (bez reguły „bez powtórzeń z tytułem”: nazwa rodziny jest celowo w obu) */
+  for (const s of out) if (s.rodz) Object.assign(s, { tytul: s.rodz.tytul, zPrzykladami: s.rodz.opis, bez: s.rodz.opis, rodzinaJakRobic: s.rodz.dane });
   /* Opis wybierany po ustaleniu tytułu: przykłady nazw, gdy w limicie i bez słowa tytułu; inaczej zdanie z liczbami, gdy ono jest bez powtórzenia (docs/56 krok 1:
      tekst stały przekładu potrafi powtórzyć etykietę, np. da „blandt andet” przy „andet”); gdy oba powtarzają — dotychczasowa reguła (przykłady, jeśli w limicie). */
   const wLimicie = o => o && szer(o) >= LIMITY.opis.min && dl(o) <= LIMITY.opis.max, bezPowt = (s, o) => !wspolne(lang, s.tytul, o).length;
@@ -231,7 +265,7 @@ export function szablonyKategorii(d, ui, lang) {
   /* dwa filtry z tymi samymi liczbami mają to samo zdanie z liczbami (vi: „Duỗi lưng” i „Bụng khi treo xà”) — wtedy przykłady nazw, nawet krótsze niż minimum (unikalność opisu ważniejsza) */
   const ile = new Map(); for (const s of wynik) ile.set(s.opis, (ile.get(s.opis) ?? 0) + 1);
   for (const s of wynik) if (ile.get(s.opis) > 1 && s.zPrzykladami && dl(s.zPrzykladami) <= LIMITY.opis.max && bezPowt(s, s.zPrzykladami)) s.opis = s.zPrzykladami;
-  return wynik.map(({ zPrzykladami, ...s }) => s);
+  return wynik.map(({ zPrzykladami, rodz, ...s }) => s);
 }
 
 const kom = s => String(s).replace(/\|/g, '\\|');
