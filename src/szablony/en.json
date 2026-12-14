@@ -31,33 +31,37 @@
   "opisKategorii": "{n} {pozycji}, including {lista}.",
   "opisKategoriiJedna": "One entry: {lista}.",
   "opisKategoriiBezPrzykladow": "{n} {pozycji}; movement drawing for {f}, technique cues for {c}.",
-  "tytulRodziny": "How to do {RodzinaWTytule}: {n} {odmian}",
-  "tytulRodzinyKrotki": "How to do {RodzinaWTytule}",
+  "tytulRodziny": "How to do {rodzina}: {n} {odmian}",
+  "tytulRodzinyKrotki": "How to do {rodzina}",
   "odmian": {
     "one": "variation",
     "other": "variations"
   },
-  "opisRodziny": "{Rodzina} technique: setup, movement and common mistakes for {c} of {n} {odmianDop}{rysunek}.",
-  "opisRodzinyWszystkie": "{Rodzina} technique: setup, movement and common mistakes for {n} {odmian}{rysunek}.",
+  "opisRodziny": "Technique for {rodzina}: setup, movement and common mistakes for {c} of {n} {odmianDop}{rysunek}.",
+  "opisRodzinyWszystkie": "Technique for {rodzina}: setup, movement and common mistakes for {n} {odmian}{rysunek}.",
   "opisRodzinyBezWskazowek": "{Rodzina}: {n} {odmian}{rysunek}.",
   "rysunekRodziny": ", {f} with a movement drawing",
   "zacznijOd": " Start with: {lista}.",
   "rodzinaWTytule": {
-    "neck": "Neck exercises",
-    "rotator_cuff": "Rotator cuff exercises",
-    "core_floor": "Floor core exercises",
-    "core_hang": "Hanging core exercises",
-    "forearm": "Forearm and grip exercises",
-    "strongman": "Strongman events",
-    "glute_floor": "Floor glute exercises",
-    "leg_machine": "Leg machine exercises",
-    "chest_press_machine": "Machine chest and shoulder presses",
-    "mobility_floor": "Floor mobility exercises",
-    "mobility_stand": "Standing mobility exercises",
-    "sled_throw": "Sled drags, pushes and throws"
+    "neck": "neck exercises",
+    "rotator_cuff": "rotator cuff exercises",
+    "core_floor": "floor core exercises",
+    "core_hang": "hanging core exercises",
+    "forearm": "forearm and grip exercises",
+    "strongman": "strongman events",
+    "glute_floor": "floor glute exercises",
+    "leg_machine": "leg machine exercises",
+    "chest_press_machine": "machine chest and shoulder presses",
+    "mobility_floor": "floor mobility exercises",
+    "mobility_stand": "standing mobility exercises",
+    "sled_throw": "sled drags, pushes and throws",
+    "olympic": "Olympic lifts",
+    "cardio": "cardio exercises",
+    "kneeling_hinge": "kneeling and seated hinges"
   },
   "odmianDop": {
     "one": "variation",
     "other": "variations"
-  }
+  },
+  "opisRodzinyLista": " List with muscle group and equipment for each."
 }

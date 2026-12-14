@@ -61,7 +61,8 @@
     "chest_press_machine": "wyciskanie na maszynach",
     "mobility_floor": "ćwiczenia mobilności na podłodze",
     "mobility_stand": "ćwiczenia mobilności stojąc",
-    "sled_throw": "pchanie i ciągnięcie sań oraz rzuty"
+    "sled_throw": "pchanie i ciągnięcie sań oraz rzuty",
+    "kb_ballistic": "swingi i rwania z kettlebellem"
   },
   "odmianDop": {
     "one": "odmiany",
@@ -74,5 +75,6 @@
     "few": "odmianach",
     "many": "odmianach",
     "other": "odmianach"
-  }
+  },
+  "opisRodzinyLista": " Lista z partią mięśni i sprzętem dla każdej."
 }

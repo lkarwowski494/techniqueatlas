@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { requireData } from './pomoc.mjs';
 import { readJson, plural } from '../src/lib.mjs';
-import { JEZYKI, LIMITY, szer, maTechnike } from '../src/szablony.mjs';
+import { JEZYKI, LIMITY, szer, maTechnike, maTekstyRodziny, szablonRodziny } from '../src/szablony.mjs';
 import { PLIK_KAT, stronyJezyka, odciskKategorii } from './odcisk-kategorii.mjs';
 
 requireData();
@@ -52,24 +52,54 @@ for (const lang of NOWE) test(`${lang}: strony rodzin — wzór „Jak robić”
     assert.ok(dl(s.tytul) <= LIMITY.tytul.max, gdzie);
     if (!r.tytulKrotki) assert.ok(s.tytul.endsWith(`${n} ${plural(lang, t.odmian, n)}`), gdzie);
     assert.ok(dl(s.opis) <= LIMITY.opis.max && szer(s.opis) >= LIMITY.opis.min, `${gdzie} (${dl(s.opis)})`);
-    assert.ok(s.opis.startsWith(ui.families[s.wartosc]), gdzie);
+    /* początek opisu: etykieta (pl; en bez obietnicy) albo en „Technique for {rodzina}” (RN pkt 3) */
+    const wT = t.rodzinaWTytule?.[s.wartosc], mala = ui.families[s.wartosc][0].toLocaleLowerCase(lang) + ui.families[s.wartosc].slice(1);
+    assert.ok(s.opis.startsWith(lang === 'en' && c > 0 ? `Technique for ${wT ?? mala}: ` : ui.families[s.wartosc]), gdzie);
+    /* tytuł: {rodzina} małą literą albo fraza z rodzinaWTytule (RN pkt 2, 4) */
+    assert.ok(s.tytul.startsWith(`${POCZATEK[lang]}${wT ?? mala}`), gdzie);
     /* prawdziwość: obietnica tylko przy c > 0; c < n → „c z n”; rysunek tylko przy f > 0 */
     assert.equal(s.opis.includes(OBIETNICA[lang]), c > 0, gdzie);
     if (c > 0 && c < n) assert.ok(s.opis.includes(CZESC[lang](c, n)), gdzie);
     if (f === 0) assert.ok(!s.opis.includes(RYSUNEK[lang](0)) && !r.rysunek, gdzie);
     assert.equal(s.opis.includes(RYSUNEK[lang](f)), r.rysunek, gdzie);
-    /* „Zacznij od”: najpierw indeksowane (własne wskazówki, S6), potem reszta, A–Z; nazwa jak w h1 (lokalna, gdy jest) */
+    /* „Zacznij od” (RN pkt 1): najpierw ćwiczenia z kompletem sekcji, potem pozostałe indeksowane (S6), A–Z; nigdy noindex; nazwa jak w h1 (lokalna, gdy jest) */
     const nazwa = e => nz[e.id] && nz[e.id].toLocaleLowerCase(lang) !== e.name.toLocaleLowerCase(lang) ? nz[e.id] : e.name, ab = (a, b) => col.compare(nazwa(a), nazwa(b));
-    const kolej = [...ex.filter(wlasne).sort(ab), ...ex.filter(e => !wlasne(e)).sort(ab)].map(nazwa);
-    if (r.przyklady) assert.ok(s.opis.endsWith(`${ZACZNIJ[lang]}${kolej.slice(0, r.przyklady).join(', ')}.`), gdzie); else assert.ok(!s.opis.includes(ZACZNIJ[lang]), gdzie);
+    const kolejEx = [...ex.filter(maTechnike).sort(ab), ...ex.filter(e => wlasne(e) && !maTechnike(e)).sort(ab)], kolej = kolejEx.map(nazwa);
+    const wzięte = kolejEx.slice(0, r.przyklady);
+    assert.ok(wzięte.every(wlasne), `${gdzie}: przykład noindex`);
+    if (c >= r.przyklady) assert.ok(wzięte.every(maTechnike), `${gdzie}: przykład bez kompletu sekcji`);
+    /* dopełnienie zdaniem o tabeli tylko, gdy bez niego opis jest krótszy niż minimum */
+    assert.equal(s.opis.endsWith(t.opisRodzinyLista.trim()), r.lista, gdzie);
+    if (r.lista) assert.ok(szer(s.opis.slice(0, -t.opisRodzinyLista.length)) < LIMITY.opis.min, gdzie);
+    const bezListy = r.lista ? s.opis.slice(0, -t.opisRodzinyLista.length) : s.opis;
+    if (r.przyklady) assert.ok(bezListy.endsWith(`${ZACZNIJ[lang]}${kolej.slice(0, r.przyklady).join(', ')}.`), gdzie); else assert.ok(!s.opis.includes(ZACZNIJ[lang]), gdzie);
     /* skracanie wg wzorca: mniej niż 2 przykłady albo brak rysunku tylko, gdy dłuższa wersja przekracza limit */
-    if (r.przyklady < Math.min(2, n)) assert.ok(dl(r.przyklady ? `${s.opis.replace(/\.$/, '')}, ${kolej[r.przyklady]}.` : `${s.opis}${ZACZNIJ[lang]}${kolej[0]}.`) > LIMITY.opis.max, `${gdzie}: zbędne skrócenie`);
+    if (r.przyklady < Math.min(2, kolej.length)) assert.ok(dl(r.przyklady ? `${bezListy.replace(/\.$/, '')}, ${kolej[r.przyklady]}.` : `${bezListy}${ZACZNIJ[lang]}${kolej[0]}.`) > LIMITY.opis.max, `${gdzie}: zbędne skrócenie`);
   }
   for (const k of ['tytul', 'opis']) { const v = strony.map(s => s[k]); assert.equal(new Set(v).size, v.length, `${lang}: ${k} nieunikalny`); }
 });
 
 test('przykład z danych Search Console: en overhead-press', () => {
   const s = stronyJezyka('en').find(x => x.rodzaj === 'family' && x.wartosc === 'overhead_press');
-  assert.equal(s.tytul, 'How to do Overhead press: 23 variations');
-  assert.match(s.opis, /^Overhead press technique: setup, movement and common mistakes for 6 of 23 variations, 21 with a movement drawing\./);
+  assert.equal(s.tytul, 'How to do overhead press: 23 variations');
+  assert.match(s.opis, /^Technique for overhead press: setup, movement and common mistakes for 6 of 23 variations, 21 with a movement drawing\./);
+});
+
+/* RN pkt 5 (14.12.2026): zabezpieczenie przekładu — komplet tekstów obejmuje formy przypadków, których używają szablony języka; częściowy komplet → stare brzmienie */
+test('każdy język z kompletem tekstów rodzin ma klucze form {odmian…} używanych w jego szablonach', () => {
+  for (const lang of JEZYKI) {
+    const t = readJson(`src/szablony/${lang}.json`);
+    if (!maTekstyRodziny(t)) continue;
+    for (const [k, v] of Object.entries(t)) if (typeof v === 'string') for (const [, x] of v.matchAll(/\{(odmian\w*)\}/g)) assert.ok(t[x], `${lang}: ${k} używa {${x}}, brak klucza`);
+  }
+});
+
+test('częściowy komplet tekstów rodzin → szablonRodziny zwraca null (stare brzmienie)', () => {
+  const t = readJson('src/szablony/pl.json'), d = readJson('.cache/dane/atlas-pl.json'), col = new Intl.Collator('pl');
+  const ex = d.exercises.filter(e => e.family === 'squat');
+  assert.ok(szablonRodziny('pl', t, col, 'Przysiady', ex));
+  for (const k of ['tytulRodziny', 'opisRodziny', 'zacznijOd', 'opisRodzinyLista', 'odmianDop', 'odmianMiejsc']) {
+    const { [k]: _, ...bez } = t;
+    assert.equal(szablonRodziny('pl', bez, col, 'Przysiady', ex), null, `bez ${k}`);
+  }
 });
