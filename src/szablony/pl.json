@@ -43,8 +43,8 @@
     "many": "odmian",
     "other": "odmiany"
   },
-  "opisRodziny": "{Rodzina} — technika: ustawienie, ruch i częste błędy w {c} z {n} odmian{rysunek}.",
-  "opisRodzinyWszystkie": "{Rodzina} — technika: ustawienie, ruch i częste błędy we wszystkich {n} odmianach{rysunek}.",
+  "opisRodziny": "{Rodzina} — technika: ustawienie, ruch i częste błędy w {c} z {n} {odmianDop}{rysunek}.",
+  "opisRodzinyWszystkie": "{Rodzina} — technika: ustawienie, ruch i częste błędy we wszystkich {n} {odmianMiejsc}{rysunek}.",
   "opisRodzinyBezWskazowek": "{Rodzina}: {n} {odmian}{rysunek}.",
   "rysunekRodziny": ", rysunek ruchu przy {f}",
   "zacznijOd": " Zacznij od: {lista}.",
@@ -62,5 +62,13 @@
     "mobility_floor": "ćwiczenia mobilności na podłodze",
     "mobility_stand": "ćwiczenia mobilności stojąc",
     "sled_throw": "pchanie i ciągnięcie sań oraz rzuty"
+  },
+  "odmianDop": {
+    "one": "odmiany",
+    "other": "odmian"
+  },
+  "odmianMiejsc": {
+    "one": "odmianie",
+    "other": "odmianach"
   }
 }

@@ -37,7 +37,7 @@
     "one": "variation",
     "other": "variations"
   },
-  "opisRodziny": "{Rodzina} technique: setup, movement and common mistakes for {c} of {n} variations{rysunek}.",
+  "opisRodziny": "{Rodzina} technique: setup, movement and common mistakes for {c} of {n} {odmianDop}{rysunek}.",
   "opisRodzinyWszystkie": "{Rodzina} technique: setup, movement and common mistakes for {n} {odmian}{rysunek}.",
   "opisRodzinyBezWskazowek": "{Rodzina}: {n} {odmian}{rysunek}.",
   "rysunekRodziny": ", {f} with a movement drawing",
@@ -55,5 +55,9 @@
     "mobility_floor": "Floor mobility exercises",
     "mobility_stand": "Standing mobility exercises",
     "sled_throw": "Sled drags, pushes and throws"
+  },
+  "odmianDop": {
+    "one": "variation",
+    "other": "variations"
   }
 }

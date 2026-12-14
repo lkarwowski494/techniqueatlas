@@ -219,7 +219,7 @@ function szablonRodziny(lang, t, col, label, ex) {
   const nz = e => e.nazwaLokalna ?? e.name, n = ex.length, c = ex.filter(maTechnike).length, f = ex.filter(e => e.figure).length;
   /* rodzinaWTytule (opcjonalna mapa rodzina → fraza): etykieta, która nie jest czynnością („Szyja”, „Rotator cuff”), w tytule dostaje frazę z dopełnieniem („ćwiczenia na szyję”) */
   const wTytule = t.rodzinaWTytule?.[ex[0].family];
-  const zm = { rodzina: wTytule ?? malaPierwsza(lang, label), Rodzina: label, RodzinaWTytule: wTytule ?? label, n, c, f, odmian: plural(lang, t.odmian, n) };
+  const zm = { rodzina: wTytule ?? malaPierwsza(lang, label), Rodzina: label, RodzinaWTytule: wTytule ?? label, n, c, f, odmian: plural(lang, t.odmian, n), odmianDop: plural(lang, t.odmianDop ?? t.odmian, n), odmianMiejsc: plural(lang, t.odmianMiejsc ?? t.odmian, n) };
   let tytul = fill(t.tytulRodziny, zm);
   if (!wTytule && label.includes(':')) tytul = tytul.replace(`${zm.rodzina}: `, `${zm.rodzina} — `); /* etykieta z dwukropkiem (pl „Kettlebell: swingi i rwania”) — drugi dwukropek zastępuje myślnik */
   const krotki = dl(tytul) > LIMITY.tytul.max;
