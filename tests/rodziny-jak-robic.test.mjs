@@ -1,5 +1,5 @@
 // KO-202 (decyzja właściciela 14.12.2026): tytuły i opisy stron rodzin ruchu (/{lang}/movements/{rodzina}/) w brzmieniu „Jak robić” — tylko strony rodzin, tylko języki z kompletem
-// nowych tekstów w src/szablony/<kod>.json (dziś en i pl; pozostałe 33 po przekładzie API). Strony mięśni, sprzętu, główna, lista i strony ćwiczeń bez zmian (porównanie z main @ 2e4246d).
+// nowych tekstów w src/szablony/<kod>.json (dziś en i pl; pozostałe 33 po przekładzie API). Strony mięśni, sprzętu, główna, lista i strony ćwiczeń bez zmian (porównanie z main @ 3085c9e).
 import { test } from 'node:test';
 import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
@@ -24,7 +24,7 @@ test('odcisk kategorii z main: ten sam commit danych i ten sam zestaw języków'
   assert.deepEqual(Object.keys(zapisany.jezyki), JEZYKI);
 });
 
-for (const lang of JEZYKI) test(`${lang}: główna, lista, mięśnie i sprzęt jak na main @ 2e4246d; rodziny ${NOWE.includes(lang) ? 'zmienione' : 'jak na main (do przekładu)'}`, () => {
+for (const lang of JEZYKI) test(`${lang}: główna, lista, mięśnie i sprzęt jak na main @ 3085c9e; rodziny ${NOWE.includes(lang) ? 'zmienione' : 'jak na main (do przekładu)'}`, () => {
   const o = odciskKategorii(lang), z = zapisany.jezyki[lang];
   assert.equal(o.inne, z.inne, `${lang}: zmienione strony poza rodzinami`);
   if (NOWE.includes(lang)) assert.notEqual(o.rodziny, z.rodziny); else assert.equal(o.rodziny, z.rodziny, `${lang}: rodziny zmienione bez przekładu`);

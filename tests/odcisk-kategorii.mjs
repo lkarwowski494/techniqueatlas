@@ -1,5 +1,5 @@
-// KO-202 (14.12.2026): odcisk tytułów i opisów stron głównej, listy A–Z i kategorii (mięśnie, sprzęt, rodzaj ruchu) z main @ 2e4246d — przed zmianą tytułów i opisów stron rodzin.
-// Plik tests/dane/odcisk-kategorii-main.json zapisano z main @ 2e4246d: `node tests/odcisk-kategorii.mjs --zapisz`. Nazwy lokalne jak w buildzie (docs/nazwy/<kod>.json).
+// KO-202 (14.12.2026): odcisk tytułów i opisów stron głównej, listy A–Z i kategorii (mięśnie, sprzęt, rodzaj ruchu) z main @ 3085c9e — przed zmianą tytułów i opisów stron rodzin.
+// Plik tests/dane/odcisk-kategorii-main.json zapisano z main @ 3085c9e: `node tests/odcisk-kategorii.mjs --zapisz`. Nazwy lokalne jak w buildzie (docs/nazwy/<kod>.json).
 // Na język: sha256 stron niebędących rodziną (główna, lista, mięśnie, sprzęt) i osobno stron rodzin (języki bez nowych tekstów KO-202 muszą mieć je bez zmian).
 import { createHash } from 'node:crypto';
 import { existsSync, writeFileSync } from 'node:fs';
@@ -25,7 +25,7 @@ export function odciskKategorii(lang) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes('--zapisz')) {
-  const out = { _opis: 'Odcisk tytułów i opisów stron głównej, listy i kategorii z main @ 2e4246d (przed KO-202). Generator: tests/odcisk-kategorii.mjs.', commitKodu: '2e4246d', commit: readJson('PIN.json').commit, jezyki: {} };
+  const out = { _opis: 'Odcisk tytułów i opisów stron głównej, listy i kategorii z main @ 3085c9e (przed KO-202). Generator: tests/odcisk-kategorii.mjs.', commitKodu: '3085c9e', commit: readJson('PIN.json').commit, jezyki: {} };
   for (const l of JEZYKI) out.jezyki[l] = odciskKategorii(l);
   writeFileSync(join(ROOT, PLIK_KAT), JSON.stringify(out, null, 1) + '\n');
 }
