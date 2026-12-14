@@ -65,10 +65,14 @@
   },
   "odmianDop": {
     "one": "odmiany",
+    "few": "odmian",
+    "many": "odmian",
     "other": "odmian"
   },
   "odmianMiejsc": {
     "one": "odmianie",
+    "few": "odmianach",
+    "many": "odmianach",
     "other": "odmianach"
   }
 }
