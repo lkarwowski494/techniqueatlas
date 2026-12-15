@@ -1,5 +1,5 @@
 // KO-202 (decyzja właściciela 14.12.2026): tytuły i opisy stron rodzin ruchu (/{lang}/movements/{rodzina}/) w brzmieniu „Jak robić” — tylko strony rodzin, tylko języki z kompletem
-// nowych tekstów w src/szablony/<kod>.json (dziś en i pl; pozostałe 33 po przekładzie API). Strony mięśni, sprzętu, główna, lista i strony ćwiczeń bez zmian (porównanie z main @ 3085c9e).
+// nowych tekstów w src/szablony/<kod>.json (en i pl 14.12.2026; pozostałe 33 przełożone 15.12.2026). Strony mięśni, sprzętu, główna, lista i strony ćwiczeń bez zmian (porównanie z main @ 3085c9e).
 import { test } from 'node:test';
 import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
@@ -24,10 +24,13 @@ test('odcisk kategorii z main: ten sam commit danych i ten sam zestaw języków'
   assert.deepEqual(Object.keys(zapisany.jezyki), JEZYKI);
 });
 
-for (const lang of JEZYKI) test(`${lang}: główna, lista, mięśnie i sprzęt jak na main @ 3085c9e; rodziny ${NOWE.includes(lang) ? 'zmienione' : 'jak na main (do przekładu)'}`, () => {
+/* KO-202 (15.12.2026): przekład 33 języków (agenci tłumacze w sesji koordynatora zamiast API — klucz API nieważny) — wszystkie 35 języków mają komplet tekstów rodzin,
+   więc strony rodzin zmienione wszędzie; reszta stron dalej jak na main. Brak kompletu w którymkolwiek języku = czerwony test (bez cichego powrotu do starego brzmienia). */
+for (const lang of JEZYKI) test(`${lang}: główna, lista, mięśnie i sprzęt jak na main @ 3085c9e; rodziny zmienione (komplet tekstów)`, () => {
   const o = odciskKategorii(lang), z = zapisany.jezyki[lang];
   assert.equal(o.inne, z.inne, `${lang}: zmienione strony poza rodzinami`);
-  if (NOWE.includes(lang)) assert.notEqual(o.rodziny, z.rodziny); else assert.equal(o.rodziny, z.rodziny, `${lang}: rodziny zmienione bez przekładu`);
+  assert.ok(maTekstyRodziny(readJson(`src/szablony/${lang}.json`)), `${lang}: niepełny komplet tekstów rodzin`);
+  assert.notEqual(o.rodziny, z.rodziny, `${lang}: rodziny bez nowego brzmienia`);
 });
 
 test('żaden język nie ma pustego tytułu ani opisu strony rodziny; poza en żaden nie ma tytułu angielskiego', () => {
@@ -101,5 +104,30 @@ test('częściowy komplet tekstów rodzin → szablonRodziny zwraca null (stare 
   for (const k of ['tytulRodziny', 'opisRodziny', 'zacznijOd', 'opisRodzinyLista', 'odmianDop', 'odmianMiejsc']) {
     const { [k]: _, ...bez } = t;
     assert.equal(szablonRodziny('pl', bez, col, 'Przysiady', ex), null, `bez ${k}`);
+  }
+});
+
+/* Recenzja lokalizacji KO-202 (15.12.2026): w ja i zh-Hant wyliczenie przykładów „Zacznij od” oddziela 「、」, nie łaciński przecinek (t.separatorListy) */
+test('ja, zh-Hant: przykłady na stronach rodzin rozdzielone 「、」', () => {
+  for (const lang of ['ja', 'zh-Hant']) {
+    const t = readJson(`src/szablony/${lang}.json`);
+    assert.equal(t.separatorListy, '、', lang);
+    const opisy = stronyJezyka(lang).filter(s => s.rodzaj === 'family').map(s => s.opis);
+    assert.ok(opisy.some(o => o.includes('、')), `${lang}: żaden opis nie ma dwóch przykładów`);
+    for (const o of opisy) assert.ok(!o.includes(', '), `${lang}: łaciński przecinek w „${o}”`);
+  }
+  for (const lang of JEZYKI.filter(l => !['ja', 'zh-Hant'].includes(l))) assert.equal(readJson(`src/szablony/${lang}.json`).separatorListy, undefined, lang);
+});
+
+/* Recenzja lokalizacji KO-202 (15.12.2026): sk/sl „pri + miejscownik” w opisie, gdy wszystkie odmiany mają sekcje techniki (szablon dziś uśpiony — wywołanie wprost) */
+test('sk, sl: opis „wszystkie odmiany” w miejscowniku (odmianMiejsc)', () => {
+  const wzor = { sk: n => `pri všetkých ${n} `, sl: n => `pri vseh ${n} ` };
+  for (const lang of ['sk', 'sl']) {
+    const t = readJson(`src/szablony/${lang}.json`), d = readJson(`.cache/dane/atlas-${lang}.json`), col = new Intl.Collator(lang);
+    const ex = d.exercises.filter(e => e.family === 'squat' && maTechnike(e));
+    assert.ok(ex.length >= 2, `${lang}: za mało przysiadów z kompletem sekcji`);
+    const { opis, dane } = szablonRodziny(lang, t, col, 'X', ex);
+    assert.equal(dane.c, dane.n);
+    assert.ok(opis.includes(wzor[lang](ex.length) + plural(lang, t.odmianMiejsc, ex.length)), `${lang}: ${opis}`);
   }
 });

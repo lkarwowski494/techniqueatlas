@@ -216,7 +216,8 @@ const malaPierwsza = (lang, s) => { const z = [...s]; return z.length > 1 && z[1
  * i częste błędy (maTechnike), f — z rysunkiem ruchu. Obietnica „ustawienie, ruch i częste błędy” tylko dla c ćwiczeń (c = n: wszystkie; 0 < c < n: „c z n”; c = 0: opis bez obietnicy).
  * „Zacznij od” (RN pkt 1, 14.12.2026): najpierw ćwiczenia z kompletem sekcji (maTechnike, to samo kryterium co c), potem pozostałe indeksowane (S6), każda grupa A–Z
  * (nazwa jak w h1); nigdy strona noindex — bez indeksowanych brak frazy „Zacznij od”. Za długi opis: odpadają przykłady (2 → 1 → 0), potem fraza
- * o rysunku; za długi tytuł — wariant bez liczby. Zwraca null, gdy język nie ma kompletu tekstów (stare brzmienie).
+ * o rysunku; za długi tytuł — wariant bez liczby. Separator listy przykładów: t.separatorListy (ja, zh-Hant „、”; recenzja lokalizacji 15.12.2026), domyślnie „, ”;
+ * inne listy na stronach (mięśnie, kategorie) bez zmian — należą do stron zamrożonych eksperymentem opisów. Zwraca null, gdy język nie ma kompletu tekstów (stare brzmienie).
  */
 export function szablonRodziny(lang, t, col, label, ex) {
   if (!maTekstyRodziny(t)) return null;
@@ -230,7 +231,7 @@ export function szablonRodziny(lang, t, col, label, ex) {
   if (krotki) tytul = fill(t.tytulRodzinyKrotki, zm);
   const ab = (a, b) => col.compare(nz(a), nz(b)), kolej = [...ex.filter(maTechnike).sort(ab), ...ex.filter(e => wlasne(e) && !maTechnike(e)).sort(ab)].map(nz);
   const glowny = c === n ? t.opisRodzinyWszystkie : c > 0 ? t.opisRodziny : t.opisRodzinyBezWskazowek;
-  const zloz = (ile, rysunek) => fill(glowny, { ...zm, rysunek: rysunek && f > 0 ? fill(t.rysunekRodziny, zm) : '' }) + (ile ? fill(t.zacznijOd, { lista: kolej.slice(0, ile).join(', ') }) : '');
+  const zloz = (ile, rysunek) => fill(glowny, { ...zm, rysunek: rysunek && f > 0 ? fill(t.rysunekRodziny, zm) : '' }) + (ile ? fill(t.zacznijOd, { lista: kolej.slice(0, ile).join(t.separatorListy ?? ', ') }) : '');
   const proby = [[2, true], [1, true], [0, true], [0, false]].filter(([ile]) => ile <= kolej.length);
   let [ile, rysunek] = proby.find(([i, r]) => dl(zloz(i, r)) <= LIMITY.opis.max) ?? proby.at(-1);
   while (szer(zloz(ile, rysunek)) < LIMITY.opis.min && ile < kolej.length && dl(zloz(ile + 1, rysunek)) <= LIMITY.opis.max) ile++; /* krótki opis: kolejny przykład do minimum */
