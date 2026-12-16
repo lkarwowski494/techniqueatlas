@@ -19,10 +19,49 @@
     "zamienniki": "What can you do instead?"
   },
   "opisGlownej": "{n} {opisow}: movement drawing for {f}, technique cues for {c}, substitutes for {z}.",
-  "opisow": { "one": "entry", "other": "entries" },
+  "opisow": {
+    "one": "entry",
+    "other": "entries"
+  },
   "opisListy": "{n} {pozycji} from A to Z, filterable by muscle group, equipment and movement type.",
-  "pozycji": { "one": "entry", "other": "entries" },
+  "pozycji": {
+    "one": "entry",
+    "other": "entries"
+  },
   "opisKategorii": "{n} {pozycji}, including {lista}.",
   "opisKategoriiJedna": "One entry: {lista}.",
-  "opisKategoriiBezPrzykladow": "{n} {pozycji}; movement drawing for {f}, technique cues for {c}."
+  "opisKategoriiBezPrzykladow": "{n} {pozycji}; movement drawing for {f}, technique cues for {c}.",
+  "tytulRodziny": "How to do {rodzina}: {n} {odmian}",
+  "tytulRodzinyKrotki": "How to do {rodzina}",
+  "odmian": {
+    "one": "variation",
+    "other": "variations"
+  },
+  "opisRodziny": "Technique for {rodzina}: setup, movement and common mistakes for {c} of {n} {odmianDop}{rysunek}.",
+  "opisRodzinyWszystkie": "Technique for {rodzina}: setup, movement and common mistakes for {n} {odmian}{rysunek}.",
+  "opisRodzinyBezWskazowek": "{Rodzina}: {n} {odmian}{rysunek}.",
+  "rysunekRodziny": ", {f} with a movement drawing",
+  "zacznijOd": " Start with: {lista}.",
+  "rodzinaWTytule": {
+    "neck": "neck exercises",
+    "rotator_cuff": "rotator cuff exercises",
+    "core_floor": "floor core exercises",
+    "core_hang": "hanging core exercises",
+    "forearm": "forearm and grip exercises",
+    "strongman": "strongman events",
+    "glute_floor": "floor glute exercises",
+    "leg_machine": "leg machine exercises",
+    "chest_press_machine": "machine chest and shoulder presses",
+    "mobility_floor": "floor mobility exercises",
+    "mobility_stand": "standing mobility exercises",
+    "sled_throw": "sled drags, pushes and throws",
+    "olympic": "Olympic lifts",
+    "cardio": "cardio exercises",
+    "kneeling_hinge": "kneeling and seated hinges"
+  },
+  "odmianDop": {
+    "one": "variation",
+    "other": "variations"
+  },
+  "opisRodzinyLista": " List with muscle group and equipment for each."
 }

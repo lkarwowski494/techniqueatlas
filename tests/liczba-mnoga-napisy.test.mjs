@@ -36,7 +36,8 @@ for (const l of JEZYKI) {
   });
   test(`napisy z liczbą w src/szablony/${l}.json: {n} razem z rzeczownikiem z form ({pozycji} albo {opisow})`, () => {
     const sz = JSON_(`src/szablony/${l}.json`), zle = [];
-    for (const [sciezka, tekst] of Object.entries(napisy(sz))) if (!/\{(pozycji|opisow)\}/.test(tekst)) zle.push(`${sciezka}: „${tekst}” bez rzeczownika z form`);
+    /* KO-202 (14.12.2026): strony rodzin — rzeczownik „odmiana” w formach liczby i przypadka ({odmian}, {odmianDop} po „z/of”, {odmianMiejsc} po „we wszystkich”) */
+    for (const [sciezka, tekst] of Object.entries(napisy(sz))) if (!/\{(pozycji|opisow|odmian|odmianDop|odmianMiejsc)\}/.test(tekst)) zle.push(`${sciezka}: „${tekst}” bez rzeczownika z form`);
     assert.deepEqual(zle, []);
   });
 }

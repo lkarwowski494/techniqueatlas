@@ -1,0 +1,147 @@
+{
+ "_opis": "Odcisk tytułów i opisów stron głównej, listy i kategorii z main @ 3085c9e (przed KO-202). Generator: tests/odcisk-kategorii.mjs.",
+ "commitKodu": "3085c9e",
+ "commit": "53973c70181b7efe27c80873048156c6d96d9f44",
+ "jezyki": {
+  "pl": {
+   "inne": "c01747b8e4d53a5ee1e136a9a59b7f6ccd0c1661d22a1fe3a3bf2e54fb1c57df",
+   "rodziny": "bfb6286fcd583f364b90e7b86fcc9140452c7d220fcff42bfef18966c0e38163"
+  },
+  "en": {
+   "inne": "3eb7e457b89ec63583a3b6a2dc2591d936e8e6c73bf4bbf807b3f34b3e0502c1",
+   "rodziny": "561d8f3c62ef40848a7b4bac31099e0e7f67889fcc3d9aeb3ae47dbd5b9add44"
+  },
+  "bg": {
+   "inne": "818e867bacbd60e5f36e9cccfa80281fcf8fb57acaf8005a58a6fe6bb4d05fba",
+   "rodziny": "18f4fbdd4909b25cd5ddf606cb37e7db2cc14fd87aed48a165a29890e4eb8856"
+  },
+  "cs": {
+   "inne": "6bb9501a23f2a8aeefa88061a99d22cf74e52c618dbf6e85dc819205817223f2",
+   "rodziny": "1ef88a08d2e3dad8159c7c271bc458ad8baa270fa35fa3ee33c7dd2ddb69c2c5"
+  },
+  "da": {
+   "inne": "40c13eb34b85589bc1f5bde2258109855ed723db675c81322b0a0a1e20550fc9",
+   "rodziny": "110c2271de9d271e323ce084525cabcd50335bb563a0a1de766e5b122b9aa3b9"
+  },
+  "de": {
+   "inne": "cc74a6c6b6933f3ced9cafd6645c164ecf1fe2983d094b7335cfd0e6660c3c54",
+   "rodziny": "ea9099b86de0f9b029c65ee3f6b70dbeb8fb162aa3ff6c466cdaf700072b9066"
+  },
+  "el": {
+   "inne": "454011ef896a3d099f9ad61c64781802f6eef2400de7bd862826f857357829be",
+   "rodziny": "e708785030c906fda1e3aadd36901b484760e5855046a996f083de9eab3409c6"
+  },
+  "es": {
+   "inne": "c1a9d080cc1228ca4548d89fb3512dcb7f46feaf821e23b75a3ba8c7865489f8",
+   "rodziny": "054f6d0d0db7d5921aa1490113cb5c41434b8baf5fea428daa84bf137e131c44"
+  },
+  "es-419": {
+   "inne": "1a88fb43e477a0f60d8dcc77761ab38403a745d72f824a4556b6dcb30dabd71f",
+   "rodziny": "ec43c8a38e08cb473a884b584979907bc44a5364414e01021add6dde105e2299"
+  },
+  "et": {
+   "inne": "5bed28381cbb6918e75c1dd5d72ae30ef7dabea736dc3011f655e8ecf0a4a1d3",
+   "rodziny": "b0c2c0c95f7dc7efb5a06d1db1f45006540889554277cf0a7888348dcd3d59d5"
+  },
+  "fi": {
+   "inne": "3874a986b31001d4b1f90343d06185ab9d026725e38ea671b1ea7f328de24b26",
+   "rodziny": "a63588c7078c77feb20ab86b8792e549274a69312cd187322c0c06a6eda943ef"
+  },
+  "fr": {
+   "inne": "890d0a04fb0683c7e477de4c175cd1d37cbb2c2c8fe2e3c32040f787e34bf138",
+   "rodziny": "7e034d5f171b86007377d0dc05a31244c03bfa4e5629753c8840e612534a3f8d"
+  },
+  "hr": {
+   "inne": "4a11dd127b1b42577431f18a6e66cecd7aa2b3714a2358677dbb83f149686641",
+   "rodziny": "cc5e982168af935a4bb0abef0a63ea86ff16327cc3d2c684739ba6a8827be406"
+  },
+  "hu": {
+   "inne": "eabcd7706293d843ea26ceea7cd65b3716ca483d704e02a86eef4e6e6c9fe119",
+   "rodziny": "632517b688d69912715c6832d1ba68a4dd65ee031c1487ac2984370df9c9033f"
+  },
+  "id": {
+   "inne": "edc6d02f2217177a9ddfe3103522df4ef6972aefb1949970f8979b688c55791a",
+   "rodziny": "ccff6224659d39a126fc8bd2f77d287d81cfa5069a8945ce5bfef9552e7245a6"
+  },
+  "it": {
+   "inne": "470b18f03e652dc531fbd3fdda7d48ebdebd0112cd40808fed6e947429b1054c",
+   "rodziny": "d0df7bcbc48eb15c9363d9d1c34c4042d377c2737c2f6d82dc7918421766a650"
+  },
+  "ja": {
+   "inne": "1f4ce10d5ea4b66294816b924a261648b8759b870f7b2c7d52c6921a85af5ada",
+   "rodziny": "23615c4131a429b9dbcfbf20066002864a1fbe07f8048ccc4c8e61bd1cf39ebc"
+  },
+  "ko": {
+   "inne": "210f0fa5a663326b05638248df7b0615f5b795403c9b88b857b01d3f58e4dcaf",
+   "rodziny": "cd4ceda064ec0f40e8597931ac5e5fae3372a1b98fe1be38caed677a1b45ce93"
+  },
+  "lt": {
+   "inne": "5124220197e3796f9cec06e60bead4a0b36a14c90f8796aaea6f14d7e57bb8db",
+   "rodziny": "77769a244e54e6e8ed832f4dfbc87db7d2d4bd20bd025a1da6daa4326de516ee"
+  },
+  "lv": {
+   "inne": "31725d493627622ec670c4d25a85cacef80422228b62c5103c6075709f2b3fb7",
+   "rodziny": "c035a06b23905b6668f089303b9a4f5de5307bce3cac45acfbe313a3a8303b61"
+  },
+  "ms": {
+   "inne": "eafb9dbb59a74c92dd8fead124a7dd13f582103e7d99ca29651a74a7500c1bd5",
+   "rodziny": "32fafc84f49ffeb9faf46410d7642ed6a2510328e61c40b59979e70ad8911a52"
+  },
+  "nb": {
+   "inne": "f5110e7bf368241ff4110a12c593004000182598a83b6281754a45159550b32d",
+   "rodziny": "afa34f6cf2b41951cfb95da523b1061152baf090a143aff625ecc43ed43d9b94"
+  },
+  "nl": {
+   "inne": "5a7718ee3b24f184800de1707587e6bb5d61b431bee4f3cc61d1507d8deb5225",
+   "rodziny": "26e0dd7bbaa4d7ec289ec47bf0b4ba3b617c895e750cfdf1addf3bd0fe421232"
+  },
+  "pt": {
+   "inne": "e2688dfb800967ace474ce28abb236b6c51da916175ae279fd834d0b9fcb8b56",
+   "rodziny": "081fb425e6506545d927a13cad43b60dba80e45098b8d3b0f7b9f323ca1b539f"
+  },
+  "pt-BR": {
+   "inne": "122b5abfdbc1087022d57d2ea0c1047f8c9f5ebffcc14c8ef0175df725089b0a",
+   "rodziny": "90bee6b8b80f145d44d129771c4f6e07bb17ce09a7a4d7eff20ab1943dfca0b0"
+  },
+  "ro": {
+   "inne": "5d641a2ad1cdc1cf82b53f32cd6f33a766b42506bed6d980a0915e54f60f1a1a",
+   "rodziny": "6267a29b4ce5d457a43bb1421829154a61ab0c482b8c8d092240afd705900a11"
+  },
+  "ru": {
+   "inne": "9cddb5f459bffaf5f167820f8c6f75de764340541e5c8c4feadf9e43d707c368",
+   "rodziny": "fc3ca050347513aba500bd945d4ba70bcc2dd4594831584a28b59ae093c07e3e"
+  },
+  "sk": {
+   "inne": "e1c2139739ba7787f149902066e965e1a0ff75671639c600a241e93fbdd1d186",
+   "rodziny": "facfc80a3b7bc437d7743059ee7593381cde40095abcc8e40ff8c92aec8f6cda"
+  },
+  "sl": {
+   "inne": "a6caa25fc62bc22178b1f53f5ec7f6d034e9a510a8b2e2fb0e59f75a80b2bd97",
+   "rodziny": "3ece7455c6fb3be7ed73181823d9453caa22f5a4b79a5134071370bfe3fb31b1"
+  },
+  "sr": {
+   "inne": "b599085a9c8f37c9e9fabc81cdadd05d7508135618f7efeede52a780e59dd430",
+   "rodziny": "a00d6681695963bac085d4d8b4de50ec1861b821b0f3fda73fe7ad9c3e448d1a"
+  },
+  "sv": {
+   "inne": "123a0d9b33e18cbc42ddef8a07e3a6d812f8bb829105d35b4deab0b88ba59383",
+   "rodziny": "4e239fabba1b05dd0b7a50a36ffb5fc3250c8d6a0b36e07d72e1c2b845885c0e"
+  },
+  "tr": {
+   "inne": "024653ec8947b06d5149a7632d917fdb3fbbe5e355f17eb9601b4110f38dd63d",
+   "rodziny": "3e5266a3413ea951db56bcec2ba634d2ed5d7d4c56ccdfcde5ba5ce8fcece5d3"
+  },
+  "uk": {
+   "inne": "36a54ade33761285dc04f1efa5de7799a840ead0e0bafe1836996d46019093aa",
+   "rodziny": "607fc3b44f75d8966b4813e2b124d6c7171599b40579d583c7cc8b96555ed65a"
+  },
+  "vi": {
+   "inne": "c773186f1c0a10cc1fbce810cb4a43788c40223cba0e117190ca1e5ac0c17ba1",
+   "rodziny": "c4ac3577773ef94e314b9785b758003f46816463ada7559373e1a1d461dc3054"
+  },
+  "zh-Hant": {
+   "inne": "eaad10b9fe13151a890b25d214d3c84a827e988db044949fa0ced656461da335",
+   "rodziny": "f7db1327e14d06e7e4ffe5d2ee1cfbcde9a94c9de95e41a9321022699a707a53"
+  }
+ }
+}

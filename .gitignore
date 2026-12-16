@@ -11,3 +11,6 @@ node_modules/
 *.key
 *.mobileprovision
 .DS_Store
+
+# plik roboczy agentów — stan przekazywany w PRZEKAZANIU, nie w repo (KO-202 RN, 14.12.2026)
+STAN-AGENTA.md

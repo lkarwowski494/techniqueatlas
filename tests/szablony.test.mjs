@@ -24,11 +24,13 @@ test('rdzenie: wielkość liter, odmiana (5 pierwszych liter), słowa krótkie i
   assert.deepEqual([...rdzenie('pl', 'i na do ze')], []);
 });
 
-const KROTKIE_KATEGORIE = { vi: ['Bài tập: Duỗi lưng', 'Bài tập: Bụng khi treo xà'], ko: ['종목: 스러스터', '종목: 무릎 꿇고 하거나 앉아서 하는 힙 힌지'], 'zh-Hant': ['動作：雙槓撐體', '動作：跪姿與坐姿髖關節鉸鏈'] };
+/* KO-202 (15.12.2026): przekład stron rodzin „Jak robić” na 33 języki usunął wszystkie krótkie opisy rodzin (vi, ko, zh-Hant) — lista pusta; nowa krótka strona = czerwony test */
+const KROTKIE_KATEGORIE = {};
 /* nazwany wyjątek (docs/56 krok 1, 29.11.2026): tekst stały przekładu (src/szablony/<kod>.json) powtarza słowo tytułu — mechanizm nie ma zdania zastępczego;
    naprawa w tekście wymaga zmiany przekładu i przeglądu API. Lista dokładna rdzeni na język (fi „liikepiirros/liikkeessä”, id „gambar gerakan”, tr „alternatif egzersizler”,
    pt-BR „desenho” ~ „desenvolvimento” przez porównanie 5 pierwszych liter); każdy rdzeń musi pochodzić z tekstu stałego, nie z danych. */
-const POWTORZENIA_STRON = { fi: ['liike', 'liikk'], id: ['gerak'], 'pt-BR': ['desen'], tr: ['egzer'] };
+/* KO-202 (15.12.2026): fi „liikk” i pt-BR „desen” pochodziły tylko ze stron rodzin, które teraz sprawdza tests/rodziny-jak-robic.test.mjs — usunięte z listy */
+const POWTORZENIA_STRON = { fi: ['liike'], id: ['gerak'], tr: ['egzer'] };
 /* znak zapytania według pisowni języka: grecki „;” (U+003B lub U+037E), japoński i chiński pełnoszeroki „？” */
 const PYTAJNIK = { el: /[;\u037E]$/, ja: /？$/, 'zh-Hant': /？$/ };
 /* strony główna, lista i kategorie z nazwami lokalnymi jak w buildzie (src/build.mjs, Z-35 002: nazwaLokalna dopisana do ćwiczeń) */
@@ -114,7 +116,9 @@ for (const lang of JEZYKI) {
     for (const s of strony) {
       assert.ok(dl(s.tytul) <= LIMITY.tytul.max && dl(s.opis) <= LIMITY.opis.max, `${s.tytul} | ${s.opis}`);
       if (szer(s.opis) < LIMITY.opis.min) krotkie.push(s.tytul);
-      for (const w of wspolne(lang, s.tytul, s.opis)) powt[w] = [...(powt[w] ?? []), s.tytul];
+      /* KO-202 (14.12.2026): strony rodzin w brzmieniu „Jak robić” celowo mają nazwę rodziny w tytule i w opisie — reguła „bez powtórzeń” tylko dla pozostałych stron;
+         rodziny sprawdza tests/rodziny-jak-robic.test.mjs (wzór, liczby z danych, limity, unikalność) */
+      if (!s.rodzinaJakRobic) for (const w of wspolne(lang, s.tytul, s.opis)) powt[w] = [...(powt[w] ?? []), s.tytul];
     }
     assert.deepEqual(Object.keys(powt).sort(), POWTORZENIA_STRON[lang] ?? [], `powtórzenia słów tytułu w opisie: ${JSON.stringify(powt)}`);
     const stale = Object.values(SZ[lang]).filter(v => typeof v === 'string').join(' ');
