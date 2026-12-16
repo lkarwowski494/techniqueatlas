@@ -1,5 +1,5 @@
 // KO-202 (decyzja właściciela 14.12.2026), poprawka SEO z 16.12.2026 (docs/seo-geo-analiza-2026-12-16.md, znalezisko 1): strona rodziny ruchu ma <h1> zgodny z tytułem „Jak robić”
-// (tytulRodzinyKrotki) i pod nim wstęp o treści opisu meta, z ćwiczeniami z „Zacznij od” jako linkami do ich stron. Zero nowych tekstów do tłumaczenia; reszta strony bajt w bajt jak na main @ 5b3af1d.
+// (tytulRodzinyKrotki) i pod nim wstęp o treści opisu meta, z ćwiczeniami z „Zacznij od” jako linkami do ich stron. Zero nowych tekstów do tłumaczenia. Zakres (tylko */movements/*) sprawdzony jednorazowo porównaniem dwóch pełnych buildów przy recenzji 16.12.2026 — bez stałego odcisku, który zamrażałby całą witrynę.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildOnce, requireData, BEZ_STARTU } from './pomoc.mjs';
@@ -8,7 +8,6 @@ import { JEZYKI, szablonyKategorii } from '../src/szablony.mjs';
 import { esc } from '../src/lib.mjs';
 import { wstepRodziny } from '../src/pages.mjs';
 import { czytaj, element, elementy, meta, tekst, dekoduj, h1, hrefy, rozwiaz, istnieje } from './strona-html.mjs';
-import { odciskiStron, PLIK_STRON } from './odcisk-stron.mjs';
 
 requireData();
 const { out, pages, ctx } = await buildOnce('naglowek', { indeksowanie: true }, BEZ_STARTU); /* indeksowanie włączone jak w produkcji: strony ćwiczeń bez wskazówek mają noindex */
@@ -88,15 +87,6 @@ test('KO-202 wstępRodziny: escapowanie HTML i separator (czysta funkcja)', () =
   const w = wstepRodziny(opis, dane, n => `<a href="/x">${esc(n)}</a>`);
   assert.equal(w, 'Ucz się &lt;techniki&gt; &amp; ruchu. Start: <a href="/x">A &amp; B&lt;i&gt;</a>、<a href="/x">C &quot;x&quot;</a>');
   assert.equal(wstepRodziny('Bez przykładów <b>.', { listaNazw: '', separator: ', ', przykladyEx: [] }, n => n), 'Bez przykładów &lt;b&gt;.');
-});
-
-test('KO-202 reszta: strony poza rodzinami bajt w bajt jak na main @ 5b3af1d; strony rodzin różnią się tylko h1 i wstępem', () => {
-  const z = readJson(PLIK_STRON), o = odciskiStron(out);
-  assert.deepEqual(Object.keys(o).sort(), Object.keys(z.jezyki).sort());
-  for (const l of JEZYKI) {
-    assert.equal(o[l.toLowerCase()].inne, z.jezyki[l.toLowerCase()].inne, `${l}: zmieniły się strony poza rodzinami (mięśnie, sprzęt, główna, lista, ćwiczenia…)`);
-    assert.equal(o[l.toLowerCase()].rodziny, z.jezyki[l.toLowerCase()].rodziny, `${l}: strony rodzin różnią się czymś więcej niż h1 i wstępem`);
-  }
 });
 
 test('KO-202 dostępność: wstęp jest zwykłym akapitem między h1 a licznikiem wyniku, bez nowych klas ani stylu w atrybucie', () => {
