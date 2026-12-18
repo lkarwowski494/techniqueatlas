@@ -229,15 +229,17 @@ export function szablonRodziny(lang, t, col, label, ex) {
   if (!wTytule && label.includes(':')) tytul = tytul.replace(`${zm.rodzina}: `, `${zm.rodzina} — `); /* etykieta z dwukropkiem (pl „Kettlebell: swingi i rwania”) — drugi dwukropek zastępuje myślnik */
   const krotki = dl(tytul) > LIMITY.tytul.max;
   if (krotki) tytul = fill(t.tytulRodzinyKrotki, zm);
-  const ab = (a, b) => col.compare(nz(a), nz(b)), kolej = [...ex.filter(maTechnike).sort(ab), ...ex.filter(e => wlasne(e) && !maTechnike(e)).sort(ab)].map(nz);
+  const ab = (a, b) => col.compare(nz(a), nz(b)), wKolejnosci = [...ex.filter(maTechnike).sort(ab), ...ex.filter(e => wlasne(e) && !maTechnike(e)).sort(ab)], kolej = wKolejnosci.map(nz), separator = t.separatorListy ?? ', ';
   const glowny = c === n ? t.opisRodzinyWszystkie : c > 0 ? t.opisRodziny : t.opisRodzinyBezWskazowek;
-  const zloz = (ile, rysunek) => fill(glowny, { ...zm, rysunek: rysunek && f > 0 ? fill(t.rysunekRodziny, zm) : '' }) + (ile ? fill(t.zacznijOd, { lista: kolej.slice(0, ile).join(t.separatorListy ?? ', ') }) : '');
+  const zloz = (ile, rysunek) => fill(glowny, { ...zm, rysunek: rysunek && f > 0 ? fill(t.rysunekRodziny, zm) : '' }) + (ile ? fill(t.zacznijOd, { lista: kolej.slice(0, ile).join(separator) }) : '');
   const proby = [[2, true], [1, true], [0, true], [0, false]].filter(([ile]) => ile <= kolej.length);
   let [ile, rysunek] = proby.find(([i, r]) => dl(zloz(i, r)) <= LIMITY.opis.max) ?? proby.at(-1);
   while (szer(zloz(ile, rysunek)) < LIMITY.opis.min && ile < kolej.length && dl(zloz(ile + 1, rysunek)) <= LIMITY.opis.max) ile++; /* krótki opis: kolejny przykład do minimum */
   /* RN pkt 1: bez indeksowanych przykładów opis bywa krótszy niż minimum (en/pl neck) — dopełnienie zdaniem o tabeli strony (nazwa, partia mięśni, sprzęt: każda strona rodziny ją ma) */
   const lista = szer(zloz(ile, rysunek)) < LIMITY.opis.min;
-  return { tytul, opis: zloz(ile, rysunek) + (lista ? t.opisRodzinyLista : ''), dane: { n, c, f, przyklady: ile, rysunek: rysunek && f > 0, tytulKrotki: krotki, lista } };
+  return { tytul, opis: zloz(ile, rysunek) + (lista ? t.opisRodzinyLista : ''), dane: { n, c, f, przyklady: ile, rysunek: rysunek && f > 0, tytulKrotki: krotki, lista,
+    /* KO-202 (16.12.2026): h1 strony = tytulRodzinyKrotki (zawsze, także gdy tytuł meta ma liczbę); wstęp = opis, w którym lista przykładów („Zacznij od”) staje się linkami — ćwiczenia, ich nazwy złączone separatorem */
+    h1: fill(t.tytulRodzinyKrotki, zm), listaNazw: kolej.slice(0, ile).join(separator), separator, przykladyEx: wKolejnosci.slice(0, ile) } };
 }
 /** Strony jednego filtra (partia, sprzęt, rodzaj ruchu): przykłady = pierwsze 3 nazwy A–Z (lokalne, gdy ćwiczenie ma pole `nazwaLokalna`) bez słów tytułu. */
 export function szablonyKategorii(d, ui, lang) {

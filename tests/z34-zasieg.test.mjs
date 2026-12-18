@@ -166,11 +166,12 @@ test('Z-34 (Z-22) strona główna języka, lista A–Z i strony filtrów: tytuł
   assert.equal(zle.length, 0, `${zle.length}, np. ${zle.slice(0, 3)}`);
 });
 
-test('KO-202 (14.12.2026): strony rodzin — <title> „Jak robić” z szablonów, h1 bez zmian („Ćwiczenia: …” / „Exercises: …”)', () => {
+/* KO-202 (14.12.2026) tytuł; od 16.12.2026 (nagłówek rodzin, poprawka SEO) także h1 = tytulRodzinyKrotki — dawny wzór „Ćwiczenia: …” / „Exercises: …” zastąpiony; szczegóły: tests/rodziny-naglowek.test.mjs */
+test('KO-202 (14.12.2026, h1 zmieniony 16.12.2026): strony rodzin — <title> „Jak robić” z szablonów, h1 = tytulRodzinyKrotki (nie „Ćwiczenia: …” / „Exercises: …”)', () => {
   const zle = [];
   for (const l of JEZ) for (const s of szablonyKategorii(ctx.data[l], ctx.ui[l], l).filter(x => x.rodzaj === 'family')) {
     const f = `${l}/movements/${familyId(s.wartosc)}/index.html`, h = czytaj(out, f), h1 = tekst(element(h, 'h1')?.wnetrze ?? '');
-    if (h1 !== ctx.ui[l].exercisesIn.replace('{nazwa}', s.label) || h1 === tytul(h)) zle.push(`${f}: h1 „${h1}”, title „${tytul(h)}”`);
+    if (h1 !== s.rodzinaJakRobic.h1 || h1 === ctx.ui[l].exercisesIn.replace('{nazwa}', s.label)) zle.push(`${f}: h1 „${h1}”, title „${tytul(h)}”`);
   }
   assert.deepEqual(zle, []);
 });

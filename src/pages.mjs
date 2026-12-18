@@ -165,6 +165,14 @@ ${wykaz(ctx, lang, file, sorted, kolumny, ui.allExercises, true)}`;
     alternates: alternatesFor(ctx, paths.list), xDefault: defaultOf(ctx, paths.list), jsonld: [bcJson(ctx, crumbs)], scripts: ['assets/szukaj.js'], crumbs, menu: true, current: 'list' }, body) };
 }
 
+/** KO-202 (16.12.2026): wstęp strony rodziny = opis meta jako HTML, w którym lista przykładów („Zacznij od”: dane.listaNazw, nazwy złączone dane.separator) to linki — `link(ćwiczenie)` zwraca <a> z już wyescapowaną nazwą.
+ *  Reszta opisu przez esc(); bez przykładów (albo gdy lista nie występuje w opisie) sam opis. Czysta funkcja: tekst bez tagów = opis. */
+export function wstepRodziny(opis, dane, link) {
+  const i = dane.przykladyEx.length ? opis.lastIndexOf(dane.listaNazw) : -1;
+  if (i < 0) return esc(opis);
+  return esc(opis.slice(0, i)) + dane.przykladyEx.map(link).join(esc(dane.separator)) + esc(opis.slice(i + dane.listaNazw.length));
+}
+
 export function filterPage(ctx, lang, kind, x) {
   const d = ctx.data[lang], ui = ctx.ui[lang], file = paths[kind](lang, x.id), u = to => relUrl(file, to), g = groupsOf(ctx, lang);
   const key = { muscle: 'group', equipment: 'equipment', movement: 'family' }[kind];
@@ -174,9 +182,12 @@ export function filterPage(ctx, lang, kind, x) {
   const title = fill(ui.exercisesIn, { nazwa: x.label });
   const sz = ctx.sz[lang] ? szablonyKategorii(d, ui, lang).find(k => k.rodzaj === key && k.wartosc === x.value) : null; /* Z-22: opis z licznika i przykładów */
   const kolumny = ['muscle', 'equipment', ...(g.movements.length ? ['movement'] : [])].filter(k => k !== kind); /* kolumna wymiaru, po którym filtrujemy, nic nie wnosi */
+  /* KO-202 (16.12.2026): strona rodziny w języku z tekstami „Jak robić” — h1 jak tytuł (krótki) i wstęp z opisem meta; inne strony filtrów bez zmian */
+  const rodz = kind === 'movement' ? sz?.rodzinaJakRobic : null;
+  const naglowek = rodz ? `<h1>${esc(rodz.h1)}</h1>\n<p>${wstepRodziny(sz.opis, rodz, e => `<a href="${u(urlOf(paths.exercise(lang, e.slug)))}"${nazwaAttr(ctx, lang, e)}>${esc(nazwaStrony(ctx, lang, e))}</a>`)}</p>` : `<h1>${esc(title)}</h1>`;
   return { file, lang, kind, indexable: !!ctx.cfg.indeksowanie && ctx.cfg.indeksujJezyki.includes(lang), html: layout(ctx, { file, lang, title: sz?.tytul ?? title, description: sz?.opis ?? title, robots: robotsFor(ctx, lang), canonical: urlOf(file),
     alternates: alternatesFor(ctx, l => paths[kind](l, x.id)), xDefault: defaultOf(ctx, l => paths[kind](l, x.id)), jsonld: [bcJson(ctx, crumbs)], crumbs, menu: true },
-    `<h1>${esc(title)}</h1>\n${wynikHtml(ctx, lang, sorted.length, d.exercises.length)}\n${wykaz(ctx, lang, file, sorted, kolumny, title)}\n<p><a class="dalej" href="${u(urlOf(paths.list(lang)))}">${esc(ui.allExercises)}</a></p>`) };
+    `${naglowek}\n${wynikHtml(ctx, lang, sorted.length, d.exercises.length)}\n${wykaz(ctx, lang, file, sorted, kolumny, title)}\n<p><a class="dalej" href="${u(urlOf(paths.list(lang)))}">${esc(ui.allExercises)}</a></p>`) };
 }
 
 const poseIds = fig => fig.static ? ['end'] : ['start', 'end'];
